@@ -132,7 +132,7 @@
             <h1 class="text-base font-bold tracking-tight leading-tight truncate">Mes Pensées</h1>
             <p id="sync-status" class="text-[10px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0"></span>
-              Vérification...
+              Stocké sur ce tel
             </p>
           </div>
         </div>
@@ -174,11 +174,6 @@
       </nav>
     </div>
 
-    <!-- Bandeau d'alerte si stockage bloqué (file:// ou navigation privée) -->
-    <div id="storage-warning" class="hidden mx-4 mt-3 p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs leading-relaxed">
-      <strong>Attention :</strong> Le stockage local est bloqué par ton navigateur (mode privé ou fichier ouvert en local). Ouvre la page via ton lien <strong>GitHub Pages</strong> en navigation normale pour conserver tes pensées.
-    </div>
-
     <!-- Bandeau d'accès rapide "Ok Google" -->
     <div class="px-4 pt-3 pb-1 shrink-0">
       <button id="btn-ok-google" type="button"
@@ -191,7 +186,7 @@
             <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Ok Google</span>
             <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 font-medium">Vocal</span>
           </div>
-          <p class="text-xs text-slate-600 dark:text-slate-300 truncate mt-0.5">« Ajoute dans ma liste de pensées... »</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300 truncate mt-0.5">Dictez : « ... catégorie Travail »</p>
         </div>
         <span class="material-symbols-rounded text-slate-400 group-hover:text-indigo-500 transition-colors">chevron_right</span>
       </button>
@@ -319,12 +314,12 @@
           <div id="voice-box" class="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60 p-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <button id="btn-toggle-voice" type="button"
-                class="w-11 h-11 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 shadow-md transition active:scale-95">
-                <span id="voice-btn-icon" class="material-symbols-rounded text-[22px]">mic</span>
+                class="w-12 h-12 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 shadow-md transition active:scale-95">
+                <span id="voice-btn-icon" class="material-symbols-rounded text-[24px]">mic</span>
               </button>
               <div class="min-w-0">
                 <p id="voice-status-text" class="text-xs font-bold text-indigo-900 dark:text-indigo-200">Dictée vocale prête</p>
-                <p id="voice-hint-text" class="text-[11px] text-indigo-700/80 dark:text-indigo-300/80 truncate">Appuyez sur le micro pour parler</p>
+                <p id="voice-hint-text" class="text-[11px] text-indigo-700/80 dark:text-indigo-300/80 leading-snug">Dites votre pensée puis « catégorie ... »</p>
               </div>
             </div>
 
@@ -340,7 +335,7 @@
           <!-- Détail -->
           <div>
             <label for="input-detail" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Détail de la pensée / note *</label>
-            <textarea id="input-detail" rows="3" required placeholder="Dictez ou écrivez votre pensée ici..."
+            <textarea id="input-detail" rows="3" required placeholder="Ex : Appeler le plombier catégorie Maison..."
               class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 resize-none"></textarea>
             <p id="auto-detect-badge" class="hidden text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1">
               <span class="material-symbols-rounded text-[14px]">auto_awesome</span>
@@ -348,7 +343,7 @@
             </p>
           </div>
 
-          <!-- Date et heure de la pensée (modifiable) -->
+          <!-- Date et heure de la pensée -->
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="input-date" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Date</label>
@@ -473,7 +468,7 @@
 
   </div>
 
-  <!-- ==================== LOGIQUE APPLICATIVE & DOUBLE STOCKAGE LOCAL ==================== -->
+  <!-- ==================== LOGIQUE APPLICATIVE & DICTÉE VOCALE INTELLIGENTE ==================== -->
   <script>
     const STORAGE_NOTES_KEY = 'mes_pensees_notes_v1';
     const STORAGE_CATS_KEY = 'mes_pensees_categories_v1';
@@ -503,7 +498,7 @@
       category: {
         'Travail': ['réunion', 'client', 'patron', 'bureau', 'dossier', 'mail', 'collègue', 'présentation', 'travail', 'projet pro'],
         'Famille': ['maman', 'papa', 'enfant', 'enfants', 'famille', 'anniversaire', 'école', 'maison', 'frère', 'sœur'],
-        'Santé': ['médecin', 'dentiste', 'sport', 'courir', 'pharmacie', 'sommeil', 'santé', 'médicament', 'rendez-vous médical'],
+        'Santé': ['médecin', 'dentiste', 'sport', 'courir', 'pharmacie', 'sommeil', 'santé', 'médicament', 'rendez-vous médical', 'mal au dos'],
         'Finances': ['banque', 'payer', 'facture', 'impôts', 'budget', 'euro', 'euros', 'virement', 'assurance', 'argent'],
         'Projets': ['projet', 'site', 'application', 'bricolage', 'rénovation', 'lancer', 'objectif']
       }
@@ -513,7 +508,6 @@
       notes: [],
       customCategories: [],
       themeMode: 'auto',
-      storageAvailable: true,
       currentView: 'dashboard',
       searchQuery: '',
       filterNature: '',
@@ -527,7 +521,7 @@
       recognition: null
     };
 
-    // -------------------- DOUBLE PERSISTANCE (LOCALSTORAGE + INDEXEDDB) --------------------
+    // -------------------- DOUBLE PERSISTANCE --------------------
     function openIDB() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) return reject(new Error('IndexedDB indisponible'));
@@ -571,32 +565,7 @@
       }
     }
 
-    function checkStorageHealth() {
-      const isFileProtocol = window.location.protocol === 'file:';
-      let canWriteLS = false;
-      try {
-        const testKey = '__test_storage__';
-        localStorage.setItem(testKey, '1');
-        canWriteLS = localStorage.getItem(testKey) === '1';
-        localStorage.removeItem(testKey);
-      } catch (e) {
-        canWriteLS = false;
-      }
-
-      state.storageAvailable = canWriteLS && !isFileProtocol;
-      const warnEl = document.getElementById('storage-warning');
-      if (!state.storageAvailable) {
-        warnEl.classList.remove('hidden');
-        setSyncStatus('Stockage non persistant', 'bg-rose-500');
-      } else {
-        warnEl.classList.add('hidden');
-        setSyncStatus('Stocké sur ce tel', 'bg-emerald-500');
-      }
-    }
-
     async function initLocalStorage() {
-      checkStorageHealth();
-
       let loadedNotes = null;
       let loadedCats = null;
 
@@ -607,7 +576,6 @@
         if (rawCats !== null) loadedCats = JSON.parse(rawCats);
       } catch (e) {}
 
-      // Secours via IndexedDB si localStorage a été vidé
       if (loadedNotes === null) {
         const idbNotes = await readIDB(STORAGE_NOTES_KEY);
         if (Array.isArray(idbNotes)) {
@@ -632,18 +600,10 @@
 
     async function persistNotes() {
       const serialized = JSON.stringify(state.notes);
-      let savedOK = false;
       try {
         localStorage.setItem(STORAGE_NOTES_KEY, serialized);
-        savedOK = localStorage.getItem(STORAGE_NOTES_KEY) === serialized;
-      } catch (err) {
-        savedOK = false;
-      }
-      const idbOK = await writeIDB(STORAGE_NOTES_KEY, state.notes);
-
-      if (!savedOK && !idbOK) {
-        showToast('Alerte : stockage bloqué par le navigateur');
-      }
+      } catch (err) {}
+      await writeIDB(STORAGE_NOTES_KEY, state.notes);
     }
 
     async function saveNoteToStore(noteData, editId = null) {
@@ -664,92 +624,71 @@
       renderAll();
     }
 
-    async function addCustomCategory(catName) {
+    async function addCustomCategory(catName, silent = false) {
       const clean = catName.trim();
       if (!clean) return false;
-      if (getAllCategories().some(c => c.toLowerCase() === clean.toLowerCase())) {
-        showToast('Cette catégorie existe déjà');
-        return false;
+      const existing = getAllCategories().find(c => c.toLowerCase() === clean.toLowerCase());
+      if (existing) {
+        populateFormSelects(existing);
+        if (!silent) showToast('Cette catégorie existe déjà');
+        return existing;
       }
-      state.customCategories = [...state.customCategories, clean];
+      const formatted = clean.charAt(0).toUpperCase() + clean.slice(1);
+      state.customCategories = [...state.customCategories, formatted];
       try {
         localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(state.customCategories));
       } catch (err) {}
       await writeIDB(STORAGE_CATS_KEY, state.customCategories);
-      populateFormSelects(clean);
+      populateFormSelects(formatted);
       renderFilters();
-      showToast(`Catégorie « ${clean} » ajoutée`);
-      return true;
+      if (!silent) showToast(`Catégorie « ${formatted} » ajoutée`);
+      return formatted;
     }
 
-    // -------------------- GESTION DU THÈME (AUTO / CLAIR / SOMBRE) --------------------
+    // -------------------- GESTION DU THÈME --------------------
     const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     function applyTheme(mode, notify = false) {
       state.themeMode = mode;
-      try {
-        localStorage.setItem(STORAGE_THEME_KEY, mode);
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_THEME_KEY, mode); } catch (e) {}
 
       const html = document.documentElement;
       const isDark = mode === 'dark' || (mode === 'auto' && systemDarkQuery.matches);
       html.classList.toggle('dark', isDark);
 
       const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) {
-        metaTheme.setAttribute('content', isDark ? '#0F172A' : '#F8FAFC');
-      }
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0F172A' : '#F8FAFC');
 
       const icon = document.getElementById('theme-icon');
-      const btn = document.getElementById('btn-theme-toggle');
       const labels = {
-        auto: { icon: 'brightness_auto', title: 'Thème : Auto (système)', toast: 'Thème : Automatique (téléphone)' },
-        light: { icon: 'light_mode', title: 'Thème : Clair forcé', toast: 'Thème : Mode clair' },
-        dark: { icon: 'dark_mode', title: 'Thème : Sombre forcé', toast: 'Thème : Mode sombre' }
+        auto: { icon: 'brightness_auto', toast: 'Thème : Automatique (téléphone)' },
+        light: { icon: 'light_mode', toast: 'Thème : Mode clair' },
+        dark: { icon: 'dark_mode', toast: 'Thème : Mode sombre' }
       };
-
       const cfg = labels[mode] || labels.auto;
       if (icon) icon.textContent = cfg.icon;
-      if (btn) {
-        btn.setAttribute('title', cfg.title);
-        btn.setAttribute('aria-label', cfg.title);
-      }
       if (notify) showToast(cfg.toast);
     }
 
     function cycleThemeMode() {
       const order = ['auto', 'light', 'dark'];
-      const next = order[(order.indexOf(state.themeMode) + 1) % order.length];
-      applyTheme(next, true);
+      applyTheme(order[(order.indexOf(state.themeMode) + 1) % order.length], true);
     }
 
     function initTheme() {
       let savedMode = 'auto';
       try {
         const stored = localStorage.getItem(STORAGE_THEME_KEY);
-        if (stored === 'auto' || stored === 'light' || stored === 'dark') {
-          savedMode = stored;
-        }
+        if (['auto', 'light', 'dark'].includes(stored)) savedMode = stored;
       } catch (e) {}
-
       applyTheme(savedMode, false);
-
-      const onSystemThemeChange = () => {
-        if (state.themeMode === 'auto') {
-          applyTheme('auto', false);
-        }
-      };
-      if (typeof systemDarkQuery.addEventListener === 'function') {
-        systemDarkQuery.addEventListener('change', onSystemThemeChange);
-      } else if (typeof systemDarkQuery.addListener === 'function') {
-        systemDarkQuery.addListener(onSystemThemeChange);
-      }
+      systemDarkQuery.addEventListener?.('change', () => {
+        if (state.themeMode === 'auto') applyTheme('auto', false);
+      });
     }
 
     function lockPortraitOrientation() {
-      if (screen.orientation && typeof screen.orientation.lock === 'function') {
-        screen.orientation.lock('portrait').catch(() => {});
-      }
+      screen.orientation?.lock?.('portrait').catch(() => {});
     }
 
     // -------------------- UTILITAIRES DE DATE --------------------
@@ -761,9 +700,7 @@
     }
 
     function toTimeInputString(date) {
-      const h = String(date.getHours()).padStart(2, '0');
-      const min = String(date.getMinutes()).padStart(2, '0');
-      return `${h}:${min}`;
+      return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
     }
 
     function buildDateFromInputs(dateStr, timeStr) {
@@ -775,40 +712,22 @@
     function updateHeaderDate() {
       const el = document.getElementById('header-today-date');
       if (!el) return;
-      const now = new Date();
-      const formatted = now.toLocaleDateString('fr-FR', {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
+      const formatted = new Date().toLocaleDateString('fr-FR', {
+        weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
       });
       el.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
     }
 
     function formatFullTimestamp(isoString) {
       const d = new Date(isoString);
-      const datePart = d.toLocaleDateString('fr-FR', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
-      const timePart = d.toLocaleTimeString('fr-FR', {
-        hour: '2-digit',
-        minute: '2-digit'
-      });
+      const datePart = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const timePart = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
       return `${datePart.charAt(0).toUpperCase() + datePart.slice(1)} à ${timePart}`;
     }
 
     function formatDayHeader(dateKey) {
       const [y, m, d] = dateKey.split('-').map(Number);
-      const date = new Date(y, m - 1, d);
-      const str = date.toLocaleDateString('fr-FR', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
+      const str = new Date(y, m - 1, d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       return str.charAt(0).toUpperCase() + str.slice(1);
     }
 
@@ -833,19 +752,9 @@
       }, 2800);
     }
 
-    function setSyncStatus(text, colorClass) {
-      const el = document.getElementById('sync-status');
-      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${colorClass} inline-block shrink-0"></span> ${text}`;
-    }
-
-    // -------------------- EXPORT / IMPORT SAUVEGARDE JSON --------------------
+    // -------------------- EXPORT / IMPORT JSON --------------------
     function exportDataJSON() {
-      const payload = {
-        app: 'MesPensees',
-        exportedAt: new Date().toISOString(),
-        notes: state.notes,
-        customCategories: state.customCategories
-      };
+      const payload = { app: 'MesPensees', exportedAt: new Date().toISOString(), notes: state.notes, customCategories: state.customCategories };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -881,36 +790,78 @@
       reader.readAsText(file);
     }
 
-    // -------------------- DÉTECTION AUTOMATIQUE --------------------
-    function detectNatureAndCategory(text) {
-      const lower = text.toLowerCase();
+    // -------------------- EXTRACTION VOCALE DE CATÉGORIE & NATURE --------------------
+    async function parseVoiceCommands(rawText, isFinal = false) {
+      let cleanedText = rawText;
       let detectedNature = null;
       let detectedCategory = null;
 
-      for (const [nature, words] of Object.entries(KEYWORD_RULES.nature)) {
-        if (words.some(w => lower.includes(w))) {
-          detectedNature = nature;
-          break;
+      // 1. Extraction explicite : "... catégorie [Nom]"
+      const catMatch = cleanedText.match(/(?:,|\s|^)(?:dans\s+la\s+)?cat[ée]gorie\s+([a-zàâäéèêëîïôöùûüç0-9\s-]{2,25})$/i);
+      if (catMatch) {
+        const spokenCat = catMatch[1].trim();
+        const existing = getAllCategories().find(c => c.toLowerCase() === spokenCat.toLowerCase());
+        if (existing) {
+          detectedCategory = existing;
+          document.getElementById('input-category').value = existing;
+        } else if (isFinal) {
+          // Si c'est une nouvelle catégorie dictée en fin de phrase, on l'ajoute automatiquement
+          const created = await addCustomCategory(spokenCat, true);
+          if (created) detectedCategory = created;
+        }
+        if (isFinal) {
+          cleanedText = cleanedText.slice(0, catMatch.index).trim();
         }
       }
-      for (const [cat, words] of Object.entries(KEYWORD_RULES.category)) {
-        if (words.some(w => lower.includes(w))) {
-          detectedCategory = cat;
-          break;
+
+      // 2. Extraction explicite : "... nature [Nom]"
+      const natMatch = cleanedText.match(/(?:,|\s|^)nature\s+([a-zàâäéèêëîïôöùûüç\s-]{2,20})(?=\s+cat[ée]gorie|$)/i);
+      if (natMatch) {
+        const spokenNat = natMatch[1].trim();
+        const matchedNat = NATURES.find(n => n.id.toLowerCase() === spokenNat.toLowerCase());
+        if (matchedNat) {
+          detectedNature = matchedNat.id;
+          document.getElementById('input-nature').value = matchedNat.id;
+          if (isFinal) {
+            cleanedText = cleanedText.replace(natMatch[0], '').trim();
+          }
+        }
+      }
+
+      // 3. Sinon, détection automatique par mots-clés
+      if (!detectedNature || !detectedCategory) {
+        const lower = cleanedText.toLowerCase();
+        if (!detectedNature) {
+          for (const [nature, words] of Object.entries(KEYWORD_RULES.nature)) {
+            if (words.some(w => lower.includes(w))) {
+              detectedNature = nature;
+              document.getElementById('input-nature').value = nature;
+              break;
+            }
+          }
+        }
+        if (!detectedCategory) {
+          for (const [cat, words] of Object.entries(KEYWORD_RULES.category)) {
+            if (words.some(w => lower.includes(w))) {
+              detectedCategory = cat;
+              document.getElementById('input-category').value = cat;
+              break;
+            }
+          }
         }
       }
 
       if (detectedNature || detectedCategory) {
-        if (detectedNature) document.getElementById('input-nature').value = detectedNature;
-        if (detectedCategory) document.getElementById('input-category').value = detectedCategory;
         const badge = document.getElementById('auto-detect-badge');
         const txt = document.getElementById('auto-detect-text');
         const parts = [];
         if (detectedNature) parts.push(`Nature : ${detectedNature}`);
         if (detectedCategory) parts.push(`Catégorie : ${detectedCategory}`);
-        txt.textContent = `Détection auto — ${parts.join(' • ')}`;
+        txt.textContent = `Vocal / Auto — ${parts.join(' • ')}`;
         badge.classList.remove('hidden');
       }
+
+      return cleanedText;
     }
 
     // -------------------- RECONNAISSANCE VOCALE --------------------
@@ -920,7 +871,7 @@
 
       const rec = new SpeechRecognition();
       rec.lang = 'fr-FR';
-      rec.continuous = true;
+      rec.continuous = false; // S'arrête automatiquement quand tu as fini ta phrase
       rec.interimResults = true;
 
       let baseText = '';
@@ -931,7 +882,7 @@
         updateVoiceUI(true);
       };
 
-      rec.onresult = (event) => {
+      rec.onresult = async (event) => {
         let finalTranscript = '';
         let interimTranscript = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -943,19 +894,19 @@
           }
         }
         const combined = [baseText, finalTranscript, interimTranscript].filter(Boolean).join(' ').trim();
-        if (finalTranscript) baseText = [baseText, finalTranscript].filter(Boolean).join(' ').trim();
-        const detailEl = document.getElementById('input-detail');
-        detailEl.value = combined;
-        detectNatureAndCategory(combined);
+        const isFinal = Boolean(finalTranscript);
+        const processed = await parseVoiceCommands(combined, isFinal);
+        if (isFinal) baseText = processed;
+        document.getElementById('input-detail').value = processed;
       };
 
       rec.onerror = (event) => {
         stopRecording();
         const hint = document.getElementById('voice-hint-text');
         if (event.error === 'not-allowed') {
-          hint.textContent = 'Micro refusé — autorisez le micro dans Chrome';
+          hint.textContent = 'Appuyez sur le micro ci-contre pour parler';
         } else {
-          hint.textContent = 'Dictée interrompue — saisie clavier disponible';
+          hint.textContent = 'Dictée prête — appuyez sur le micro';
         }
       };
 
@@ -1001,7 +952,7 @@
         btn.classList.add('bg-rose-600', 'hover:bg-rose-700', 'animate-pulse');
         icon.textContent = 'stop';
         status.textContent = 'Écoute en cours...';
-        hint.textContent = 'Parlez maintenant (français)';
+        hint.textContent = 'Dictez votre pensée + « catégorie ... »';
         waves.classList.remove('hidden');
         waves.classList.add('flex');
       } else {
@@ -1026,11 +977,8 @@
     function renderStats() {
       const todayKey = toDateKey(new Date());
       const todayCount = state.notes.filter(n => n.dateKey === todayKey).length;
-
       const catCounts = {};
-      state.notes.forEach(n => {
-        catCounts[n.category] = (catCounts[n.category] || 0) + 1;
-      });
+      state.notes.forEach(n => { catCounts[n.category] = (catCounts[n.category] || 0) + 1; });
       const topCat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '—';
 
       document.getElementById('stat-total').textContent = state.notes.length;
@@ -1176,10 +1124,7 @@
       const year = state.calendarDate.getFullYear();
       const month = state.calendarDate.getMonth();
 
-      monthLabel.textContent = new Date(year, month, 1).toLocaleDateString('fr-FR', {
-        month: 'long',
-        year: 'numeric'
-      });
+      monthLabel.textContent = new Date(year, month, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
 
       const notesByDay = {};
       state.notes.forEach(n => {
@@ -1194,9 +1139,7 @@
       const todayKey = toDateKey(new Date());
 
       let html = '';
-      for (let i = 0; i < startOffset; i++) {
-        html += `<div class="h-11"></div>`;
-      }
+      for (let i = 0; i < startOffset; i++) html += `<div class="h-11"></div>`;
 
       for (let day = 1; day <= totalDays; day++) {
         const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -1382,7 +1325,6 @@
       document.getElementById('btn-ok-google').addEventListener('click', () => openNoteModal({ autoVoice: true }));
       document.getElementById('fab-mic').addEventListener('click', () => openNoteModal({ autoVoice: true }));
 
-      // Sauvegarde / Restauration
       document.getElementById('btn-backup-menu').addEventListener('click', () => {
         document.getElementById('backup-modal').classList.remove('hidden');
       });
@@ -1397,7 +1339,6 @@
         }
       });
 
-      // Recherche
       const searchInput = document.getElementById('search-input');
       const clearBtn = document.getElementById('btn-clear-search');
       searchInput.addEventListener('input', (e) => {
@@ -1424,7 +1365,6 @@
         renderDashboardNotes();
       });
 
-      // Calendrier
       document.getElementById('btn-prev-month').addEventListener('click', () => {
         state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() - 1, 1);
         renderCalendar();
@@ -1443,7 +1383,6 @@
         openNoteModal({ autoVoice: false, targetDateKey: state.selectedDateStr });
       });
 
-      // Modale Note
       document.getElementById('btn-close-modal').addEventListener('click', closeNoteModal);
       document.getElementById('btn-cancel-modal').addEventListener('click', closeNoteModal);
       document.getElementById('note-modal-backdrop').addEventListener('click', (e) => {
@@ -1459,7 +1398,7 @@
       });
 
       document.getElementById('input-detail').addEventListener('input', (e) => {
-        if (!state.editingNoteId) detectNatureAndCategory(e.target.value);
+        if (!state.editingNoteId) parseVoiceCommands(e.target.value, false);
       });
 
       document.getElementById('btn-add-category').addEventListener('click', async () => {
@@ -1473,8 +1412,11 @@
         e.preventDefault();
         stopRecording();
 
-        const detail = document.getElementById('input-detail').value.trim();
-        if (!detail) return;
+        const rawDetail = document.getElementById('input-detail').value.trim();
+        if (!rawDetail) return;
+
+        // Nettoyer une éventuelle commande vocale tapée au clavier avant d'enregistrer
+        const detail = await parseVoiceCommands(rawDetail, true);
 
         let label = document.getElementById('input-label').value.trim();
         if (!label) {
@@ -1507,7 +1449,6 @@
         closeNoteModal();
       });
 
-      // Modale Suppression
       document.getElementById('btn-cancel-delete').addEventListener('click', closeDeleteModal);
       document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
         if (state.pendingDeleteId) {
@@ -1518,14 +1459,22 @@
       });
     }
 
-    // -------------------- DÉMARRAGE --------------------
-    window.addEventListener('DOMContentLoaded', () => {
+    // -------------------- DÉMARRAGE & DÉTECTION PARAMÈTRE ?vocal=1 --------------------
+    window.addEventListener('DOMContentLoaded', async () => {
       lockPortraitOrientation();
       initTheme();
       updateHeaderDate();
       populateFormSelects();
       bindEvents();
-      initLocalStorage();
+      await initLocalStorage();
+
+      // Si ouvert depuis une Routine Google Assistant avec ?vocal=1
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('vocal') === '1') {
+        // Nettoyer l'URL pour éviter de relancer le micro en cas de rafraîchissement
+        window.history.replaceState({}, document.title, window.location.pathname);
+        openNoteModal({ autoVoice: true });
+      }
     });
   </script>
 </body>
