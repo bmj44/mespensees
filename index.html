@@ -9,19 +9,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Mes Pensées — Assistant & Journal Android</title>
 
-  <!-- Icône intégrée (SVG Data URI) pour l'écran d'accueil Android -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234F46E5'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white'%3E🧠%3C/text%3E%3C/svg%3E" />
 
-  <!-- Manifeste PWA intégré pour verrouiller le mode portrait sur OnePlus / Android -->
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Mes%20Pens%C3%A9es%22%2C%22short_name%22%3A%22Pens%C3%A9es%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230F172A%22%2C%22theme_color%22%3A%22%234F46E5%22%7D" />
 
-  <!-- Police Inter & Material Symbols -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -54,7 +50,6 @@
       touch-action: manipulation;
     }
 
-    /* Adaptation encoche caméra et gestes Android (OnePlus 15) */
     .safe-top {
       padding-top: max(1rem, env(safe-area-inset-top));
     }
@@ -97,7 +92,6 @@
       user-select: none;
     }
 
-    /* Blocage strict du mode paysage sur mobile/tablette */
     #landscape-lock {
       display: none;
     }
@@ -113,7 +107,7 @@
 </head>
 <body class="bg-slate-200 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-[100dvh] flex justify-center transition-colors duration-200">
 
-  <!-- Écran de blocage si le téléphone est basculé en paysage -->
+  <!-- Écran de blocage paysage -->
   <div id="landscape-lock" class="fixed inset-0 z-50 bg-slate-950 text-white flex-col items-center justify-center p-6 text-center select-none">
     <div class="w-16 h-16 rounded-3xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-400 flex items-center justify-center mb-4 animate-bounce">
       <span class="material-symbols-rounded text-4xl">screen_rotation</span>
@@ -124,13 +118,11 @@
     </p>
   </div>
 
-  <!-- Conteneur principal optimisé OnePlus 15 (Portrait plein écran) -->
+  <!-- Conteneur principal -->
   <div id="app-shell" class="w-full max-w-md h-[100dvh] sm:h-[92vh] sm:my-4 sm:rounded-[2.2rem] sm:shadow-2xl sm:border sm:border-slate-300/70 dark:sm:border-slate-800 bg-slate-50 dark:bg-slate-900 flex flex-col relative overflow-hidden">
 
-    <!-- Bloc supérieur fixe (En-tête + Navigation & Micro) -->
+    <!-- Bloc supérieur fixe -->
     <div class="sticky top-0 z-20 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 safe-top">
-      
-      <!-- Barre d'application supérieure -->
       <header class="px-4 pb-2 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-2xl bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20">
@@ -140,12 +132,11 @@
             <h1 class="text-base font-bold tracking-tight leading-tight truncate">Mes Pensées</h1>
             <p id="sync-status" class="text-[10px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0"></span>
-              Stocké sur ce tel
+              Vérification...
             </p>
           </div>
         </div>
 
-        <!-- Date du jour centrée en haut -->
         <div class="shrink-0">
           <span id="header-today-date" class="inline-block px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/70 dark:border-indigo-800/60 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 capitalize">
             Aujourd'hui
@@ -153,13 +144,11 @@
         </div>
 
         <div class="flex items-center gap-0.5 shrink-0">
-          <!-- Bouton Sauvegarde / Restauration -->
           <button id="btn-backup-menu" type="button" aria-label="Sauvegarde et restauration"
             class="p-2 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition active:scale-95">
             <span class="material-symbols-rounded text-[21px]">save</span>
           </button>
 
-          <!-- Bouton Thème (Auto -> Clair -> Sombre) -->
           <button id="btn-theme-toggle" type="button" aria-label="Mode d'affichage : Auto" title="Thème : Auto (système)"
             class="p-2 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition active:scale-95">
             <span id="theme-icon" class="material-symbols-rounded text-[21px]">brightness_auto</span>
@@ -167,7 +156,6 @@
         </div>
       </header>
 
-      <!-- Barre de navigation supérieure + Bouton Micro Central -->
       <nav class="px-6 py-2 flex items-center justify-between">
         <button id="nav-dashboard" type="button" class="flex flex-col items-center gap-0.5 py-1.5 px-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 transition">
           <span class="material-symbols-rounded text-[22px]">dashboard</span>
@@ -184,6 +172,11 @@
           <span class="text-[11px] font-semibold">Calendrier</span>
         </button>
       </nav>
+    </div>
+
+    <!-- Bandeau d'alerte si stockage bloqué (file:// ou navigation privée) -->
+    <div id="storage-warning" class="hidden mx-4 mt-3 p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs leading-relaxed">
+      <strong>Attention :</strong> Le stockage local est bloqué par ton navigateur (mode privé ou fichier ouvert en local). Ouvre la page via ton lien <strong>GitHub Pages</strong> en navigation normale pour conserver tes pensées.
     </div>
 
     <!-- Bandeau d'accès rapide "Ok Google" -->
@@ -210,7 +203,6 @@
       <!-- ==================== VUE 1 : TABLEAU DE BORD ==================== -->
       <section id="view-dashboard" class="space-y-4">
 
-        <!-- Compteurs synthétiques -->
         <div class="grid grid-cols-3 gap-2.5">
           <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
             <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Total</p>
@@ -226,7 +218,6 @@
           </div>
         </div>
 
-        <!-- Champ de recherche instantanée -->
         <div class="relative">
           <span class="material-symbols-rounded absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
           <input id="search-input" type="text" placeholder="Rechercher par libellé, détail, nature, catégorie..."
@@ -236,7 +227,6 @@
           </button>
         </div>
 
-        <!-- Filtres interactifs (Chips Nature & Catégorie) -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Filtres rapides</span>
@@ -249,7 +239,6 @@
           <div id="filter-categories" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
 
-        <!-- Liste des notes -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-bold text-slate-700 dark:text-slate-200">Vos enregistrements</h2>
@@ -357,6 +346,20 @@
               <span class="material-symbols-rounded text-[14px]">auto_awesome</span>
               <span id="auto-detect-text">Suggestion appliquée</span>
             </p>
+          </div>
+
+          <!-- Date et heure de la pensée (modifiable) -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="input-date" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Date</label>
+              <input id="input-date" type="date" required
+                class="w-full px-3 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+            </div>
+            <div>
+              <label for="input-time" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Heure</label>
+              <input id="input-time" type="time" required
+                class="w-full px-3 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+            </div>
           </div>
 
           <!-- Libellé -->
@@ -470,11 +473,13 @@
 
   </div>
 
-  <!-- ==================== LOGIQUE APPLICATIVE & STOCKAGE LOCAL ==================== -->
+  <!-- ==================== LOGIQUE APPLICATIVE & DOUBLE STOCKAGE LOCAL ==================== -->
   <script>
     const STORAGE_NOTES_KEY = 'mes_pensees_notes_v1';
     const STORAGE_CATS_KEY = 'mes_pensees_categories_v1';
-    const STORAGE_THEME_KEY = 'mes_pensees_theme_mode_v1'; // 'auto' | 'light' | 'dark'
+    const STORAGE_THEME_KEY = 'mes_pensees_theme_mode_v1';
+    const IDB_NAME = 'MesPenseesDB';
+    const IDB_STORE = 'stateStore';
 
     const NATURES = [
       { id: 'Pensée', color: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300', dot: 'bg-indigo-500' },
@@ -507,7 +512,8 @@
     const state = {
       notes: [],
       customCategories: [],
-      themeMode: 'auto', // 'auto' | 'light' | 'dark'
+      themeMode: 'auto',
+      storageAvailable: true,
       currentView: 'dashboard',
       searchQuery: '',
       filterNature: '',
@@ -520,6 +526,161 @@
       isRecording: false,
       recognition: null
     };
+
+    // -------------------- DOUBLE PERSISTANCE (LOCALSTORAGE + INDEXEDDB) --------------------
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('IndexedDB indisponible'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function writeIDB(key, value) {
+      try {
+        const db = await openIDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(value, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function readIDB(key) {
+      try {
+        const db = await openIDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result ?? null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function checkStorageHealth() {
+      const isFileProtocol = window.location.protocol === 'file:';
+      let canWriteLS = false;
+      try {
+        const testKey = '__test_storage__';
+        localStorage.setItem(testKey, '1');
+        canWriteLS = localStorage.getItem(testKey) === '1';
+        localStorage.removeItem(testKey);
+      } catch (e) {
+        canWriteLS = false;
+      }
+
+      state.storageAvailable = canWriteLS && !isFileProtocol;
+      const warnEl = document.getElementById('storage-warning');
+      if (!state.storageAvailable) {
+        warnEl.classList.remove('hidden');
+        setSyncStatus('Stockage non persistant', 'bg-rose-500');
+      } else {
+        warnEl.classList.add('hidden');
+        setSyncStatus('Stocké sur ce tel', 'bg-emerald-500');
+      }
+    }
+
+    async function initLocalStorage() {
+      checkStorageHealth();
+
+      let loadedNotes = null;
+      let loadedCats = null;
+
+      try {
+        const rawNotes = localStorage.getItem(STORAGE_NOTES_KEY);
+        if (rawNotes !== null) loadedNotes = JSON.parse(rawNotes);
+        const rawCats = localStorage.getItem(STORAGE_CATS_KEY);
+        if (rawCats !== null) loadedCats = JSON.parse(rawCats);
+      } catch (e) {}
+
+      // Secours via IndexedDB si localStorage a été vidé
+      if (loadedNotes === null) {
+        const idbNotes = await readIDB(STORAGE_NOTES_KEY);
+        if (Array.isArray(idbNotes)) {
+          loadedNotes = idbNotes;
+          try { localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(idbNotes)); } catch (e) {}
+        }
+      }
+      if (loadedCats === null) {
+        const idbCats = await readIDB(STORAGE_CATS_KEY);
+        if (Array.isArray(idbCats)) {
+          loadedCats = idbCats;
+          try { localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(idbCats)); } catch (e) {}
+        }
+      }
+
+      state.notes = Array.isArray(loadedNotes) ? loadedNotes : [];
+      state.customCategories = Array.isArray(loadedCats) ? loadedCats : [];
+      state.notes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+      renderAll();
+    }
+
+    async function persistNotes() {
+      const serialized = JSON.stringify(state.notes);
+      let savedOK = false;
+      try {
+        localStorage.setItem(STORAGE_NOTES_KEY, serialized);
+        savedOK = localStorage.getItem(STORAGE_NOTES_KEY) === serialized;
+      } catch (err) {
+        savedOK = false;
+      }
+      const idbOK = await writeIDB(STORAGE_NOTES_KEY, state.notes);
+
+      if (!savedOK && !idbOK) {
+        showToast('Alerte : stockage bloqué par le navigateur');
+      }
+    }
+
+    async function saveNoteToStore(noteData, editId = null) {
+      if (editId) {
+        const idx = state.notes.findIndex(n => n.id === editId);
+        if (idx !== -1) state.notes[idx] = { ...state.notes[idx], ...noteData };
+      } else {
+        state.notes.unshift({ id: 'local-' + Date.now(), ...noteData });
+      }
+      state.notes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      await persistNotes();
+      renderAll();
+    }
+
+    async function deleteNoteFromStore(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      await persistNotes();
+      renderAll();
+    }
+
+    async function addCustomCategory(catName) {
+      const clean = catName.trim();
+      if (!clean) return false;
+      if (getAllCategories().some(c => c.toLowerCase() === clean.toLowerCase())) {
+        showToast('Cette catégorie existe déjà');
+        return false;
+      }
+      state.customCategories = [...state.customCategories, clean];
+      try {
+        localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(state.customCategories));
+      } catch (err) {}
+      await writeIDB(STORAGE_CATS_KEY, state.customCategories);
+      populateFormSelects(clean);
+      renderFilters();
+      showToast(`Catégorie « ${clean} » ajoutée`);
+      return true;
+    }
 
     // -------------------- GESTION DU THÈME (AUTO / CLAIR / SOMBRE) --------------------
     const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -534,13 +695,11 @@
       const isDark = mode === 'dark' || (mode === 'auto' && systemDarkQuery.matches);
       html.classList.toggle('dark', isDark);
 
-      // Mettre à jour la couleur de la barre de statut Android
       const metaTheme = document.getElementById('meta-theme-color');
       if (metaTheme) {
         metaTheme.setAttribute('content', isDark ? '#0F172A' : '#F8FAFC');
       }
 
-      // Mettre à jour l'icône et le libellé du bouton
       const icon = document.getElementById('theme-icon');
       const btn = document.getElementById('btn-theme-toggle');
       const labels = {
@@ -575,7 +734,6 @@
 
       applyTheme(savedMode, false);
 
-      // Écouter en temps réel le basculement clair/sombre du téléphone
       const onSystemThemeChange = () => {
         if (state.themeMode === 'auto') {
           applyTheme('auto', false);
@@ -594,11 +752,24 @@
       }
     }
 
+    // -------------------- UTILITAIRES DE DATE --------------------
     function toDateKey(date) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, '0');
       const d = String(date.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
+    }
+
+    function toTimeInputString(date) {
+      const h = String(date.getHours()).padStart(2, '0');
+      const min = String(date.getMinutes()).padStart(2, '0');
+      return `${h}:${min}`;
+    }
+
+    function buildDateFromInputs(dateStr, timeStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const [h, min] = (timeStr || '12:00').split(':').map(Number);
+      return new Date(y, m - 1, d, h || 0, min || 0, 0);
     }
 
     function updateHeaderDate() {
@@ -667,74 +838,6 @@
       el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${colorClass} inline-block shrink-0"></span> ${text}`;
     }
 
-    // -------------------- STOCKAGE LOCAL TÉLÉPHONE --------------------
-    function initLocalStorage() {
-      try {
-        const savedCats = localStorage.getItem(STORAGE_CATS_KEY);
-        if (savedCats) {
-          state.customCategories = JSON.parse(savedCats);
-        }
-
-        const savedNotes = localStorage.getItem(STORAGE_NOTES_KEY);
-        if (savedNotes !== null) {
-          state.notes = JSON.parse(savedNotes);
-        } else {
-          state.notes = [];
-        }
-
-        state.notes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-        setSyncStatus('Stocké sur ce tel', 'bg-emerald-500');
-      } catch (err) {
-        console.error('Erreur stockage local :', err);
-        setSyncStatus('Stockage local limité', 'bg-amber-500');
-        state.notes = [];
-      }
-      renderAll();
-    }
-
-    function persistNotes() {
-      try {
-        localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(state.notes));
-      } catch (err) {
-        showToast('Erreur : mémoire du téléphone pleine ou bloquée');
-      }
-    }
-
-    function saveNoteToStore(noteData, editId = null) {
-      if (editId) {
-        const idx = state.notes.findIndex(n => n.id === editId);
-        if (idx !== -1) state.notes[idx] = { ...state.notes[idx], ...noteData };
-      } else {
-        state.notes.unshift({ id: 'local-' + Date.now(), ...noteData });
-      }
-      state.notes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-      persistNotes();
-      renderAll();
-    }
-
-    function deleteNoteFromStore(id) {
-      state.notes = state.notes.filter(n => n.id !== id);
-      persistNotes();
-      renderAll();
-    }
-
-    function addCustomCategory(catName) {
-      const clean = catName.trim();
-      if (!clean) return false;
-      if (getAllCategories().some(c => c.toLowerCase() === clean.toLowerCase())) {
-        showToast('Cette catégorie existe déjà');
-        return false;
-      }
-      state.customCategories = [...state.customCategories, clean];
-      try {
-        localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(state.customCategories));
-      } catch (err) {}
-      populateFormSelects(clean);
-      renderFilters();
-      showToast(`Catégorie « ${clean} » ajoutée`);
-      return true;
-    }
-
     // -------------------- EXPORT / IMPORT SAUVEGARDE JSON --------------------
     function exportDataJSON() {
       const payload = {
@@ -757,16 +860,17 @@
 
     function importDataJSON(file) {
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = async (e) => {
         try {
           const data = JSON.parse(e.target.result);
           if (!Array.isArray(data.notes)) throw new Error('Format invalide');
           state.notes = data.notes;
           if (Array.isArray(data.customCategories)) {
             state.customCategories = data.customCategories;
-            localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(state.customCategories));
+            try { localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(state.customCategories)); } catch (err) {}
+            await writeIDB(STORAGE_CATS_KEY, state.customCategories);
           }
-          persistNotes();
+          await persistNotes();
           renderAll();
           document.getElementById('backup-modal').classList.add('hidden');
           showToast(`${state.notes.length} pensée(s) restaurée(s)`);
@@ -1163,6 +1267,15 @@
       catSel.value = prevCat;
     }
 
+    function updateModalTimestampPreview() {
+      const dateVal = document.getElementById('input-date').value;
+      const timeVal = document.getElementById('input-time').value;
+      if (dateVal) {
+        const d = buildDateFromInputs(dateVal, timeVal);
+        document.getElementById('modal-timestamp').textContent = formatFullTimestamp(d.toISOString());
+      }
+    }
+
     function openNoteModal({ autoVoice = false, editId = null, targetDateKey = null } = {}) {
       lockPortraitOrientation();
       populateFormSelects();
@@ -1170,32 +1283,39 @@
       state.targetDateForNewNote = targetDateKey;
 
       const modalTitle = document.getElementById('modal-title');
-      const modalTimestamp = document.getElementById('modal-timestamp');
       const inputLabel = document.getElementById('input-label');
       const inputDetail = document.getElementById('input-detail');
       const inputNature = document.getElementById('input-nature');
       const inputCategory = document.getElementById('input-category');
+      const inputDate = document.getElementById('input-date');
+      const inputTime = document.getElementById('input-time');
+
       document.getElementById('auto-detect-badge').classList.add('hidden');
       document.getElementById('input-new-category').value = '';
 
       if (editId) {
         const note = state.notes.find(n => n.id === editId);
         if (!note) return;
+        const noteDate = new Date(note.createdAt);
         modalTitle.textContent = 'Modifier la pensée';
-        modalTimestamp.textContent = formatFullTimestamp(note.createdAt);
+        inputDate.value = note.dateKey || toDateKey(noteDate);
+        inputTime.value = toTimeInputString(noteDate);
         inputLabel.value = note.label;
         inputDetail.value = note.detail;
         inputNature.value = note.nature;
         inputCategory.value = note.category;
       } else {
         modalTitle.textContent = autoVoice ? 'Ok Google — Dictée vocale' : 'Nouvelle pensée';
-        const refDate = buildDateFromKeyOrNow(targetDateKey);
-        modalTimestamp.textContent = formatFullTimestamp(refDate.toISOString());
+        const now = new Date();
+        inputDate.value = targetDateKey || toDateKey(now);
+        inputTime.value = toTimeInputString(now);
         inputLabel.value = '';
         inputDetail.value = '';
         inputNature.value = 'Pensée';
         inputCategory.value = 'Personnel';
       }
+
+      updateModalTimestampPreview();
 
       const backdrop = document.getElementById('note-modal-backdrop');
       const sheet = document.getElementById('note-modal-sheet');
@@ -1219,13 +1339,6 @@
       sheet.classList.remove('sheet-open');
       sheet.classList.add('sheet-enter');
       setTimeout(() => backdrop.classList.add('hidden'), 250);
-    }
-
-    function buildDateFromKeyOrNow(dateKey) {
-      const now = new Date();
-      if (!dateKey) return now;
-      const [y, m, d] = dateKey.split('-').map(Number);
-      return new Date(y, m - 1, d, now.getHours(), now.getMinutes(), now.getSeconds());
     }
 
     function openDeleteModal(id) {
@@ -1337,6 +1450,9 @@
         if (e.target.id === 'note-modal-backdrop') closeNoteModal();
       });
 
+      document.getElementById('input-date').addEventListener('change', updateModalTimestampPreview);
+      document.getElementById('input-time').addEventListener('change', updateModalTimestampPreview);
+
       document.getElementById('btn-toggle-voice').addEventListener('click', () => {
         if (state.isRecording) stopRecording();
         else startRecording();
@@ -1346,14 +1462,14 @@
         if (!state.editingNoteId) detectNatureAndCategory(e.target.value);
       });
 
-      document.getElementById('btn-add-category').addEventListener('click', () => {
+      document.getElementById('btn-add-category').addEventListener('click', async () => {
         const input = document.getElementById('input-new-category');
-        if (addCustomCategory(input.value)) {
+        if (await addCustomCategory(input.value)) {
           input.value = '';
         }
       });
 
-      document.getElementById('note-form').addEventListener('submit', (e) => {
+      document.getElementById('note-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         stopRecording();
 
@@ -1368,20 +1484,24 @@
 
         const nature = document.getElementById('input-nature').value;
         const category = document.getElementById('input-category').value;
+        const dateVal = document.getElementById('input-date').value || toDateKey(new Date());
+        const timeVal = document.getElementById('input-time').value || toTimeInputString(new Date());
+        const chosenDate = buildDateFromInputs(dateVal, timeVal);
+
+        const payload = {
+          label,
+          detail,
+          nature,
+          category,
+          createdAt: chosenDate.toISOString(),
+          dateKey: dateVal
+        };
 
         if (state.editingNoteId) {
-          saveNoteToStore({ label, detail, nature, category }, state.editingNoteId);
+          await saveNoteToStore(payload, state.editingNoteId);
           showToast('Pensée mise à jour');
         } else {
-          const refDate = buildDateFromKeyOrNow(state.targetDateForNewNote);
-          saveNoteToStore({
-            label,
-            detail,
-            nature,
-            category,
-            createdAt: refDate.toISOString(),
-            dateKey: toDateKey(refDate)
-          });
+          await saveNoteToStore(payload);
           showToast('Pensée enregistrée sur le téléphone');
         }
         closeNoteModal();
@@ -1389,9 +1509,9 @@
 
       // Modale Suppression
       document.getElementById('btn-cancel-delete').addEventListener('click', closeDeleteModal);
-      document.getElementById('btn-confirm-delete').addEventListener('click', () => {
+      document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
         if (state.pendingDeleteId) {
-          deleteNoteFromStore(state.pendingDeleteId);
+          await deleteNoteFromStore(state.pendingDeleteId);
           showToast('Note supprimée');
         }
         closeDeleteModal();
