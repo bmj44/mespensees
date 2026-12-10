@@ -2,8 +2,8 @@
 <html lang="fr" class="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#4F46E5" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta id="meta-theme-color" name="theme-color" content="#F8FAFC" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11,6 +11,9 @@
 
   <!-- Icône intégrée (SVG Data URI) pour l'écran d'accueil Android -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234F46E5'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white'%3E🧠%3C/text%3E%3C/svg%3E" />
+
+  <!-- Manifeste PWA intégré pour verrouiller le mode portrait sur OnePlus / Android -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Mes%20Pens%C3%A9es%22%2C%22short_name%22%3A%22Pens%C3%A9es%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230F172A%22%2C%22theme_color%22%3A%22%234F46E5%22%7D" />
 
   <!-- Police Inter & Material Symbols -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,6 +51,18 @@
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
+      touch-action: manipulation;
+    }
+
+    /* Adaptation encoche caméra et gestes Android (OnePlus 15) */
+    .safe-top {
+      padding-top: max(1rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(2.25rem, env(safe-area-inset-bottom));
+    }
+    .safe-sheet-bottom {
+      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -81,18 +96,42 @@
       font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
       user-select: none;
     }
+
+    /* Blocage strict du mode paysage sur mobile/tablette */
+    #landscape-lock {
+      display: none;
+    }
+    @media screen and (orientation: landscape) and (max-height: 550px) {
+      #landscape-lock {
+        display: flex;
+      }
+      #app-shell {
+        display: none;
+      }
+    }
   </style>
 </head>
-<body class="bg-slate-200 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex justify-center transition-colors duration-200">
+<body class="bg-slate-200 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-[100dvh] flex justify-center transition-colors duration-200">
 
-  <!-- Conteneur principal style Android -->
-  <div id="app-shell" class="w-full max-w-md min-h-screen sm:min-h-[92vh] sm:my-4 sm:rounded-[2.2rem] sm:shadow-2xl sm:border sm:border-slate-300/70 dark:sm:border-slate-800 bg-slate-50 dark:bg-slate-900 flex flex-col relative overflow-hidden">
+  <!-- Écran de blocage si le téléphone est basculé en paysage -->
+  <div id="landscape-lock" class="fixed inset-0 z-50 bg-slate-950 text-white flex-col items-center justify-center p-6 text-center select-none">
+    <div class="w-16 h-16 rounded-3xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-400 flex items-center justify-center mb-4 animate-bounce">
+      <span class="material-symbols-rounded text-4xl">screen_rotation</span>
+    </div>
+    <h2 class="text-lg font-bold tracking-tight">Mode portrait requis</h2>
+    <p class="text-xs text-slate-400 max-w-xs mt-1.5 leading-relaxed">
+      Veuillez redresser votre OnePlus 15 à la verticale pour utiliser <strong class="text-slate-200">Mes Pensées</strong>.
+    </p>
+  </div>
+
+  <!-- Conteneur principal optimisé OnePlus 15 (Portrait plein écran) -->
+  <div id="app-shell" class="w-full max-w-md h-[100dvh] sm:h-[92vh] sm:my-4 sm:rounded-[2.2rem] sm:shadow-2xl sm:border sm:border-slate-300/70 dark:sm:border-slate-800 bg-slate-50 dark:bg-slate-900 flex flex-col relative overflow-hidden">
 
     <!-- Bloc supérieur fixe (En-tête + Navigation & Micro) -->
-    <div class="sticky top-0 z-20 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="sticky top-0 z-20 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 safe-top">
       
       <!-- Barre d'application supérieure -->
-      <header class="px-3.5 pt-4 pb-2 flex items-center justify-between gap-2">
+      <header class="px-4 pb-2 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-2xl bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20">
             <span class="material-symbols-rounded text-[20px]">psychology</span>
@@ -117,20 +156,20 @@
           <!-- Bouton Sauvegarde / Restauration -->
           <button id="btn-backup-menu" type="button" aria-label="Sauvegarde et restauration"
             class="p-2 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition active:scale-95">
-            <span class="material-symbols-rounded text-[20px]">save</span>
+            <span class="material-symbols-rounded text-[21px]">save</span>
           </button>
 
-          <!-- Bouton Thème -->
-          <button id="btn-theme-toggle" type="button" aria-label="Changer de thème"
+          <!-- Bouton Thème (Auto -> Clair -> Sombre) -->
+          <button id="btn-theme-toggle" type="button" aria-label="Mode d'affichage : Auto" title="Thème : Auto (système)"
             class="p-2 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition active:scale-95">
-            <span id="theme-icon" class="material-symbols-rounded text-[20px]">dark_mode</span>
+            <span id="theme-icon" class="material-symbols-rounded text-[21px]">brightness_auto</span>
           </button>
         </div>
       </header>
 
       <!-- Barre de navigation supérieure + Bouton Micro Central -->
       <nav class="px-6 py-2 flex items-center justify-between">
-        <button id="nav-dashboard" type="button" class="flex flex-col items-center gap-0.5 py-1.5 px-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 transition">
+        <button id="nav-dashboard" type="button" class="flex flex-col items-center gap-0.5 py-1.5 px-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 transition">
           <span class="material-symbols-rounded text-[22px]">dashboard</span>
           <span class="text-[11px] font-semibold">Tableau</span>
         </button>
@@ -140,7 +179,7 @@
           <span class="material-symbols-rounded text-[28px]">mic</span>
         </button>
 
-        <button id="nav-calendar" type="button" class="flex flex-col items-center gap-0.5 py-1.5 px-4 rounded-2xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
+        <button id="nav-calendar" type="button" class="flex flex-col items-center gap-0.5 py-1.5 px-5 rounded-2xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
           <span class="material-symbols-rounded text-[22px]">calendar_month</span>
           <span class="text-[11px] font-semibold">Calendrier</span>
         </button>
@@ -148,7 +187,7 @@
     </div>
 
     <!-- Bandeau d'accès rapide "Ok Google" -->
-    <div class="px-4 pt-3 pb-1">
+    <div class="px-4 pt-3 pb-1 shrink-0">
       <button id="btn-ok-google" type="button"
         class="w-full group flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-all active:scale-[0.98] text-left">
         <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 via-indigo-500 to-rose-500 text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
@@ -166,7 +205,7 @@
     </div>
 
     <!-- Zone de contenu principal scrollable -->
-    <main class="flex-1 overflow-y-auto px-4 pt-3 pb-10 space-y-4">
+    <main class="flex-1 overflow-y-auto px-4 pt-3 safe-bottom space-y-4">
 
       <!-- ==================== VUE 1 : TABLEAU DE BORD ==================== -->
       <section id="view-dashboard" class="space-y-4">
@@ -269,7 +308,7 @@
 
     <!-- ==================== BOTTOM SHEET : CAPTURE / ÉDITION ==================== -->
     <div id="note-modal-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
-      <div id="note-modal-sheet" class="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col transition-transform duration-300 sheet-enter">
+      <div id="note-modal-sheet" class="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92dvh] flex flex-col transition-transform duration-300 sheet-enter">
 
         <div class="flex justify-center pt-3 pb-1 sm:hidden">
           <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
@@ -285,7 +324,7 @@
           </button>
         </div>
 
-        <form id="note-form" class="p-5 overflow-y-auto space-y-4">
+        <form id="note-form" class="p-5 safe-sheet-bottom overflow-y-auto space-y-4">
 
           <!-- Zone Dictée Vocale -->
           <div id="voice-box" class="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60 p-3.5 flex items-center justify-between gap-3">
@@ -313,7 +352,7 @@
           <div>
             <label for="input-detail" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Détail de la pensée / note *</label>
             <textarea id="input-detail" rows="3" required placeholder="Dictez ou écrivez votre pensée ici..."
-              class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 resize-none"></textarea>
+              class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 resize-none"></textarea>
             <p id="auto-detect-badge" class="hidden text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1">
               <span class="material-symbols-rounded text-[14px]">auto_awesome</span>
               <span id="auto-detect-text">Suggestion appliquée</span>
@@ -326,7 +365,7 @@
               Libellé <span class="font-normal text-slate-400">(auto-généré si vide)</span>
             </label>
             <input id="input-label" type="text" placeholder="Ex: Idée cadeau anniversaire..."
-              class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500" />
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500" />
           </div>
 
           <!-- Nature & Catégorie -->
@@ -348,9 +387,9 @@
           <!-- Ajout rapide d'une catégorie personnalisée -->
           <div class="flex items-center gap-2">
             <input id="input-new-category" type="text" placeholder="Nouvelle catégorie personnalisée..."
-              class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+              class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
             <button id="btn-add-category" type="button"
-              class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-semibold transition">
+              class="px-3.5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-semibold transition">
               + Ajouter
             </button>
           </div>
@@ -358,11 +397,11 @@
           <!-- Boutons d'action -->
           <div class="pt-2 flex gap-2.5">
             <button id="btn-cancel-modal" type="button"
-              class="flex-1 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+              class="flex-1 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
               Annuler
             </button>
             <button id="btn-save-note" type="submit"
-              class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-600/25 transition active:scale-[0.98]">
+              class="flex-1 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-600/25 transition active:scale-[0.98]">
               Enregistrer
             </button>
           </div>
@@ -386,17 +425,17 @@
         </div>
 
         <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-          Vos pensées sont enregistrées uniquement sur ce téléphone. Exportez une copie de secours en cas de changement d'appareil.
+          Vos pensées sont enregistrées uniquement sur votre OnePlus 15. Exportez une copie de secours en cas de changement d'appareil.
         </p>
 
         <div class="space-y-2.5">
           <button id="btn-export-json" type="button"
-            class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+            class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
             <span class="material-symbols-rounded text-[18px]">download</span>
             Exporter mes pensées (.json)
           </button>
 
-          <label class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition">
+          <label class="w-full py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition">
             <span class="material-symbols-rounded text-[18px]">upload</span>
             Importer une sauvegarde (.json)
             <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
@@ -435,6 +474,7 @@
   <script>
     const STORAGE_NOTES_KEY = 'mes_pensees_notes_v1';
     const STORAGE_CATS_KEY = 'mes_pensees_categories_v1';
+    const STORAGE_THEME_KEY = 'mes_pensees_theme_mode_v1'; // 'auto' | 'light' | 'dark'
 
     const NATURES = [
       { id: 'Pensée', color: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300', dot: 'bg-indigo-500' },
@@ -467,6 +507,7 @@
     const state = {
       notes: [],
       customCategories: [],
+      themeMode: 'auto', // 'auto' | 'light' | 'dark'
       currentView: 'dashboard',
       searchQuery: '',
       filterNature: '',
@@ -479,6 +520,79 @@
       isRecording: false,
       recognition: null
     };
+
+    // -------------------- GESTION DU THÈME (AUTO / CLAIR / SOMBRE) --------------------
+    const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function applyTheme(mode, notify = false) {
+      state.themeMode = mode;
+      try {
+        localStorage.setItem(STORAGE_THEME_KEY, mode);
+      } catch (e) {}
+
+      const html = document.documentElement;
+      const isDark = mode === 'dark' || (mode === 'auto' && systemDarkQuery.matches);
+      html.classList.toggle('dark', isDark);
+
+      // Mettre à jour la couleur de la barre de statut Android
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', isDark ? '#0F172A' : '#F8FAFC');
+      }
+
+      // Mettre à jour l'icône et le libellé du bouton
+      const icon = document.getElementById('theme-icon');
+      const btn = document.getElementById('btn-theme-toggle');
+      const labels = {
+        auto: { icon: 'brightness_auto', title: 'Thème : Auto (système)', toast: 'Thème : Automatique (téléphone)' },
+        light: { icon: 'light_mode', title: 'Thème : Clair forcé', toast: 'Thème : Mode clair' },
+        dark: { icon: 'dark_mode', title: 'Thème : Sombre forcé', toast: 'Thème : Mode sombre' }
+      };
+
+      const cfg = labels[mode] || labels.auto;
+      if (icon) icon.textContent = cfg.icon;
+      if (btn) {
+        btn.setAttribute('title', cfg.title);
+        btn.setAttribute('aria-label', cfg.title);
+      }
+      if (notify) showToast(cfg.toast);
+    }
+
+    function cycleThemeMode() {
+      const order = ['auto', 'light', 'dark'];
+      const next = order[(order.indexOf(state.themeMode) + 1) % order.length];
+      applyTheme(next, true);
+    }
+
+    function initTheme() {
+      let savedMode = 'auto';
+      try {
+        const stored = localStorage.getItem(STORAGE_THEME_KEY);
+        if (stored === 'auto' || stored === 'light' || stored === 'dark') {
+          savedMode = stored;
+        }
+      } catch (e) {}
+
+      applyTheme(savedMode, false);
+
+      // Écouter en temps réel le basculement clair/sombre du téléphone
+      const onSystemThemeChange = () => {
+        if (state.themeMode === 'auto') {
+          applyTheme('auto', false);
+        }
+      };
+      if (typeof systemDarkQuery.addEventListener === 'function') {
+        systemDarkQuery.addEventListener('change', onSystemThemeChange);
+      } else if (typeof systemDarkQuery.addListener === 'function') {
+        systemDarkQuery.addListener(onSystemThemeChange);
+      }
+    }
+
+    function lockPortraitOrientation() {
+      if (screen.orientation && typeof screen.orientation.lock === 'function') {
+        screen.orientation.lock('portrait').catch(() => {});
+      }
+    }
 
     function toDateKey(date) {
       const y = date.getFullYear();
@@ -565,8 +679,7 @@
         if (savedNotes !== null) {
           state.notes = JSON.parse(savedNotes);
         } else {
-          state.notes = buildSeedNotes();
-          localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(state.notes));
+          state.notes = [];
         }
 
         state.notes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -574,42 +687,9 @@
       } catch (err) {
         console.error('Erreur stockage local :', err);
         setSyncStatus('Stockage local limité', 'bg-amber-500');
-        state.notes = buildSeedNotes();
+        state.notes = [];
       }
       renderAll();
-    }
-
-    function buildSeedNotes() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = now.getMonth();
-      const todayDay = now.getDate();
-
-      const makeDate = (dayOffset, hour, min) => {
-        const d = new Date(y, m, Math.max(1, Math.min(28, todayDay + dayOffset)), hour, min);
-        return d.toISOString();
-      };
-
-      return [
-        {
-          id: 'seed-1',
-          label: 'Bienvenue dans Mes Pensées',
-          detail: 'Toutes vos notes et dictées vocales sont enregistrées directement dans la mémoire de votre téléphone.',
-          nature: 'Pensée',
-          category: 'Personnel',
-          createdAt: makeDate(0, 9, 15),
-          dateKey: toDateKey(new Date(makeDate(0, 9, 15)))
-        },
-        {
-          id: 'seed-2',
-          label: 'Rendez-vous dentiste à confirmer',
-          detail: 'Appeler le cabinet médical pour décaler le contrôle annuel en fin d\'après-midi.',
-          nature: 'Tâche',
-          category: 'Santé',
-          createdAt: makeDate(-1, 14, 30),
-          dateKey: toDateKey(new Date(makeDate(-1, 14, 30)))
-        }
-      ];
     }
 
     function persistNotes() {
@@ -974,7 +1054,7 @@
         container.innerHTML = `
           <div class="text-center py-10 px-4 bg-white dark:bg-slate-800/60 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
             <span class="material-symbols-rounded text-4xl text-slate-300 dark:text-slate-600">search_off</span>
-            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-2">Aucune pensée trouvée</p>
+            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-2">Aucune pensée enregistrée</p>
             <p class="text-xs text-slate-400 mt-1">Appuyez sur le micro ci-dessus pour dicter votre première note.</p>
           </div>`;
         return;
@@ -1084,6 +1164,7 @@
     }
 
     function openNoteModal({ autoVoice = false, editId = null, targetDateKey = null } = {}) {
+      lockPortraitOrientation();
       populateFormSelects();
       state.editingNoteId = editId;
       state.targetDateForNewNote = targetDateKey;
@@ -1157,7 +1238,7 @@
       document.getElementById('delete-modal').classList.add('hidden');
     }
 
-    // -------------------- NAVIGATION & THÈME --------------------
+    // -------------------- NAVIGATION --------------------
     function switchView(view) {
       state.currentView = view;
       const dash = document.getElementById('view-dashboard');
@@ -1168,26 +1249,20 @@
       if (view === 'dashboard') {
         dash.classList.remove('hidden');
         cal.classList.add('hidden');
-        navDash.className = 'flex flex-col items-center gap-0.5 py-1.5 px-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 transition';
-        navCal.className = 'flex flex-col items-center gap-0.5 py-1.5 px-4 rounded-2xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
+        navDash.className = 'flex flex-col items-center gap-0.5 py-1.5 px-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 transition';
+        navCal.className = 'flex flex-col items-center gap-0.5 py-1.5 px-5 rounded-2xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
       } else {
         dash.classList.add('hidden');
         cal.classList.remove('hidden');
-        navCal.className = 'flex flex-col items-center gap-0.5 py-1.5 px-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 transition';
-        navDash.className = 'flex flex-col items-center gap-0.5 py-1.5 px-4 rounded-2xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
+        navCal.className = 'flex flex-col items-center gap-0.5 py-1.5 px-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 transition';
+        navDash.className = 'flex flex-col items-center gap-0.5 py-1.5 px-5 rounded-2xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
         renderCalendar();
       }
     }
 
-    function toggleTheme() {
-      const html = document.documentElement;
-      const isDark = html.classList.toggle('dark');
-      document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
-    }
-
     // -------------------- ÉVÉNEMENTS --------------------
     function bindEvents() {
-      document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
+      document.getElementById('btn-theme-toggle').addEventListener('click', cycleThemeMode);
       document.getElementById('nav-dashboard').addEventListener('click', () => switchView('dashboard'));
       document.getElementById('nav-calendar').addEventListener('click', () => switchView('calendar'));
 
@@ -1325,10 +1400,8 @@
 
     // -------------------- DÉMARRAGE --------------------
     window.addEventListener('DOMContentLoaded', () => {
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.documentElement.classList.add('dark');
-        document.getElementById('theme-icon').textContent = 'light_mode';
-      }
+      lockPortraitOrientation();
+      initTheme();
       updateHeaderDate();
       populateFormSelects();
       bindEvents();
