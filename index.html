@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta id="meta-theme-color" name="theme-color" content="#F1F5F9" />
+  <meta id="meta-theme-color" name="theme-color" content="#F8FAFC" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Mes Pensées — Assistant & Journal Android</title>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230284C7'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white'%3E🧠%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234F46E5'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white'%3E🧠%3C/text%3E%3C/svg%3E" />
 
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Mes%20Pens%C3%A9es%22%2C%22short_name%22%3A%22Pens%C3%A9es%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230F172A%22%2C%22theme_color%22%3A%22%230284C7%22%7D" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Mes%20Pens%C3%A9es%22%2C%22short_name%22%3A%22Pens%C3%A9es%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230F172A%22%2C%22theme_color%22%3A%22%234F46E5%22%7D" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,6 +26,16 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            m3: {
+              primary: '#4F46E5',
+              primaryDark: '#818CF8',
+              surface: '#F8FAFC',
+              surfaceDark: '#0F172A',
+              card: '#FFFFFF',
+              cardDark: '#1E293B',
+            }
           }
         }
       }
@@ -99,7 +109,7 @@
 
   <!-- Écran de blocage paysage -->
   <div id="landscape-lock" class="fixed inset-0 z-50 bg-slate-950 text-white flex-col items-center justify-center p-6 text-center select-none">
-    <div class="w-16 h-16 rounded-3xl bg-sky-500/20 border border-sky-400/40 text-sky-400 flex items-center justify-center mb-4 animate-bounce">
+    <div class="w-16 h-16 rounded-3xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-400 flex items-center justify-center mb-4 animate-bounce">
       <span class="material-symbols-rounded text-4xl">screen_rotation</span>
     </div>
     <h2 class="text-lg font-bold tracking-tight">Mode portrait requis</h2>
@@ -108,14 +118,14 @@
     </p>
   </div>
 
-  <!-- Conteneur principal épuré (Palette gris doux, blanc et bleu clair) -->
-  <div id="app-shell" class="w-full max-w-md h-[100dvh] sm:h-[92vh] sm:my-4 sm:rounded-[2.2rem] sm:shadow-2xl sm:border sm:border-slate-300/80 dark:sm:border-slate-800 bg-slate-100 dark:bg-slate-900 flex flex-col relative overflow-hidden">
+  <!-- Conteneur principal (Charte graphique initiale ardoise & indigo) -->
+  <div id="app-shell" class="w-full max-w-md h-[100dvh] sm:h-[92vh] sm:my-4 sm:rounded-[2.2rem] sm:shadow-2xl sm:border sm:border-slate-300/70 dark:sm:border-slate-800 bg-slate-50 dark:bg-slate-900 flex flex-col relative overflow-hidden">
 
-    <!-- Bloc supérieur fixe (En-tête + Menu d'icônes & Micro) -->
-    <div class="sticky top-0 z-20 bg-slate-100/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/90 dark:border-slate-800 safe-top">
+    <!-- Bloc supérieur fixe -->
+    <div class="sticky top-0 z-20 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 safe-top">
       <header class="px-4 pb-2 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-2xl bg-sky-600 dark:bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-sm shadow-sky-600/20">
+          <div class="w-9 h-9 rounded-2xl bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20">
             <span class="material-symbols-rounded text-[20px]">psychology</span>
           </div>
           <div class="min-w-0">
@@ -129,47 +139,52 @@
 
         <!-- Date du jour centrée en haut -->
         <div class="shrink-0">
-          <span id="header-today-date" class="inline-block px-2.5 py-1 rounded-full bg-sky-50 dark:bg-sky-950/70 border border-sky-200/80 dark:border-sky-800/60 text-[11px] font-semibold text-sky-700 dark:text-sky-300 capitalize">
+          <span id="header-today-date" class="inline-block px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/70 dark:border-indigo-800/60 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 capitalize">
             Aujourd'hui
           </span>
         </div>
 
         <div class="flex items-center gap-0.5 shrink-0">
           <button id="btn-backup-menu" type="button" aria-label="Sauvegarde et restauration"
-            class="p-2 rounded-full hover:bg-slate-200/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition active:scale-95">
-            <span class="material-symbols-rounded text-[21px]">cloud_sync</span>
+            class="p-2 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition active:scale-95">
+            <span class="material-symbols-rounded text-[21px]">save</span>
           </button>
 
           <button id="btn-theme-toggle" type="button" aria-label="Mode d'affichage : Auto" title="Thème : Auto (système)"
-            class="p-2 rounded-full hover:bg-slate-200/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition active:scale-95">
+            class="p-2 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition active:scale-95">
             <span id="theme-icon" class="material-symbols-rounded text-[21px]">brightness_auto</span>
           </button>
         </div>
       </header>
 
-      <!-- Menu d'accueil épuré : Tableau | Filtres | Micro | Calendrier -->
-      <nav class="px-3 py-2 flex items-center justify-around gap-1">
+      <!-- Menu d'accueil : Tableau | Filtres | + (Texte) | Micro (Vocal) | Calendrier -->
+      <nav class="px-2.5 py-2 flex items-center justify-between gap-1">
         <button id="nav-dashboard" type="button"
-          class="flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl bg-sky-100/90 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 transition active:scale-95">
-          <span class="material-symbols-rounded text-[22px]">grid_view</span>
+          class="flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 transition active:scale-95">
+          <span class="material-symbols-rounded text-[21px]">dashboard</span>
           <span class="text-[10px] font-semibold">Tableau</span>
         </button>
 
         <button id="nav-filters" type="button"
-          class="relative flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition active:scale-95">
-          <span class="material-symbols-rounded text-[22px]">tune</span>
+          class="relative flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[21px]">tune</span>
           <span class="text-[10px] font-semibold">Filtres</span>
-          <span id="filter-active-dot" class="hidden absolute top-1.5 right-2.5 w-2 h-2 rounded-full bg-sky-600 dark:bg-sky-400"></span>
+          <span id="filter-active-dot" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
         </button>
 
-        <button id="fab-mic" type="button" aria-label="Nouvelle pensée vocale"
-          class="w-13 h-13 p-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white shadow-md shadow-sky-600/30 flex items-center justify-center transition-transform active:scale-90">
+        <button id="btn-add-text" type="button" aria-label="Créer une pensée sans le micro" title="Nouvelle pensée (texte)"
+          class="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-indigo-600 dark:text-indigo-400 border border-slate-200/90 dark:border-slate-700 shadow-2xs flex items-center justify-center transition-transform active:scale-90">
+          <span class="material-symbols-rounded text-[24px]">add</span>
+        </button>
+
+        <button id="fab-mic" type="button" aria-label="Nouvelle pensée vocale" title="Nouvelle pensée (vocal)"
+          class="w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-600/35 flex items-center justify-center transition-transform active:scale-90">
           <span class="material-symbols-rounded text-[26px]">mic</span>
         </button>
 
         <button id="nav-calendar" type="button"
-          class="flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition active:scale-95">
-          <span class="material-symbols-rounded text-[22px]">calendar_month</span>
+          class="flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[21px]">calendar_month</span>
           <span class="text-[10px] font-semibold">Calendrier</span>
         </button>
       </nav>
@@ -178,49 +193,37 @@
     <!-- Zone de contenu principal scrollable -->
     <main class="flex-1 overflow-y-auto px-4 pt-3.5 safe-bottom space-y-4">
 
-      <!-- ==================== VUE 1 : TABLEAU DE BORD ÉPURÉ ==================== -->
+      <!-- ==================== VUE 1 : TABLEAU DE BORD ==================== -->
       <section id="view-dashboard" class="space-y-4">
 
-        <!-- Compteurs synthétiques -->
         <div class="grid grid-cols-3 gap-2.5">
-          <div class="bg-white dark:bg-slate-800/90 p-3 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-2xs">
-            <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
-              <span class="text-[11px] font-medium">Total</span>
-              <span class="material-symbols-rounded text-[16px] text-sky-600 dark:text-sky-400">format_list_bulleted</span>
-            </div>
-            <p id="stat-total" class="text-xl font-bold text-slate-900 dark:text-white mt-1">0</p>
+          <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Total</p>
+            <p id="stat-total" class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">0</p>
           </div>
-          <div class="bg-white dark:bg-slate-800/90 p-3 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-2xs">
-            <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
-              <span class="text-[11px] font-medium">Aujourd'hui</span>
-              <span class="material-symbols-rounded text-[16px] text-sky-600 dark:text-sky-400">today</span>
-            </div>
-            <p id="stat-today" class="text-xl font-bold text-sky-600 dark:text-sky-400 mt-1">0</p>
+          <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Aujourd'hui</p>
+            <p id="stat-today" class="text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">0</p>
           </div>
-          <div class="bg-white dark:bg-slate-800/90 p-3 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-2xs">
-            <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
-              <span class="text-[11px] font-medium">Top cat.</span>
-              <span class="material-symbols-rounded text-[16px] text-emerald-600 dark:text-emerald-400">label</span>
-            </div>
+          <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Top cat.</p>
             <p id="stat-top-cat" class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-1.5 truncate">—</p>
           </div>
         </div>
 
-        <!-- Bandeau discret si un filtre est actif -->
-        <div id="active-filter-banner" class="hidden items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/60 text-xs">
-          <div class="flex items-center gap-2 min-w-0 text-sky-800 dark:text-sky-200">
-            <span class="material-symbols-rounded text-[17px] text-sky-600 dark:text-sky-400 shrink-0">filter_alt</span>
+        <div id="active-filter-banner" class="hidden items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/60 text-xs">
+          <div class="flex items-center gap-2 min-w-0 text-indigo-800 dark:text-indigo-200">
+            <span class="material-symbols-rounded text-[17px] text-indigo-600 dark:text-indigo-400 shrink-0">filter_alt</span>
             <span id="active-filter-summary" class="truncate font-medium">Filtre actif</span>
           </div>
-          <button id="btn-banner-reset" type="button" class="shrink-0 font-semibold text-sky-700 dark:text-sky-300 hover:underline">
+          <button id="btn-banner-reset" type="button" class="shrink-0 font-semibold text-indigo-700 dark:text-indigo-300 hover:underline">
             Effacer
           </button>
         </div>
 
-        <!-- Liste des notes -->
         <div class="space-y-3">
           <div class="flex items-center justify-between px-0.5">
-            <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100">Vos enregistrements</h2>
+            <h2 class="text-sm font-bold text-slate-700 dark:text-slate-200">Vos enregistrements</h2>
             <span id="results-count" class="text-xs font-medium text-slate-500 dark:text-slate-400">0 note</span>
           </div>
           <div id="notes-list" class="space-y-3"></div>
@@ -231,14 +234,14 @@
       <!-- ==================== VUE 2 : CALENDRIER ==================== -->
       <section id="view-calendar" class="hidden space-y-4">
 
-        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border border-slate-200/90 dark:border-slate-700/80 shadow-2xs">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
           <div class="flex items-center justify-between mb-4">
             <button id="btn-prev-month" type="button" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 transition active:scale-95">
               <span class="material-symbols-rounded text-[20px]">chevron_left</span>
             </button>
             <div class="text-center">
               <h2 id="calendar-month-label" class="text-base font-bold capitalize">Décembre 2026</h2>
-              <button id="btn-today" type="button" class="text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline mt-0.5">
+              <button id="btn-today" type="button" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline mt-0.5">
                 Aller à aujourd'hui
               </button>
             </div>
@@ -261,8 +264,8 @@
               <p id="selected-day-count" class="text-xs text-slate-500 dark:text-slate-400">0 élément</p>
             </div>
             <button id="btn-add-for-day" type="button"
-              class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-sm transition active:scale-95">
-              <span class="material-symbols-rounded text-[16px]">add_circle</span>
+              class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition active:scale-95">
+              <span class="material-symbols-rounded text-[16px]">add</span>
               Ajouter ce jour
             </button>
           </div>
@@ -284,7 +287,7 @@
 
         <div class="px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="material-symbols-rounded text-sky-600 dark:text-sky-400 text-[22px]">tune</span>
+            <span class="material-symbols-rounded text-indigo-600 dark:text-indigo-400 text-[22px]">tune</span>
             <h2 class="text-base font-bold">Recherche & Filtres</h2>
           </div>
           <button id="btn-close-filter-modal" type="button" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
@@ -293,36 +296,32 @@
         </div>
 
         <div class="p-5 safe-sheet-bottom overflow-y-auto space-y-4">
-          <!-- Recherche -->
           <div class="relative">
             <span class="material-symbols-rounded absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
-            <input id="search-input" type="text" placeholder="Rechercher par libellé, détail, nature, catégorie..."
-              class="w-full pl-11 pr-10 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500 transition" />
+            <input id="search-input" type="text" placeholder="Rechercher par détail, nature, catégorie..."
+              class="w-full pl-11 pr-10 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition" />
             <button id="btn-clear-search" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
               <span class="material-symbols-rounded text-[18px]">close</span>
             </button>
           </div>
 
-          <!-- Natures -->
           <div class="space-y-2">
             <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Nature</span>
             <div id="filter-natures" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Catégories -->
           <div class="space-y-2">
             <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Catégories</span>
             <div id="filter-categories" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Actions -->
           <div class="pt-2 flex gap-2.5">
             <button id="btn-reset-filters" type="button"
               class="flex-1 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
               Réinitialiser
             </button>
             <button id="btn-apply-filters" type="button"
-              class="flex-1 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-md shadow-sky-600/25 transition active:scale-[0.98]">
+              class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-600/25 transition active:scale-[0.98]">
               Voir les notes
             </button>
           </div>
@@ -351,23 +350,23 @@
         <form id="note-form" class="p-5 safe-sheet-bottom overflow-y-auto space-y-4">
 
           <!-- Zone Dictée Vocale -->
-          <div id="voice-box" class="rounded-2xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200/80 dark:border-sky-800/60 p-3.5 flex items-center justify-between gap-3">
+          <div id="voice-box" class="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60 p-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <button id="btn-toggle-voice" type="button"
-                class="w-12 h-12 rounded-full bg-sky-600 hover:bg-sky-700 text-white flex items-center justify-center shrink-0 shadow-md transition active:scale-95">
+                class="w-12 h-12 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 shadow-md transition active:scale-95">
                 <span id="voice-btn-icon" class="material-symbols-rounded text-[24px]">mic</span>
               </button>
               <div class="min-w-0">
-                <p id="voice-status-text" class="text-xs font-bold text-sky-950 dark:text-sky-200">Dictée vocale prête</p>
-                <p id="voice-hint-text" class="text-[11px] text-sky-700/80 dark:text-sky-300/80 leading-snug">Dites votre pensée puis « catégorie ... »</p>
+                <p id="voice-status-text" class="text-xs font-bold text-indigo-900 dark:text-indigo-200">Dictée vocale prête</p>
+                <p id="voice-hint-text" class="text-[11px] text-indigo-700/80 dark:text-indigo-300/80 leading-snug">Dites votre pensée puis « catégorie ... »</p>
               </div>
             </div>
 
             <div id="voice-waves" class="hidden items-center gap-1 h-6 pr-1">
               <span class="voice-bar w-1 h-full rounded-full bg-rose-500"></span>
-              <span class="voice-bar w-1 h-full rounded-full bg-sky-500"></span>
+              <span class="voice-bar w-1 h-full rounded-full bg-indigo-500"></span>
               <span class="voice-bar w-1 h-full rounded-full bg-blue-500"></span>
-              <span class="voice-bar w-1 h-full rounded-full bg-sky-500"></span>
+              <span class="voice-bar w-1 h-full rounded-full bg-indigo-500"></span>
               <span class="voice-bar w-1 h-full rounded-full bg-rose-500"></span>
             </div>
           </div>
@@ -375,8 +374,8 @@
           <!-- Détail -->
           <div>
             <label for="input-detail" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Détail de la pensée / note *</label>
-            <textarea id="input-detail" rows="3" required placeholder="Ex : Appeler le plombier catégorie Maison..."
-              class="w-full p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500 resize-none"></textarea>
+            <textarea id="input-detail" rows="3" required placeholder="Dictez ou écrivez votre pensée ici..."
+              class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 resize-none"></textarea>
             <p id="auto-detect-badge" class="hidden text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1">
               <span class="material-symbols-rounded text-[14px]">auto_awesome</span>
               <span id="auto-detect-text">Suggestion appliquée</span>
@@ -388,22 +387,13 @@
             <div>
               <label for="input-date" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Date</label>
               <input id="input-date" type="date" required
-                class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/50" />
+                class="w-full px-3 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
             </div>
             <div>
               <label for="input-time" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Heure</label>
               <input id="input-time" type="time" required
-                class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/50" />
+                class="w-full px-3 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
             </div>
-          </div>
-
-          <!-- Libellé -->
-          <div>
-            <label for="input-label" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
-              Libellé <span class="font-normal text-slate-400">(auto-généré si vide)</span>
-            </label>
-            <input id="input-label" type="text" placeholder="Ex: Idée cadeau anniversaire..."
-              class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500" />
           </div>
 
           <!-- Nature & Catégorie -->
@@ -411,13 +401,13 @@
             <div>
               <label for="input-nature" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Nature</label>
               <select id="input-nature"
-                class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/50">
+                class="w-full px-3 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
               </select>
             </div>
             <div>
               <label for="input-category" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Catégorie</label>
               <select id="input-category"
-                class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/50">
+                class="w-full px-3 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
               </select>
             </div>
           </div>
@@ -425,7 +415,7 @@
           <!-- Ajout rapide d'une catégorie personnalisée -->
           <div class="flex items-center gap-2">
             <input id="input-new-category" type="text" placeholder="Nouvelle catégorie personnalisée..."
-              class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/50" />
+              class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
             <button id="btn-add-category" type="button"
               class="px-3.5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-semibold transition">
               + Ajouter
@@ -439,7 +429,7 @@
               Annuler
             </button>
             <button id="btn-save-note" type="submit"
-              class="flex-1 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-md shadow-sky-600/25 transition active:scale-[0.98]">
+              class="flex-1 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-600/25 transition active:scale-[0.98]">
               Enregistrer
             </button>
           </div>
@@ -452,7 +442,7 @@
       <div class="w-full max-w-xs bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-2xl space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-full bg-sky-100 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+            <div class="w-9 h-9 rounded-full bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
               <span class="material-symbols-rounded text-[20px]">folder_zip</span>
             </div>
             <h3 class="text-base font-bold">Mes données locales</h3>
@@ -468,7 +458,7 @@
 
         <div class="space-y-2.5">
           <button id="btn-export-json" type="button"
-            class="w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+            class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
             <span class="material-symbols-rounded text-[18px]">download</span>
             Exporter mes pensées (.json)
           </button>
@@ -517,12 +507,12 @@
     const IDB_STORE = 'stateStore';
 
     const NATURES = [
-      { id: 'Pensée', color: 'bg-sky-100 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300', dot: 'bg-sky-500' },
+      { id: 'Pensée', color: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300', dot: 'bg-indigo-500' },
       { id: 'Idée', color: 'bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300', dot: 'bg-amber-500' },
       { id: 'Tâche', color: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300', dot: 'bg-emerald-500' },
       { id: 'Événement', color: 'bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300', dot: 'bg-rose-500' },
       { id: 'Souvenir', color: 'bg-purple-100 text-purple-700 dark:bg-purple-950/70 dark:text-purple-300', dot: 'bg-purple-500' },
-      { id: 'Note rapide', color: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-300', dot: 'bg-cyan-500' }
+      { id: 'Note rapide', color: 'bg-sky-100 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300', dot: 'bg-sky-500' }
     ];
 
     const DEFAULT_CATEGORIES = ['Personnel', 'Travail', 'Famille', 'Santé', 'Projets', 'Finances'];
@@ -697,7 +687,7 @@
       html.classList.toggle('dark', isDark);
 
       const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0F172A' : '#F1F5F9');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0F172A' : '#F8FAFC');
 
       const icon = document.getElementById('theme-icon');
       const labels = {
@@ -831,9 +821,12 @@
     }
 
     // -------------------- EXTRACTION VOCALE DE CATÉGORIE & NATURE --------------------
+    // Ne modifie jamais le sélecteur Nature si l'utilisateur l'a choisi manuellement ou si une nature est déjà définie
     async function parseVoiceCommands(rawText, isFinal = false) {
       let cleanedText = rawText;
-      let detectedNature = null;
+      const natureSel = document.getElementById('input-nature');
+      const catSel = document.getElementById('input-category');
+      let detectedNature = natureSel.dataset.userPicked === 'true' ? natureSel.value : null;
       let detectedCategory = null;
 
       const catMatch = cleanedText.match(/(?:,|\s|^)(?:dans\s+la\s+)?cat[ée]gorie\s+([a-zàâäéèêëîïôöùûüç0-9\s-]{2,25})$/i);
@@ -842,7 +835,7 @@
         const existing = getAllCategories().find(c => c.toLowerCase() === spokenCat.toLowerCase());
         if (existing) {
           detectedCategory = existing;
-          document.getElementById('input-category').value = existing;
+          catSel.value = existing;
         } else if (isFinal) {
           const created = await addCustomCategory(spokenCat, true);
           if (created) detectedCategory = created;
@@ -858,31 +851,22 @@
         const matchedNat = NATURES.find(n => n.id.toLowerCase() === spokenNat.toLowerCase());
         if (matchedNat) {
           detectedNature = matchedNat.id;
-          document.getElementById('input-nature').value = matchedNat.id;
+          natureSel.value = matchedNat.id;
+          natureSel.dataset.userPicked = 'true';
           if (isFinal) {
             cleanedText = cleanedText.replace(natMatch[0], '').trim();
           }
         }
       }
 
-      if (!detectedNature || !detectedCategory) {
+      // Suggestion automatique uniquement si l'utilisateur n'a pas encore choisi la nature manuellement
+      if (!detectedNature && natureSel.dataset.userPicked !== 'true') {
         const lower = cleanedText.toLowerCase();
-        if (!detectedNature) {
-          for (const [nature, words] of Object.entries(KEYWORD_RULES.nature)) {
-            if (words.some(w => lower.includes(w))) {
-              detectedNature = nature;
-              document.getElementById('input-nature').value = nature;
-              break;
-            }
-          }
-        }
-        if (!detectedCategory) {
-          for (const [cat, words] of Object.entries(KEYWORD_RULES.category)) {
-            if (words.some(w => lower.includes(w))) {
-              detectedCategory = cat;
-              document.getElementById('input-category').value = cat;
-              break;
-            }
+        for (const [nature, words] of Object.entries(KEYWORD_RULES.nature)) {
+          if (words.some(w => lower.includes(w))) {
+            detectedNature = nature;
+            natureSel.value = nature;
+            break;
           }
         }
       }
@@ -893,7 +877,7 @@
         const parts = [];
         if (detectedNature) parts.push(`Nature : ${detectedNature}`);
         if (detectedCategory) parts.push(`Catégorie : ${detectedCategory}`);
-        txt.textContent = `Vocal / Auto — ${parts.join(' • ')}`;
+        txt.textContent = `Nature & catégorie : ${parts.join(' • ')}`;
         badge.classList.remove('hidden');
       }
 
@@ -984,7 +968,7 @@
       const waves = document.getElementById('voice-waves');
 
       if (active) {
-        btn.classList.remove('bg-sky-600', 'hover:bg-sky-700');
+        btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
         btn.classList.add('bg-rose-600', 'hover:bg-rose-700', 'animate-pulse');
         icon.textContent = 'stop';
         status.textContent = 'Écoute en cours...';
@@ -992,7 +976,7 @@
         waves.classList.remove('hidden');
         waves.classList.add('flex');
       } else {
-        btn.classList.add('bg-sky-600', 'hover:bg-sky-700');
+        btn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
         btn.classList.remove('bg-rose-600', 'hover:bg-rose-700', 'animate-pulse');
         icon.textContent = 'mic';
         status.textContent = 'Dictée vocale prête';
@@ -1053,8 +1037,8 @@
           <button type="button" data-nature="${n.id}"
             class="chip-nature px-3 py-1.5 rounded-xl text-xs font-semibold border transition active:scale-95 ${
               active
-                ? 'bg-sky-600 text-white border-sky-600 shadow-2xs'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
             }">
             ${n.id}
           </button>`;
@@ -1066,8 +1050,8 @@
           <button type="button" data-category="${cat}"
             class="chip-category px-3 py-1.5 rounded-xl text-xs font-medium border transition active:scale-95 ${
               active
-                ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
             }">
             #${cat}
           </button>`;
@@ -1109,7 +1093,7 @@
     function createNoteCardHTML(note) {
       const style = getNatureStyle(note.nature);
       return `
-        <article class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-700/80 shadow-2xs hover:shadow-sm transition space-y-2.5">
+        <article class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-md transition space-y-2.5">
           <div class="flex items-start justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${style.color}">${note.nature}</span>
@@ -1117,7 +1101,7 @@
             </div>
             <div class="flex items-center gap-1 shrink-0">
               <button type="button" data-edit="${note.id}" aria-label="Modifier"
-                class="btn-edit-note p-1.5 rounded-lg text-slate-400 hover:text-sky-600 hover:bg-sky-50 dark:hover:bg-sky-950/50 transition">
+                class="btn-edit-note p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition">
                 <span class="material-symbols-rounded text-[18px]">edit</span>
               </button>
               <button type="button" data-delete="${note.id}" aria-label="Supprimer"
@@ -1128,8 +1112,7 @@
           </div>
 
           <div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${escapeHTML(note.label)}</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed whitespace-pre-line">${escapeHTML(note.detail)}</p>
+            <p class="text-sm font-medium text-slate-900 dark:text-white leading-relaxed whitespace-pre-line">${escapeHTML(note.detail)}</p>
           </div>
 
           <div class="pt-1 border-t border-slate-100 dark:border-slate-700/60 flex items-center gap-1.5 text-[11px] text-slate-400 dark:text-slate-500">
@@ -1161,7 +1144,7 @@
         if (state.filterNature && n.nature !== state.filterNature) return false;
         if (state.filterCategory && n.category !== state.filterCategory) return false;
         if (q) {
-          const hay = `${n.label} ${n.detail} ${n.nature} ${n.category}`.toLowerCase();
+          const hay = `${n.label || ''} ${n.detail} ${n.nature} ${n.category}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1171,10 +1154,10 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="text-center py-10 px-4 bg-white dark:bg-slate-800/70 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
+          <div class="text-center py-10 px-4 bg-white dark:bg-slate-800/60 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
             <span class="material-symbols-rounded text-4xl text-slate-300 dark:text-slate-600">edit_note</span>
             <p class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-2">Aucune pensée enregistrée</p>
-            <p class="text-xs text-slate-400 mt-1">Appuyez sur le micro ci-dessus pour dicter votre première note.</p>
+            <p class="text-xs text-slate-400 mt-1">Appuyez sur + ou sur le micro ci-dessus pour ajouter une note.</p>
           </div>`;
         return;
       }
@@ -1223,9 +1206,9 @@
           <button type="button" data-date="${key}"
             class="cal-day h-11 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition active:scale-95 ${
               isSelected
-                ? 'bg-sky-600 text-white shadow-sm shadow-sky-600/30'
+                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                 : isToday
-                  ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 ring-1 ring-sky-300 dark:ring-sky-700'
+                  ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-300 dark:ring-indigo-700'
                   : 'hover:bg-slate-100 dark:hover:bg-slate-700/70 text-slate-700 dark:text-slate-200'
             }">
             <span>${day}</span>
@@ -1252,7 +1235,7 @@
       const container = document.getElementById('calendar-day-notes');
       if (dayNotes.length === 0) {
         container.innerHTML = `
-          <div class="text-center py-8 px-4 bg-white dark:bg-slate-800/70 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
+          <div class="text-center py-8 px-4 bg-white dark:bg-slate-800/60 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
             <span class="material-symbols-rounded text-3xl text-slate-300 dark:text-slate-600">event_note</span>
             <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-2">Aucune pensée enregistrée pour cette date.</p>
           </div>`;
@@ -1312,7 +1295,6 @@
       state.targetDateForNewNote = targetDateKey;
 
       const modalTitle = document.getElementById('modal-title');
-      const inputLabel = document.getElementById('input-label');
       const inputDetail = document.getElementById('input-detail');
       const inputNature = document.getElementById('input-nature');
       const inputCategory = document.getElementById('input-category');
@@ -1329,18 +1311,18 @@
         modalTitle.textContent = 'Modifier la pensée';
         inputDate.value = note.dateKey || toDateKey(noteDate);
         inputTime.value = toTimeInputString(noteDate);
-        inputLabel.value = note.label;
         inputDetail.value = note.detail;
         inputNature.value = note.nature;
+        inputNature.dataset.userPicked = 'true';
         inputCategory.value = note.category;
       } else {
         modalTitle.textContent = autoVoice ? 'Dictée vocale' : 'Nouvelle pensée';
         const now = new Date();
         inputDate.value = targetDateKey || toDateKey(now);
         inputTime.value = toTimeInputString(now);
-        inputLabel.value = '';
         inputDetail.value = '';
         inputNature.value = 'Pensée';
+        inputNature.dataset.userPicked = 'false';
         inputCategory.value = 'Personnel';
       }
 
@@ -1388,8 +1370,8 @@
       const navDash = document.getElementById('nav-dashboard');
       const navCal = document.getElementById('nav-calendar');
 
-      const activeCls = 'flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl bg-sky-100/90 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 transition active:scale-95';
-      const inactiveCls = 'flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition active:scale-95';
+      const activeCls = 'flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 transition active:scale-95';
+      const inactiveCls = 'flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition active:scale-95';
 
       if (view === 'dashboard') {
         dash.classList.remove('hidden');
@@ -1410,10 +1392,14 @@
       document.getElementById('btn-theme-toggle').addEventListener('click', cycleThemeMode);
       document.getElementById('nav-dashboard').addEventListener('click', () => switchView('dashboard'));
       document.getElementById('nav-filters').addEventListener('click', openFilterModal);
+      document.getElementById('btn-add-text').addEventListener('click', () => openNoteModal({ autoVoice: false }));
       document.getElementById('nav-calendar').addEventListener('click', () => switchView('calendar'));
       document.getElementById('fab-mic').addEventListener('click', () => openNoteModal({ autoVoice: true }));
 
-      // Modale Filtres & Recherche
+      document.getElementById('input-nature').addEventListener('change', (e) => {
+        e.currentTarget.dataset.userPicked = 'true';
+      });
+
       document.getElementById('btn-close-filter-modal').addEventListener('click', closeFilterModal);
       document.getElementById('btn-apply-filters').addEventListener('click', closeFilterModal);
       document.getElementById('filter-modal-backdrop').addEventListener('click', (e) => {
@@ -1439,7 +1425,6 @@
       document.getElementById('btn-reset-filters').addEventListener('click', resetAllFilters);
       document.getElementById('btn-banner-reset').addEventListener('click', resetAllFilters);
 
-      // Sauvegarde / Restauration
       document.getElementById('btn-backup-menu').addEventListener('click', () => {
         document.getElementById('backup-modal').classList.remove('hidden');
       });
@@ -1454,7 +1439,6 @@
         }
       });
 
-      // Calendrier
       document.getElementById('btn-prev-month').addEventListener('click', () => {
         state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() - 1, 1);
         renderCalendar();
@@ -1473,7 +1457,6 @@
         openNoteModal({ autoVoice: false, targetDateKey: state.selectedDateStr });
       });
 
-      // Modale Note
       document.getElementById('btn-close-modal').addEventListener('click', closeNoteModal);
       document.getElementById('btn-cancel-modal').addEventListener('click', closeNoteModal);
       document.getElementById('note-modal-backdrop').addEventListener('click', (e) => {
@@ -1507,12 +1490,8 @@
         if (!rawDetail) return;
 
         const detail = await parseVoiceCommands(rawDetail, true);
-
-        let label = document.getElementById('input-label').value.trim();
-        if (!label) {
-          const words = detail.split(/\s+/).slice(0, 6).join(' ');
-          label = words.length < detail.length ? `${words}...` : words;
-        }
+        const words = detail.split(/\s+/).slice(0, 6).join(' ');
+        const label = words.length < detail.length ? `${words}...` : words;
 
         const nature = document.getElementById('input-nature').value;
         const category = document.getElementById('input-category').value;
