@@ -1,72 +1,1600 @@
-{
-  "app": "MesPensees",
-  "exportedAt": "2026-12-10T23:22:14.429Z",
-  "notes": [
-    {
-      "id": "local-1796944817249",
-      "label": "Changer la couleur barre bas Enregistrer...",
-      "detail": "Changer la couleur barre bas\nEnregistrer en haut droite a côté de la croix ( touche V)\nQuand je clique sur icône Aujourd'hui, n'affiche que les pensées du jour pas les autres et quand je reclique reaffiche tout",
-      "nature": "Tâche",
-      "category": "Projets",
-      "createdAt": "2026-12-10T23:19:00.000Z",
-      "dateKey": "2026-12-11"
-    },
-    {
-      "id": "local-1796944679462",
-      "label": "Couché, brûlé entre jambe a cause...",
-      "detail": "Couché, brûlé entre jambe a cause du short club trop petit 😡",
-      "nature": "Pensée",
-      "category": "Personnel",
-      "createdAt": "2026-12-10T23:17:00.000Z",
-      "dateKey": "2026-12-11"
-    },
-    {
-      "id": "local-1796940881232",
-      "label": "Fatigué",
-      "detail": "Fatigué",
-      "nature": "Pensée",
-      "category": "Personnel",
-      "createdAt": "2026-12-10T22:14:00.000Z",
-      "dateKey": "2026-12-10"
-    },
-    {
-      "id": "local-1796938819100",
-      "label": "J'ai couru ce matin 6kms, à...",
-      "detail": "J'ai couru ce matin 6kms, à voir si j'ai mal au dos cette nuit/demain matin",
-      "nature": "Événement",
-      "category": "Personnel",
-      "createdAt": "2026-12-10T21:39:00.000Z",
-      "dateKey": "2026-12-10"
-    },
-    {
-      "id": "local-1796938226422",
-      "label": "Sarah fait son rapport de stage...",
-      "detail": "Sarah fait son rapport de stage beaucoup de\n faute mais les tournures de phrases sont plutôt sympa, je suis fier d'elle, elle grandit bien elle partage de plus en plus je suis content après on va voir quelle orientation elle prends avec ses copines avec son parcours scolaire",
-      "nature": "Pensée",
-      "category": "Personnel",
-      "createdAt": "2026-12-10T21:30:00.000Z",
-      "dateKey": "2026-12-10"
-    },
-    {
-      "id": "local-1796937823174",
-      "label": "j'ai appelé papa ce midi pour...",
-      "detail": "j'ai appelé papa ce midi pour le remercier du Père Noël , il n'était pas très chaud d'aller faire Noël à Annecy, il sera tout seul ??",
-      "nature": "Événement",
-      "category": "Famille",
-      "createdAt": "2026-12-10T12:30:00.000Z",
-      "dateKey": "2026-12-10"
-    },
-    {
-      "id": "local-1796934649776",
-      "label": "Pas mal au dos cette nuit...",
-      "detail": "Pas mal au dos cette nuit en me réveillant à 5h35",
-      "nature": "Pensée",
-      "category": "Santé",
-      "createdAt": "2026-12-10T07:30:00.000Z",
-      "dateKey": "2026-12-10"
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta id="meta-theme-color" name="theme-color" content="#F8FAFC" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Mes Pensées — Assistant & Journal Android</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234F46E5'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white'%3E🧠%3C/text%3E%3C/svg%3E" />
+
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Mes%20Pens%C3%A9es%22%2C%22short_name%22%3A%22Pens%C3%A9es%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23F8FAFC%22%2C%22theme_color%22%3A%22%23F8FAFC%22%7D" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            m3: {
+              primary: '#4F46E5',
+              primaryDark: '#818CF8',
+              surface: '#F8FAFC',
+              surfaceDark: '#0F172A',
+              card: '#FFFFFF',
+              cardDark: '#1E293B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      touch-action: manipulation;
     }
-  ],
-  "customCategories": [
-    "Chien"
-  ]
-}
+
+    .safe-top {
+      padding-top: max(1rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+    }
+    .safe-sheet-bottom {
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+    .app-bottom-clearance {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .voice-bar {
+      animation: wave 0.9s ease-in-out infinite;
+    }
+    .voice-bar:nth-child(2) { animation-delay: 0.15s; }
+    .voice-bar:nth-child(3) { animation-delay: 0.3s; }
+    .voice-bar:nth-child(4) { animation-delay: 0.45s; }
+    .voice-bar:nth-child(5) { animation-delay: 0.2s; }
+
+    .sheet-enter {
+      transform: translateY(100%);
+    }
+    .sheet-open {
+      transform: translateY(0);
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+
+    #landscape-lock {
+      display: none;
+    }
+    @media screen and (orientation: landscape) and (max-height: 550px) {
+      #landscape-lock {
+        display: flex;
+      }
+      #app-shell {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-[100dvh] flex justify-center transition-colors duration-200">
+
+  <!-- Écran de blocage paysage -->
+  <div id="landscape-lock" class="fixed inset-0 z-50 bg-slate-950 text-white flex-col items-center justify-center p-6 text-center select-none">
+    <div class="w-16 h-16 rounded-3xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-400 flex items-center justify-center mb-4 animate-bounce">
+      <span class="material-symbols-rounded text-4xl">screen_rotation</span>
+    </div>
+    <h2 class="text-lg font-bold tracking-tight">Mode portrait requis</h2>
+    <p class="text-xs text-slate-400 max-w-xs mt-1.5 leading-relaxed">
+      Veuillez redresser votre OnePlus 15 à la verticale pour utiliser <strong class="text-slate-200">Mes Pensées</strong>.
+    </p>
+  </div>
+
+  <!-- Conteneur principal (Charte graphique ardoise & indigo, respecte la barre système Android en bas) -->
+  <div id="app-shell" class="w-full max-w-md h-[100dvh] sm:h-[92vh] sm:my-4 sm:rounded-[2.2rem] sm:shadow-2xl sm:border sm:border-slate-300/70 dark:sm:border-slate-800 bg-slate-50 dark:bg-slate-900 flex flex-col relative overflow-hidden app-bottom-clearance">
+
+    <!-- Bloc supérieur fixe -->
+    <div class="sticky top-0 z-20 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 safe-top">
+      <header class="px-4 pb-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20">
+            <span class="material-symbols-rounded text-[20px]">psychology</span>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base font-bold tracking-tight leading-tight truncate">Mes Pensées</h1>
+            <p id="sync-status" class="text-[10px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0"></span>
+              Stocké sur ce tel
+            </p>
+          </div>
+        </div>
+
+        <!-- Date du jour centrée en haut -->
+        <div class="shrink-0">
+          <span id="header-today-date" class="inline-block px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/70 dark:border-indigo-800/60 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 capitalize">
+            Aujourd'hui
+          </span>
+        </div>
+
+        <div class="flex items-center gap-0.5 shrink-0">
+          <button id="btn-backup-menu" type="button" aria-label="Sauvegarde et restauration"
+            class="p-2 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition active:scale-95">
+            <span class="material-symbols-rounded text-[21px]">save</span>
+          </button>
+
+          <button id="btn-theme-toggle" type="button" aria-label="Mode d'affichage : Auto" title="Thème : Auto (système)"
+            class="p-2 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition active:scale-95">
+            <span id="theme-icon" class="material-symbols-rounded text-[21px]">brightness_auto</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Menu d'accueil : Tableau | Filtres | + (Texte) | Micro (Vocal) | Calendrier -->
+      <nav class="px-2.5 py-2 flex items-center justify-between gap-1">
+        <button id="nav-dashboard" type="button"
+          class="flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 transition active:scale-95">
+          <span class="material-symbols-rounded text-[21px]">dashboard</span>
+          <span class="text-[10px] font-semibold">Tableau</span>
+        </button>
+
+        <button id="nav-filters" type="button"
+          class="relative flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[21px]">tune</span>
+          <span class="text-[10px] font-semibold">Filtres</span>
+          <span id="filter-active-dot" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+        </button>
+
+        <button id="btn-add-text" type="button" aria-label="Créer une pensée sans le micro" title="Nouvelle pensée (texte)"
+          class="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-indigo-600 dark:text-indigo-400 border border-slate-200/90 dark:border-slate-700 shadow-2xs flex items-center justify-center transition-transform active:scale-90">
+          <span class="material-symbols-rounded text-[24px]">add</span>
+        </button>
+
+        <button id="fab-mic" type="button" aria-label="Nouvelle pensée vocale" title="Nouvelle pensée (vocal)"
+          class="w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-600/35 flex items-center justify-center transition-transform active:scale-90">
+          <span class="material-symbols-rounded text-[26px]">mic</span>
+        </button>
+
+        <button id="nav-calendar" type="button"
+          class="flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[21px]">calendar_month</span>
+          <span class="text-[10px] font-semibold">Calendrier</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Zone de contenu principal scrollable -->
+    <main class="flex-1 overflow-y-auto px-4 pt-3.5 safe-bottom space-y-4">
+
+      <!-- ==================== VUE 1 : TABLEAU DE BORD ==================== -->
+      <section id="view-dashboard" class="space-y-4">
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Total</p>
+            <p id="stat-total" class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">0</p>
+          </div>
+          <button id="card-filter-today" type="button" title="Filtrer uniquement les pensées d'aujourd'hui"
+            class="text-left bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm transition active:scale-95">
+            <div class="flex items-center justify-between gap-1">
+              <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Aujourd'hui</p>
+              <span id="today-filter-icon" class="material-symbols-rounded text-[14px] text-indigo-500 opacity-60">filter_alt</span>
+            </div>
+            <p id="stat-today" class="text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">0</p>
+          </button>
+          <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Top cat.</p>
+            <p id="stat-top-cat" class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-1.5 truncate">—</p>
+          </div>
+        </div>
+
+        <div id="active-filter-banner" class="hidden items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/60 text-xs">
+          <div class="flex items-center gap-2 min-w-0 text-indigo-800 dark:text-indigo-200">
+            <span class="material-symbols-rounded text-[17px] text-indigo-600 dark:text-indigo-400 shrink-0">filter_alt</span>
+            <span id="active-filter-summary" class="truncate font-medium">Filtre actif</span>
+          </div>
+          <button id="btn-banner-reset" type="button" class="shrink-0 font-semibold text-indigo-700 dark:text-indigo-300 hover:underline">
+            Effacer
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-0.5">
+            <h2 class="text-sm font-bold text-slate-700 dark:text-slate-200">Vos enregistrements</h2>
+            <span id="results-count" class="text-xs font-medium text-slate-500 dark:text-slate-400">0 note</span>
+          </div>
+          <div id="notes-list" class="space-y-3"></div>
+        </div>
+
+      </section>
+
+      <!-- ==================== VUE 2 : CALENDRIER ==================== -->
+      <section id="view-calendar" class="hidden space-y-4">
+
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <button id="btn-prev-month" type="button" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 transition active:scale-95">
+              <span class="material-symbols-rounded text-[20px]">chevron_left</span>
+            </button>
+            <div class="text-center">
+              <h2 id="calendar-month-label" class="text-base font-bold capitalize">Décembre 2026</h2>
+              <button id="btn-today" type="button" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline mt-0.5">
+                Aller à aujourd'hui
+              </button>
+            </div>
+            <button id="btn-next-month" type="button" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 transition active:scale-95">
+              <span class="material-symbols-rounded text-[20px]">chevron_right</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-slate-400 dark:text-slate-500 mb-2">
+            <div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div>
+          </div>
+
+          <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 id="selected-day-title" class="text-sm font-bold capitalize text-slate-800 dark:text-slate-100">Aujourd'hui</h3>
+              <p id="selected-day-count" class="text-xs text-slate-500 dark:text-slate-400">0 élément</p>
+            </div>
+            <button id="btn-add-for-day" type="button"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition active:scale-95">
+              <span class="material-symbols-rounded text-[16px]">add</span>
+              Ajouter ce jour
+            </button>
+          </div>
+
+          <div id="calendar-day-notes" class="space-y-3"></div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- ==================== BOTTOM SHEET : RECHERCHE & FILTRES ==================== -->
+    <div id="filter-modal-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
+      <div id="filter-modal-sheet" class="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88dvh] flex flex-col transition-transform duration-300 sheet-enter">
+
+        <div class="flex justify-center pt-3 pb-1 sm:hidden">
+          <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+        </div>
+
+        <div class="px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-rounded text-indigo-600 dark:text-indigo-400 text-[22px]">tune</span>
+            <h2 class="text-base font-bold">Recherche & Filtres</h2>
+          </div>
+          <button id="btn-close-filter-modal" type="button" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+            <span class="material-symbols-rounded text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div class="p-5 safe-sheet-bottom overflow-y-auto space-y-4">
+          <div class="relative">
+            <span class="material-symbols-rounded absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+            <input id="search-input" type="text" placeholder="Rechercher par détail, nature, catégorie..."
+              class="w-full pl-11 pr-10 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition" />
+            <button id="btn-clear-search" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+              <span class="material-symbols-rounded text-[18px]">close</span>
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Nature</span>
+            <div id="filter-natures" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Catégories</span>
+            <div id="filter-categories" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="pt-2 flex gap-2.5">
+            <button id="btn-reset-filters" type="button"
+              class="flex-1 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+              Réinitialiser
+            </button>
+            <button id="btn-apply-filters" type="button"
+              class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-600/25 transition active:scale-[0.98]">
+              Voir les notes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BOTTOM SHEET : CAPTURE / ÉDITION ==================== -->
+    <div id="note-modal-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
+      <div id="note-modal-sheet" class="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92dvh] flex flex-col transition-transform duration-300 sheet-enter">
+
+        <div class="flex justify-center pt-3 pb-1 sm:hidden">
+          <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+        </div>
+
+        <div class="px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 id="modal-title" class="text-base font-bold">Nouvelle pensée</h2>
+            <p id="modal-timestamp" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate"></p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <!-- Icône disquette accessible au-dessus du clavier -->
+            <button id="btn-quick-save-note" type="button" aria-label="Enregistrer la pensée" title="Enregistrer (disquette)"
+              class="p-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition active:scale-95 flex items-center justify-center">
+              <span class="material-symbols-rounded text-[20px]">save</span>
+            </button>
+            <button id="btn-close-modal" type="button" aria-label="Fermer"
+              class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+              <span class="material-symbols-rounded text-[20px]">close</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="note-form" class="p-5 safe-sheet-bottom overflow-y-auto space-y-4">
+
+          <!-- Zone Dictée Vocale -->
+          <div id="voice-box" class="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60 p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <button id="btn-toggle-voice" type="button"
+                class="w-12 h-12 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 shadow-md transition active:scale-95">
+                <span id="voice-btn-icon" class="material-symbols-rounded text-[24px]">mic</span>
+              </button>
+              <div class="min-w-0">
+                <p id="voice-status-text" class="text-xs font-bold text-indigo-900 dark:text-indigo-200">Dictée vocale prête</p>
+                <p id="voice-hint-text" class="text-[11px] text-indigo-700/80 dark:text-indigo-300/80 leading-snug">Dites votre pensée puis « catégorie ... »</p>
+              </div>
+            </div>
+
+            <div id="voice-waves" class="hidden items-center gap-1 h-6 pr-1">
+              <span class="voice-bar w-1 h-full rounded-full bg-rose-500"></span>
+              <span class="voice-bar w-1 h-full rounded-full bg-indigo-500"></span>
+              <span class="voice-bar w-1 h-full rounded-full bg-blue-500"></span>
+              <span class="voice-bar w-1 h-full rounded-full bg-indigo-500"></span>
+              <span class="voice-bar w-1 h-full rounded-full bg-rose-500"></span>
+            </div>
+          </div>
+
+          <!-- Détail -->
+          <div>
+            <label for="input-detail" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Détail de la pensée / note *</label>
+            <textarea id="input-detail" rows="3" required placeholder="Dictez ou écrivez votre pensée ici..."
+              class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 resize-none"></textarea>
+            <p id="auto-detect-badge" class="hidden text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1">
+              <span class="material-symbols-rounded text-[14px]">auto_awesome</span>
+              <span id="auto-detect-text">Suggestion appliquée</span>
+            </p>
+          </div>
+
+          <!-- Date et heure de la pensée -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="input-date" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Date</label>
+              <input id="input-date" type="date" required
+                class="w-full px-3 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+            </div>
+            <div>
+              <label for="input-time" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Heure</label>
+              <input id="input-time" type="time" required
+                class="w-full px-3 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+            </div>
+          </div>
+
+          <!-- Nature & Catégorie -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="input-nature" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Nature</label>
+              <select id="input-nature"
+                class="w-full px-3 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+              </select>
+            </div>
+            <div>
+              <label for="input-category" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Catégorie</label>
+              <select id="input-category"
+                class="w-full px-3 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+              </select>
+            </div>
+          </div>
+
+          <!-- Ajout rapide d'une catégorie personnalisée -->
+          <div class="flex items-center gap-2">
+            <input id="input-new-category" type="text" placeholder="Nouvelle catégorie personnalisée..."
+              class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+            <button id="btn-add-category" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-semibold transition">
+              + Ajouter
+            </button>
+          </div>
+
+          <!-- Boutons d'action -->
+          <div class="pt-2 flex gap-2.5">
+            <button id="btn-cancel-modal" type="button"
+              class="flex-1 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+              Annuler
+            </button>
+            <button id="btn-save-note" type="submit"
+              class="flex-1 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-600/25 transition active:scale-[0.98] flex items-center justify-center gap-1.5">
+              <span class="material-symbols-rounded text-[18px]">save</span>
+              <span>Enregistrer</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE SAUVEGARDE / RESTAURATION ==================== -->
+    <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="w-full max-w-xs bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <span class="material-symbols-rounded text-[20px]">folder_zip</span>
+            </div>
+            <h3 class="text-base font-bold">Mes données locales</h3>
+          </div>
+          <button id="btn-close-backup" type="button" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400">
+            <span class="material-symbols-rounded text-[18px]">close</span>
+          </button>
+        </div>
+
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          Vos pensées sont enregistrées uniquement sur votre OnePlus 15. Exportez une copie de secours en cas de changement d'appareil.
+        </p>
+
+        <div class="space-y-2.5">
+          <button id="btn-export-json" type="button"
+            class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+            <span class="material-symbols-rounded text-[18px]">download</span>
+            Exporter mes pensées (.json)
+          </button>
+
+          <label class="w-full py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition">
+            <span class="material-symbols-rounded text-[18px]">upload</span>
+            Importer une sauvegarde (.json)
+            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODALE CONFIRMATION SUPPRESSION ==================== -->
+    <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="w-full max-w-xs bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+            <span class="material-symbols-rounded">delete</span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold">Supprimer cette note ?</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Cette action est irréversible.</p>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-cancel-delete" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-semibold">Annuler</button>
+          <button id="btn-confirm-delete" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Supprimer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Snackbar / Toast Android -->
+    <div id="toast" class="pointer-events-none opacity-0 translate-y-4 fixed bottom-14 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-xl transition-all duration-300 whitespace-nowrap">
+      Notification
+    </div>
+
+  </div>
+
+  <!-- ==================== LOGIQUE APPLICATIVE ==================== -->
+  <script>
+    const STORAGE_NOTES_KEY = 'mes_pensees_notes_v1';
+    const STORAGE_CATS_KEY = 'mes_pensees_categories_v1';
+    const STORAGE_THEME_KEY = 'mes_pensees_theme_mode_v1';
+    const IDB_NAME = 'MesPenseesDB';
+    const IDB_STORE = 'stateStore';
+
+    const NATURES = [
+      { id: 'Pensée', color: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300', dot: 'bg-indigo-500' },
+      { id: 'Idée', color: 'bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300', dot: 'bg-amber-500' },
+      { id: 'Tâche', color: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300', dot: 'bg-emerald-500' },
+      { id: 'Événement', color: 'bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300', dot: 'bg-rose-500' },
+      { id: 'Souvenir', color: 'bg-purple-100 text-purple-700 dark:bg-purple-950/70 dark:text-purple-300', dot: 'bg-purple-500' },
+      { id: 'Note rapide', color: 'bg-sky-100 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300', dot: 'bg-sky-500' }
+    ];
+
+    const DEFAULT_CATEGORIES = ['Personnel', 'Travail', 'Famille', 'Santé', 'Projets', 'Finances'];
+
+    const KEYWORD_RULES = {
+      nature: {
+        'Tâche': ['acheter', 'faire', 'appeler', 'envoyer', 'payer', 'prendre rdv', 'penser à', 'oublier', 'finir', 'préparer'],
+        'Idée': ['idée', 'projet', 'concept', 'créer', 'inventer', 'pourrait', 'et si', 'application', 'business'],
+        'Événement': ['rdv', 'rendez-vous', 'anniversaire', 'réunion', 'dîner', 'soirée', 'concert', 'médecin', 'voyage', 'demain'],
+        'Souvenir': ['souvenir', 'magnifique', 'super moment', 'vacances', 'nostalgie', 'heureux', 'inoubliable'],
+        'Note rapide': ['code', 'numéro', 'adresse', 'mot de passe', 'liste', 'note']
+      },
+      category: {
+        'Travail': ['réunion', 'client', 'patron', 'bureau', 'dossier', 'mail', 'collègue', 'présentation', 'travail', 'projet pro'],
+        'Famille': ['maman', 'papa', 'enfant', 'enfants', 'famille', 'anniversaire', 'école', 'maison', 'frère', 'sœur'],
+        'Santé': ['médecin', 'dentiste', 'sport', 'courir', 'pharmacie', 'sommeil', 'santé', 'médicament', 'rendez-vous médical', 'mal au dos'],
+        'Finances': ['banque', 'payer', 'facture', 'impôts', 'budget', 'euro', 'euros', 'virement', 'assurance', 'argent'],
+        'Projets': ['projet', 'site', 'application', 'bricolage', 'rénovation', 'lancer', 'objectif']
+      }
+    };
+
+    const state = {
+      notes: [],
+      customCategories: [],
+      themeMode: 'auto',
+      currentView: 'dashboard',
+      searchQuery: '',
+      filterNature: '',
+      filterCategory: '',
+      filterTodayOnly: false,
+      calendarDate: new Date(),
+      selectedDateStr: toDateKey(new Date()),
+      editingNoteId: null,
+      targetDateForNewNote: null,
+      pendingDeleteId: null,
+      isRecording: false,
+      recognition: null
+    };
+
+    // -------------------- DOUBLE PERSISTANCE --------------------
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('IndexedDB indisponible'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function writeIDB(key, value) {
+      try {
+        const db = await openIDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(value, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function readIDB(key) {
+      try {
+        const db = await openIDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result ?? null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function initLocalStorage() {
+      let loadedNotes = null;
+      let loadedCats = null;
+
+      try {
+        const rawNotes = localStorage.getItem(STORAGE_NOTES_KEY);
+        if (rawNotes !== null) loadedNotes = JSON.parse(rawNotes);
+        const rawCats = localStorage.getItem(STORAGE_CATS_KEY);
+        if (rawCats !== null) loadedCats = JSON.parse(rawCats);
+      } catch (e) {}
+
+      if (loadedNotes === null) {
+        const idbNotes = await readIDB(STORAGE_NOTES_KEY);
+        if (Array.isArray(idbNotes)) {
+          loadedNotes = idbNotes;
+          try { localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(idbNotes)); } catch (e) {}
+        }
+      }
+      if (loadedCats === null) {
+        const idbCats = await readIDB(STORAGE_CATS_KEY);
+        if (Array.isArray(idbCats)) {
+          loadedCats = idbCats;
+          try { localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(idbCats)); } catch (e) {}
+        }
+      }
+
+      state.notes = Array.isArray(loadedNotes) ? loadedNotes : [];
+      state.customCategories = Array.isArray(loadedCats) ? loadedCats : [];
+      state.notes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+      renderAll();
+    }
+
+    async function persistNotes() {
+      const serialized = JSON.stringify(state.notes);
+      try {
+        localStorage.setItem(STORAGE_NOTES_KEY, serialized);
+      } catch (err) {}
+      await writeIDB(STORAGE_NOTES_KEY, state.notes);
+    }
+
+    async function saveNoteToStore(noteData, editId = null) {
+      if (editId) {
+        const idx = state.notes.findIndex(n => n.id === editId);
+        if (idx !== -1) state.notes[idx] = { ...state.notes[idx], ...noteData };
+      } else {
+        state.notes.unshift({ id: 'local-' + Date.now(), ...noteData });
+      }
+      state.notes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      await persistNotes();
+      renderAll();
+    }
+
+    async function deleteNoteFromStore(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      await persistNotes();
+      renderAll();
+    }
+
+    async function addCustomCategory(catName, silent = false) {
+      const clean = catName.trim();
+      if (!clean) return false;
+      const existing = getAllCategories().find(c => c.toLowerCase() === clean.toLowerCase());
+      if (existing) {
+        populateFormSelects(existing);
+        if (!silent) showToast('Cette catégorie existe déjà');
+        return existing;
+      }
+      const formatted = clean.charAt(0).toUpperCase() + clean.slice(1);
+      state.customCategories = [...state.customCategories, formatted];
+      try {
+        localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(state.customCategories));
+      } catch (err) {}
+      await writeIDB(STORAGE_CATS_KEY, state.customCategories);
+      populateFormSelects(formatted);
+      renderFilters();
+      if (!silent) showToast(`Catégorie « ${formatted} » ajoutée`);
+      return formatted;
+    }
+
+    // -------------------- GESTION DU THÈME --------------------
+    const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function applyTheme(mode, notify = false) {
+      state.themeMode = mode;
+      try { localStorage.setItem(STORAGE_THEME_KEY, mode); } catch (e) {}
+
+      const html = document.documentElement;
+      const isDark = mode === 'dark' || (mode === 'auto' && systemDarkQuery.matches);
+      html.classList.toggle('dark', isDark);
+
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0F172A' : '#F8FAFC');
+
+      const icon = document.getElementById('theme-icon');
+      const labels = {
+        auto: { icon: 'brightness_auto', toast: 'Thème : Automatique (téléphone)' },
+        light: { icon: 'light_mode', toast: 'Thème : Mode clair' },
+        dark: { icon: 'dark_mode', toast: 'Thème : Mode sombre' }
+      };
+      const cfg = labels[mode] || labels.auto;
+      if (icon) icon.textContent = cfg.icon;
+      if (notify) showToast(cfg.toast);
+    }
+
+    function cycleThemeMode() {
+      const order = ['auto', 'light', 'dark'];
+      applyTheme(order[(order.indexOf(state.themeMode) + 1) % order.length], true);
+    }
+
+    function initTheme() {
+      let savedMode = 'auto';
+      try {
+        const stored = localStorage.getItem(STORAGE_THEME_KEY);
+        if (['auto', 'light', 'dark'].includes(stored)) savedMode = stored;
+      } catch (e) {}
+      applyTheme(savedMode, false);
+      systemDarkQuery.addEventListener?.('change', () => {
+        if (state.themeMode === 'auto') applyTheme('auto', false);
+      });
+    }
+
+    function lockPortraitOrientation() {
+      screen.orientation?.lock?.('portrait').catch(() => {});
+    }
+
+    // -------------------- UTILITAIRES DE DATE --------------------
+    function toDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function toTimeInputString(date) {
+      return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function buildDateFromInputs(dateStr, timeStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const [h, min] = (timeStr || '12:00').split(':').map(Number);
+      return new Date(y, m - 1, d, h || 0, min || 0, 0);
+    }
+
+    function updateHeaderDate() {
+      const el = document.getElementById('header-today-date');
+      if (!el) return;
+      const formatted = new Date().toLocaleDateString('fr-FR', {
+        weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+      });
+      el.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    }
+
+    function formatFullTimestamp(isoString) {
+      const d = new Date(isoString);
+      const datePart = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const timePart = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      return `${datePart.charAt(0).toUpperCase() + datePart.slice(1)} à ${timePart}`;
+    }
+
+    function formatDayHeader(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const str = new Date(y, m - 1, d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function getAllCategories() {
+      return [...DEFAULT_CATEGORIES, ...state.customCategories];
+    }
+
+    function getNatureStyle(natureId) {
+      return NATURES.find(n => n.id === natureId) || NATURES[0];
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-4');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-4');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    // -------------------- EXPORT / IMPORT JSON --------------------
+    function exportDataJSON() {
+      const payload = { app: 'MesPensees', exportedAt: new Date().toISOString(), notes: state.notes, customCategories: state.customCategories };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mes-pensees-${toDateKey(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Sauvegarde téléchargée');
+    }
+
+    function importDataJSON(file) {
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data.notes)) throw new Error('Format invalide');
+          state.notes = data.notes;
+          if (Array.isArray(data.customCategories)) {
+            state.customCategories = data.customCategories;
+            try { localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(state.customCategories)); } catch (err) {}
+            await writeIDB(STORAGE_CATS_KEY, state.customCategories);
+          }
+          await persistNotes();
+          renderAll();
+          document.getElementById('backup-modal').classList.add('hidden');
+          showToast(`${state.notes.length} pensée(s) restaurée(s)`);
+        } catch (err) {
+          showToast('Fichier de sauvegarde invalide');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // -------------------- EXTRACTION VOCALE DE CATÉGORIE & NATURE --------------------
+    async function parseVoiceCommands(rawText, isFinal = false) {
+      let cleanedText = rawText;
+      const natureSel = document.getElementById('input-nature');
+      const catSel = document.getElementById('input-category');
+      let detectedNature = natureSel.dataset.userPicked === 'true' ? natureSel.value : null;
+      let detectedCategory = null;
+
+      const catMatch = cleanedText.match(/(?:,|\s|^)(?:dans\s+la\s+)?cat[ée]gorie\s+([a-zàâäéèêëîïôöùûüç0-9\s-]{2,25})$/i);
+      if (catMatch) {
+        const spokenCat = catMatch[1].trim();
+        const existing = getAllCategories().find(c => c.toLowerCase() === spokenCat.toLowerCase());
+        if (existing) {
+          detectedCategory = existing;
+          catSel.value = existing;
+        } else if (isFinal) {
+          const created = await addCustomCategory(spokenCat, true);
+          if (created) detectedCategory = created;
+        }
+        if (isFinal) {
+          cleanedText = cleanedText.slice(0, catMatch.index).trim();
+        }
+      }
+
+      const natMatch = cleanedText.match(/(?:,|\s|^)nature\s+([a-zàâäéèêëîïôöùûüç\s-]{2,20})(?=\s+cat[ée]gorie|$)/i);
+      if (natMatch) {
+        const spokenNat = natMatch[1].trim();
+        const matchedNat = NATURES.find(n => n.id.toLowerCase() === spokenNat.toLowerCase());
+        if (matchedNat) {
+          detectedNature = matchedNat.id;
+          natureSel.value = matchedNat.id;
+          natureSel.dataset.userPicked = 'true';
+          if (isFinal) {
+            cleanedText = cleanedText.replace(natMatch[0], '').trim();
+          }
+        }
+      }
+
+      if (!detectedNature && natureSel.dataset.userPicked !== 'true') {
+        const lower = cleanedText.toLowerCase();
+        for (const [nature, words] of Object.entries(KEYWORD_RULES.nature)) {
+          if (words.some(w => lower.includes(w))) {
+            detectedNature = nature;
+            natureSel.value = nature;
+            break;
+          }
+        }
+      }
+
+      if (detectedNature || detectedCategory) {
+        const badge = document.getElementById('auto-detect-badge');
+        const txt = document.getElementById('auto-detect-text');
+        const parts = [];
+        if (detectedNature) parts.push(`Nature : ${detectedNature}`);
+        if (detectedCategory) parts.push(`Catégorie : ${detectedCategory}`);
+        txt.textContent = `Nature & catégorie : ${parts.join(' • ')}`;
+        badge.classList.remove('hidden');
+      }
+
+      return cleanedText;
+    }
+
+    // -------------------- RECONNAISSANCE VOCALE --------------------
+    function initSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return null;
+
+      const rec = new SpeechRecognition();
+      rec.lang = 'fr-FR';
+      rec.continuous = false;
+      rec.interimResults = true;
+
+      let baseText = '';
+
+      rec.onstart = () => {
+        state.isRecording = true;
+        baseText = document.getElementById('input-detail').value.trim();
+        updateVoiceUI(true);
+      };
+
+      rec.onresult = async (event) => {
+        let finalTranscript = '';
+        let interimTranscript = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += transcript;
+          } else {
+            interimTranscript += transcript;
+          }
+        }
+        const combined = [baseText, finalTranscript, interimTranscript].filter(Boolean).join(' ').trim();
+        const isFinal = Boolean(finalTranscript);
+        const processed = await parseVoiceCommands(combined, isFinal);
+        if (isFinal) baseText = processed;
+        document.getElementById('input-detail').value = processed;
+      };
+
+      rec.onerror = (event) => {
+        stopRecording();
+        const hint = document.getElementById('voice-hint-text');
+        if (event.error === 'not-allowed') {
+          hint.textContent = 'Appuyez sur le micro ci-contre pour parler';
+        } else {
+          hint.textContent = 'Dictée prête — appuyez sur le micro';
+        }
+      };
+
+      rec.onend = () => {
+        state.isRecording = false;
+        updateVoiceUI(false);
+      };
+
+      return rec;
+    }
+
+    function startRecording() {
+      if (!state.recognition) {
+        state.recognition = initSpeechRecognition();
+      }
+      if (!state.recognition) {
+        document.getElementById('voice-status-text').textContent = 'Dictée non supportée';
+        document.getElementById('voice-hint-text').textContent = 'Utilisez le micro du clavier Android';
+        return;
+      }
+      try {
+        state.recognition.start();
+      } catch (e) {}
+    }
+
+    function stopRecording() {
+      if (state.recognition && state.isRecording) {
+        try { state.recognition.stop(); } catch (e) {}
+      }
+      state.isRecording = false;
+      updateVoiceUI(false);
+    }
+
+    function updateVoiceUI(active) {
+      const btn = document.getElementById('btn-toggle-voice');
+      const icon = document.getElementById('voice-btn-icon');
+      const status = document.getElementById('voice-status-text');
+      const hint = document.getElementById('voice-hint-text');
+      const waves = document.getElementById('voice-waves');
+
+      if (active) {
+        btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+        btn.classList.add('bg-rose-600', 'hover:bg-rose-700', 'animate-pulse');
+        icon.textContent = 'stop';
+        status.textContent = 'Écoute en cours...';
+        hint.textContent = 'Dictez votre pensée + « catégorie ... »';
+        waves.classList.remove('hidden');
+        waves.classList.add('flex');
+      } else {
+        btn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+        btn.classList.remove('bg-rose-600', 'hover:bg-rose-700', 'animate-pulse');
+        icon.textContent = 'mic';
+        status.textContent = 'Dictée vocale prête';
+        hint.textContent = 'Appuyez sur le micro pour parler';
+        waves.classList.add('hidden');
+        waves.classList.remove('flex');
+      }
+    }
+
+    // -------------------- RENDU INTERFACE --------------------
+    function renderAll() {
+      renderStats();
+      renderFilters();
+      renderFilterIndicator();
+      renderDashboardNotes();
+      renderCalendar();
+    }
+
+    function renderStats() {
+      const todayKey = toDateKey(new Date());
+      const todayCount = state.notes.filter(n => n.dateKey === todayKey).length;
+      const catCounts = {};
+      state.notes.forEach(n => { catCounts[n.category] = (catCounts[n.category] || 0) + 1; });
+      const topCat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '—';
+
+      document.getElementById('stat-total').textContent = state.notes.length;
+      document.getElementById('stat-today').textContent = todayCount;
+      document.getElementById('stat-top-cat').textContent = topCat;
+
+      const todayCard = document.getElementById('card-filter-today');
+      const todayIcon = document.getElementById('today-filter-icon');
+      if (state.filterTodayOnly) {
+        todayCard.classList.remove('bg-white', 'dark:bg-slate-800', 'border-slate-200/70', 'dark:border-slate-700/70');
+        todayCard.classList.add('bg-indigo-50', 'dark:bg-indigo-950/70', 'border-indigo-500', 'ring-2', 'ring-indigo-500/30');
+        todayIcon.classList.remove('opacity-60');
+      } else {
+        todayCard.classList.add('bg-white', 'dark:bg-slate-800', 'border-slate-200/70', 'dark:border-slate-700/70');
+        todayCard.classList.remove('bg-indigo-50', 'dark:bg-indigo-950/70', 'border-indigo-500', 'ring-2', 'ring-indigo-500/30');
+        todayIcon.classList.add('opacity-60');
+      }
+    }
+
+    function renderFilterIndicator() {
+      const parts = [];
+      if (state.filterTodayOnly) parts.push("Aujourd'hui");
+      if (state.searchQuery.trim()) parts.push(`« ${state.searchQuery.trim()} »`);
+      if (state.filterNature) parts.push(state.filterNature);
+      if (state.filterCategory) parts.push(`#${state.filterCategory}`);
+
+      const hasFilter = parts.length > 0;
+      document.getElementById('filter-active-dot').classList.toggle('hidden', !hasFilter);
+
+      const banner = document.getElementById('active-filter-banner');
+      if (hasFilter) {
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        document.getElementById('active-filter-summary').textContent = `Filtre : ${parts.join(' • ')}`;
+      } else {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+    }
+
+    function renderFilters() {
+      const natureContainer = document.getElementById('filter-natures');
+      const catContainer = document.getElementById('filter-categories');
+
+      natureContainer.innerHTML = NATURES.map(n => {
+        const active = state.filterNature === n.id;
+        return `
+          <button type="button" data-nature="${n.id}"
+            class="chip-nature px-3 py-1.5 rounded-xl text-xs font-semibold border transition active:scale-95 ${
+              active
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+            }">
+            ${n.id}
+          </button>`;
+      }).join('');
+
+      catContainer.innerHTML = getAllCategories().map(cat => {
+        const active = state.filterCategory === cat;
+        return `
+          <button type="button" data-category="${cat}"
+            class="chip-category px-3 py-1.5 rounded-xl text-xs font-medium border transition active:scale-95 ${
+              active
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+            }">
+            #${cat}
+          </button>`;
+      }).join('');
+
+      natureContainer.querySelectorAll('.chip-nature').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.nature;
+          state.filterNature = state.filterNature === val ? '' : val;
+          renderFilters();
+          renderFilterIndicator();
+          renderDashboardNotes();
+        });
+      });
+
+      catContainer.querySelectorAll('.chip-category').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.category;
+          state.filterCategory = state.filterCategory === val ? '' : val;
+          renderFilters();
+          renderFilterIndicator();
+          renderDashboardNotes();
+        });
+      });
+    }
+
+    function resetAllFilters() {
+      state.filterNature = '';
+      state.filterCategory = '';
+      state.searchQuery = '';
+      state.filterTodayOnly = false;
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) searchInput.value = '';
+      document.getElementById('btn-clear-search').classList.add('hidden');
+      renderStats();
+      renderFilters();
+      renderFilterIndicator();
+      renderDashboardNotes();
+    }
+
+    function createNoteCardHTML(note) {
+      const style = getNatureStyle(note.nature);
+      return `
+        <article class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-md transition space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${style.color}">${note.nature}</span>
+              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">#${note.category}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-edit="${note.id}" aria-label="Modifier"
+                class="btn-edit-note p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition">
+                <span class="material-symbols-rounded text-[18px]">edit</span>
+              </button>
+              <button type="button" data-delete="${note.id}" aria-label="Supprimer"
+                class="btn-delete-note p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                <span class="material-symbols-rounded text-[18px]">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-sm font-medium text-slate-900 dark:text-white leading-relaxed whitespace-pre-line">${escapeHTML(note.detail)}</p>
+          </div>
+
+          <div class="pt-1 border-t border-slate-100 dark:border-slate-700/60 flex items-center gap-1.5 text-[11px] text-slate-400 dark:text-slate-500">
+            <span class="material-symbols-rounded text-[14px]">schedule</span>
+            <span>${formatFullTimestamp(note.createdAt)}</span>
+          </div>
+        </article>`;
+    }
+
+    function escapeHTML(str = '') {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function attachCardActions(container) {
+      container.querySelectorAll('.btn-edit-note').forEach(btn => {
+        btn.addEventListener('click', () => openNoteModal({ editId: btn.dataset.edit }));
+      });
+      container.querySelectorAll('.btn-delete-note').forEach(btn => {
+        btn.addEventListener('click', () => openDeleteModal(btn.dataset.delete));
+      });
+    }
+
+    function renderDashboardNotes() {
+      const container = document.getElementById('notes-list');
+      const countEl = document.getElementById('results-count');
+      const q = state.searchQuery.trim().toLowerCase();
+      const todayKey = toDateKey(new Date());
+
+      const filtered = state.notes.filter(n => {
+        if (state.filterTodayOnly && n.dateKey !== todayKey) return false;
+        if (state.filterNature && n.nature !== state.filterNature) return false;
+        if (state.filterCategory && n.category !== state.filterCategory) return false;
+        if (q) {
+          const hay = `${n.label || ''} ${n.detail} ${n.nature} ${n.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      countEl.textContent = `${filtered.length} note${filtered.length > 1 ? 's' : ''}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 bg-white dark:bg-slate-800/60 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
+            <span class="material-symbols-rounded text-4xl text-slate-300 dark:text-slate-600">edit_note</span>
+            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-2">Aucune pensée enregistrée</p>
+            <p class="text-xs text-slate-400 mt-1">${state.filterTodayOnly ? "Aucune pensée pour aujourd'hui. Appuyez à nouveau sur « Aujourd'hui » pour tout réafficher." : 'Appuyez sur + ou sur le micro ci-dessus pour ajouter une note.'}</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(createNoteCardHTML).join('');
+      attachCardActions(container);
+    }
+
+    // -------------------- RENDU CALENDRIER --------------------
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      const monthLabel = document.getElementById('calendar-month-label');
+
+      const year = state.calendarDate.getFullYear();
+      const month = state.calendarDate.getMonth();
+
+      monthLabel.textContent = new Date(year, month, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+
+      const notesByDay = {};
+      state.notes.forEach(n => {
+        if (!notesByDay[n.dateKey]) notesByDay[n.dateKey] = [];
+        notesByDay[n.dateKey].push(n);
+      });
+
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const totalDays = lastDay.getDate();
+      const todayKey = toDateKey(new Date());
+
+      let html = '';
+      for (let i = 0; i < startOffset; i++) html += `<div class="h-11"></div>`;
+
+      for (let day = 1; day <= totalDays; day++) {
+        const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayNotes = notesByDay[key] || [];
+        const isSelected = key === state.selectedDateStr;
+        const isToday = key === todayKey;
+
+        const dots = dayNotes.slice(0, 3).map(n => {
+          const st = getNatureStyle(n.nature);
+          return `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : st.dot}"></span>`;
+        }).join('');
+
+        html += `
+          <button type="button" data-date="${key}"
+            class="cal-day h-11 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition active:scale-95 ${
+              isSelected
+                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                : isToday
+                  ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-300 dark:ring-indigo-700'
+                  : 'hover:bg-slate-100 dark:hover:bg-slate-700/70 text-slate-700 dark:text-slate-200'
+            }">
+            <span>${day}</span>
+            <div class="flex items-center gap-0.5 h-1.5">${dots}</div>
+          </button>`;
+      }
+
+      grid.innerHTML = html;
+
+      grid.querySelectorAll('.cal-day').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDateStr = btn.dataset.date;
+          renderCalendar();
+        });
+      });
+
+      renderSelectedDayNotes(notesByDay[state.selectedDateStr] || []);
+    }
+
+    function renderSelectedDayNotes(dayNotes) {
+      document.getElementById('selected-day-title').textContent = formatDayHeader(state.selectedDateStr);
+      document.getElementById('selected-day-count').textContent = `${dayNotes.length} élément${dayNotes.length > 1 ? 's' : ''}`;
+
+      const container = document.getElementById('calendar-day-notes');
+      if (dayNotes.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 bg-white dark:bg-slate-800/60 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
+            <span class="material-symbols-rounded text-3xl text-slate-300 dark:text-slate-600">event_note</span>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-2">Aucune pensée enregistrée pour cette date.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = dayNotes.map(createNoteCardHTML).join('');
+      attachCardActions(container);
+    }
+
+    // -------------------- MODALES --------------------
+    function openFilterModal() {
+      renderFilters();
+      const backdrop = document.getElementById('filter-modal-backdrop');
+      const sheet = document.getElementById('filter-modal-sheet');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        sheet.classList.remove('sheet-enter');
+        sheet.classList.add('sheet-open');
+      });
+    }
+
+    function closeFilterModal() {
+      const backdrop = document.getElementById('filter-modal-backdrop');
+      const sheet = document.getElementById('filter-modal-sheet');
+      sheet.classList.remove('sheet-open');
+      sheet.classList.add('sheet-enter');
+      setTimeout(() => backdrop.classList.add('hidden'), 250);
+    }
+
+    function populateFormSelects(selectedCategory = null) {
+      const natureSel = document.getElementById('input-nature');
+      const catSel = document.getElementById('input-category');
+      const prevNature = natureSel.value || 'Pensée';
+      const prevCat = selectedCategory || catSel.value || 'Personnel';
+
+      natureSel.innerHTML = NATURES.map(n => `<option value="${n.id}">${n.id}</option>`).join('');
+      catSel.innerHTML = getAllCategories().map(c => `<option value="${c}">${c}</option>`).join('');
+
+      natureSel.value = prevNature;
+      catSel.value = prevCat;
+    }
+
+    function updateModalTimestampPreview() {
+      const dateVal = document.getElementById('input-date').value;
+      const timeVal = document.getElementById('input-time').value;
+      if (dateVal) {
+        const d = buildDateFromInputs(dateVal, timeVal);
+        document.getElementById('modal-timestamp').textContent = formatFullTimestamp(d.toISOString());
+      }
+    }
+
+    function openNoteModal({ autoVoice = false, editId = null, targetDateKey = null } = {}) {
+      lockPortraitOrientation();
+      populateFormSelects();
+      state.editingNoteId = editId;
+      state.targetDateForNewNote = targetDateKey;
+
+      const modalTitle = document.getElementById('modal-title');
+      const inputDetail = document.getElementById('input-detail');
+      const inputNature = document.getElementById('input-nature');
+      const inputCategory = document.getElementById('input-category');
+      const inputDate = document.getElementById('input-date');
+      const inputTime = document.getElementById('input-time');
+
+      document.getElementById('auto-detect-badge').classList.add('hidden');
+      document.getElementById('input-new-category').value = '';
+
+      if (editId) {
+        const note = state.notes.find(n => n.id === editId);
+        if (!note) return;
+        const noteDate = new Date(note.createdAt);
+        modalTitle.textContent = 'Modifier la pensée';
+        inputDate.value = note.dateKey || toDateKey(noteDate);
+        inputTime.value = toTimeInputString(noteDate);
+        inputDetail.value = note.detail;
+        inputNature.value = note.nature;
+        inputNature.dataset.userPicked = 'true';
+        inputCategory.value = note.category;
+      } else {
+        modalTitle.textContent = autoVoice ? 'Dictée vocale' : 'Nouvelle pensée';
+        const now = new Date();
+        inputDate.value = targetDateKey || toDateKey(now);
+        inputTime.value = toTimeInputString(now);
+        inputDetail.value = '';
+        inputNature.value = 'Pensée';
+        inputNature.dataset.userPicked = 'false';
+        inputCategory.value = 'Personnel';
+      }
+
+      updateModalTimestampPreview();
+
+      const backdrop = document.getElementById('note-modal-backdrop');
+      const sheet = document.getElementById('note-modal-sheet');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        sheet.classList.remove('sheet-enter');
+        sheet.classList.add('sheet-open');
+      });
+
+      if (autoVoice) {
+        setTimeout(() => startRecording(), 250);
+      } else {
+        setTimeout(() => inputDetail.focus(), 250);
+      }
+    }
+
+    function closeNoteModal() {
+      stopRecording();
+      const backdrop = document.getElementById('note-modal-backdrop');
+      const sheet = document.getElementById('note-modal-sheet');
+      sheet.classList.remove('sheet-open');
+      sheet.classList.add('sheet-enter');
+      setTimeout(() => backdrop.classList.add('hidden'), 250);
+    }
+
+    function openDeleteModal(id) {
+      state.pendingDeleteId = id;
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      state.pendingDeleteId = null;
+      document.getElementById('delete-modal').classList.add('hidden');
+    }
+
+    // -------------------- NAVIGATION --------------------
+    function switchView(view) {
+      state.currentView = view;
+      const dash = document.getElementById('view-dashboard');
+      const cal = document.getElementById('view-calendar');
+      const navDash = document.getElementById('nav-dashboard');
+      const navCal = document.getElementById('nav-calendar');
+
+      const activeCls = 'flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 transition active:scale-95';
+      const inactiveCls = 'flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition active:scale-95';
+
+      if (view === 'dashboard') {
+        dash.classList.remove('hidden');
+        cal.classList.add('hidden');
+        navDash.className = activeCls;
+        navCal.className = inactiveCls;
+      } else {
+        dash.classList.add('hidden');
+        cal.classList.remove('hidden');
+        navCal.className = activeCls;
+        navDash.className = inactiveCls;
+        renderCalendar();
+      }
+    }
+
+    // -------------------- ÉVÉNEMENTS --------------------
+    function bindEvents() {
+      document.getElementById('btn-theme-toggle').addEventListener('click', cycleThemeMode);
+      document.getElementById('nav-dashboard').addEventListener('click', () => switchView('dashboard'));
+      document.getElementById('nav-filters').addEventListener('click', openFilterModal);
+      document.getElementById('btn-add-text').addEventListener('click', () => openNoteModal({ autoVoice: false }));
+      document.getElementById('nav-calendar').addEventListener('click', () => switchView('calendar'));
+      document.getElementById('fab-mic').addEventListener('click', () => openNoteModal({ autoVoice: true }));
+
+      // Clic sur la carte "Aujourd'hui" pour basculer le filtre du jour
+      document.getElementById('card-filter-today').addEventListener('click', () => {
+        state.filterTodayOnly = !state.filterTodayOnly;
+        renderStats();
+        renderFilterIndicator();
+        renderDashboardNotes();
+      });
+
+      // Clic sur la disquette en haut de la modale de création/édition
+      document.getElementById('btn-quick-save-note').addEventListener('click', () => {
+        const form = document.getElementById('note-form');
+        const detailInput = document.getElementById('input-detail');
+        if (!detailInput.value.trim()) {
+          detailInput.focus();
+          showToast('Saisissez une pensée avant d’enregistrer');
+          return;
+        }
+        form.requestSubmit();
+      });
+
+      document.getElementById('input-nature').addEventListener('change', (e) => {
+        e.currentTarget.dataset.userPicked = 'true';
+      });
+
+      document.getElementById('btn-close-filter-modal').addEventListener('click', closeFilterModal);
+      document.getElementById('btn-apply-filters').addEventListener('click', closeFilterModal);
+      document.getElementById('filter-modal-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'filter-modal-backdrop') closeFilterModal();
+      });
+
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('btn-clear-search');
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearBtn.classList.toggle('hidden', !state.searchQuery);
+        renderFilterIndicator();
+        renderDashboardNotes();
+      });
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.searchQuery = '';
+        clearBtn.classList.add('hidden');
+        renderFilterIndicator();
+        renderDashboardNotes();
+      });
+
+      document.getElementById('btn-reset-filters').addEventListener('click', resetAllFilters);
+      document.getElementById('btn-banner-reset').addEventListener('click', resetAllFilters);
+
+      document.getElementById('btn-backup-menu').addEventListener('click', () => {
+        document.getElementById('backup-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-backup').addEventListener('click', () => {
+        document.getElementById('backup-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-export-json').addEventListener('click', exportDataJSON);
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          importDataJSON(e.target.files[0]);
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('btn-prev-month').addEventListener('click', () => {
+        state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() - 1, 1);
+        renderCalendar();
+      });
+      document.getElementById('btn-next-month').addEventListener('click', () => {
+        state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() + 1, 1);
+        renderCalendar();
+      });
+      document.getElementById('btn-today').addEventListener('click', () => {
+        const now = new Date();
+        state.calendarDate = new Date(now.getFullYear(), now.getMonth(), 1);
+        state.selectedDateStr = toDateKey(now);
+        renderCalendar();
+      });
+      document.getElementById('btn-add-for-day').addEventListener('click', () => {
+        openNoteModal({ autoVoice: false, targetDateKey: state.selectedDateStr });
+      });
+
+      document.getElementById('btn-close-modal').addEventListener('click', closeNoteModal);
+      document.getElementById('btn-cancel-modal').addEventListener('click', closeNoteModal);
+      document.getElementById('note-modal-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'note-modal-backdrop') closeNoteModal();
+      });
+
+      document.getElementById('input-date').addEventListener('change', updateModalTimestampPreview);
+      document.getElementById('input-time').addEventListener('change', updateModalTimestampPreview);
+
+      document.getElementById('btn-toggle-voice').addEventListener('click', () => {
+        if (state.isRecording) stopRecording();
+        else startRecording();
+      });
+
+      document.getElementById('input-detail').addEventListener('input', (e) => {
+        if (!state.editingNoteId) parseVoiceCommands(e.target.value, false);
+      });
+
+      document.getElementById('btn-add-category').addEventListener('click', async () => {
+        const input = document.getElementById('input-new-category');
+        if (await addCustomCategory(input.value)) {
+          input.value = '';
+        }
+      });
+
+      document.getElementById('note-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        stopRecording();
+
+        const rawDetail = document.getElementById('input-detail').value.trim();
+        if (!rawDetail) return;
+
+        const detail = await parseVoiceCommands(rawDetail, true);
+        const words = detail.split(/\s+/).slice(0, 6).join(' ');
+        const label = words.length < detail.length ? `${words}...` : words;
+
+        const nature = document.getElementById('input-nature').value;
+        const category = document.getElementById('input-category').value;
+        const dateVal = document.getElementById('input-date').value || toDateKey(new Date());
+        const timeVal = document.getElementById('input-time').value || toTimeInputString(new Date());
+        const chosenDate = buildDateFromInputs(dateVal, timeVal);
+
+        const payload = {
+          label,
+          detail,
+          nature,
+          category,
+          createdAt: chosenDate.toISOString(),
+          dateKey: dateVal
+        };
+
+        if (state.editingNoteId) {
+          await saveNoteToStore(payload, state.editingNoteId);
+          showToast('Pensée mise à jour');
+        } else {
+          await saveNoteToStore(payload);
+          showToast('Pensée enregistrée sur le téléphone');
+        }
+        closeNoteModal();
+      });
+
+      document.getElementById('btn-cancel-delete').addEventListener('click', closeDeleteModal);
+      document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
+        if (state.pendingDeleteId) {
+          await deleteNoteFromStore(state.pendingDeleteId);
+          showToast('Note supprimée');
+        }
+        closeDeleteModal();
+      });
+    }
+
+    // -------------------- DÉMARRAGE --------------------
+    window.addEventListener('DOMContentLoaded', async () => {
+      lockPortraitOrientation();
+      initTheme();
+      updateHeaderDate();
+      populateFormSelects();
+      bindEvents();
+      await initLocalStorage();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('vocal') === '1') {
+        window.history.replaceState({}, document.title, window.location.pathname);
+        openNoteModal({ autoVoice: true });
+      }
+    });
+  </script>
+</body>
+</html>
