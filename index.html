@@ -1123,7 +1123,8 @@
     function createNoteCardHTML(note) {
       const style = getNatureStyle(note.nature);
       return `
-        <article class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700/70 shadow-sm hover:shadow-md transition space-y-2.5">
+        <article data-card-edit="${note.id}" title="Cliquer pour modifier cette pensée"
+          class="note-card cursor-pointer bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700/70 hover:border-indigo-300 dark:hover:border-indigo-700 shadow-sm hover:shadow-md transition space-y-2.5 active:scale-[0.99]">
           <div class="flex items-start justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${style.color}">${note.nature}</span>
@@ -1157,11 +1158,24 @@
     }
 
     function attachCardActions(container) {
+      container.querySelectorAll('.note-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.btn-edit-note, .btn-delete-note')) return;
+          const noteId = card.dataset.cardEdit;
+          if (noteId) openNoteModal({ editId: noteId });
+        });
+      });
       container.querySelectorAll('.btn-edit-note').forEach(btn => {
-        btn.addEventListener('click', () => openNoteModal({ editId: btn.dataset.edit }));
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openNoteModal({ editId: btn.dataset.edit });
+        });
       });
       container.querySelectorAll('.btn-delete-note').forEach(btn => {
-        btn.addEventListener('click', () => openDeleteModal(btn.dataset.delete));
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openDeleteModal(btn.dataset.delete);
+        });
       });
     }
 
