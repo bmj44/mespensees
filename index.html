@@ -199,6 +199,28 @@
       <!-- ==================== VUE 1 : TABLEAU DE BORD ==================== -->
       <section id="view-dashboard" class="space-y-4">
 
+        <!-- Encart Éphéméride & Anniversaires (Agenda) -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/70 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <span class="material-symbols-rounded text-[19px]">wb_sunny</span>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Éphéméride du jour</p>
+                <p id="dashboard-ephemeride" class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">—</p>
+              </div>
+            </div>
+            <button id="btn-manage-birthdays" type="button" aria-label="Gérer les anniversaires" title="Gérer les anniversaires"
+              class="px-2.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 text-[11px] font-semibold flex items-center gap-1 shrink-0 transition active:scale-95">
+              <span class="material-symbols-rounded text-[15px]">cake</span>
+              <span>Agenda</span>
+            </button>
+          </div>
+
+          <div id="dashboard-birthdays-box" class="pt-2 border-t border-slate-100 dark:border-slate-700/70 space-y-1.5"></div>
+        </div>
+
         <div class="grid grid-cols-3 gap-2.5">
           <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
             <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Total</p>
@@ -262,27 +284,83 @@
           </div>
 
           <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
+
+          <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigo-500 inline-block"></span> Pensées</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-rounded text-[12px] text-rose-500">cake</span> Anniversaire</span>
+          </div>
         </div>
 
         <div class="space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <div>
+            <div class="min-w-0">
               <h3 id="selected-day-title" class="text-sm font-bold capitalize text-slate-800 dark:text-slate-100">Aujourd'hui</h3>
-              <p id="selected-day-count" class="text-xs text-slate-500 dark:text-slate-400">0 élément</p>
+              <p id="selected-day-ephemeride" class="text-[11px] font-medium text-amber-600 dark:text-amber-400 flex items-center gap-1 mt-0.5">
+                <span class="material-symbols-rounded text-[14px]">wb_sunny</span>
+                <span id="selected-day-ephemeride-text">—</span>
+              </p>
+              <p id="selected-day-count" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">0 élément</p>
             </div>
             <button id="btn-add-for-day" type="button"
-              class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition active:scale-95">
+              class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm shrink-0 transition active:scale-95">
               <span class="material-symbols-rounded text-[16px]">add</span>
               Ajouter ce jour
             </button>
           </div>
 
+          <!-- Cartes d'anniversaires du jour sélectionné -->
+          <div id="calendar-day-birthdays" class="space-y-2"></div>
+
+          <!-- Notes du jour sélectionné -->
           <div id="calendar-day-notes" class="space-y-3"></div>
         </div>
 
       </section>
 
     </main>
+
+    <!-- ==================== BOTTOM SHEET : GESTION DES ANNIVERSAIRES ==================== -->
+    <div id="birthdays-modal-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
+      <div id="birthdays-modal-sheet" class="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88dvh] flex flex-col transition-transform duration-300 sheet-enter">
+        <div class="flex justify-center pt-3 pb-1 sm:hidden">
+          <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+        </div>
+
+        <div class="px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-rounded text-rose-500 text-[22px]">cake</span>
+            <div>
+              <h2 class="text-base font-bold">Anniversaires (Agenda)</h2>
+              <p id="birthdays-total-label" class="text-[11px] text-slate-500 dark:text-slate-400">0 anniversaire enregistré</p>
+            </div>
+          </div>
+          <button id="btn-close-birthdays-modal" type="button" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+            <span class="material-symbols-rounded text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div class="p-5 safe-sheet-bottom overflow-y-auto space-y-4">
+          <!-- Formulaire ajout rapide -->
+          <form id="birthday-add-form" class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ajouter un anniversaire</p>
+            <div class="flex gap-2">
+              <input id="bday-name-input" type="text" required placeholder="Prénom / Nom..."
+                class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/40" />
+              <input id="bday-date-input" type="date" required
+                class="w-36 px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500/40" />
+            </div>
+            <button type="submit"
+              class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-[0.99]">
+              <span class="material-symbols-rounded text-[17px]">add</span>
+              Enregistrer l'anniversaire
+            </button>
+          </form>
+
+          <!-- Liste complète triée par mois/jour -->
+          <div id="birthdays-manage-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
 
     <!-- ==================== BOTTOM SHEET : RECHERCHE & FILTRES ==================== -->
     <div id="filter-modal-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
@@ -469,14 +547,14 @@
         </div>
 
         <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-          Vos pensées sont enregistrées uniquement sur votre OnePlus 15. Exportez une copie de secours en cas de changement d'appareil.
+          Vos pensées et anniversaires sont enregistrés uniquement sur votre OnePlus 15. Exportez une copie de secours en cas de changement d'appareil.
         </p>
 
         <div class="space-y-2.5">
           <button id="btn-export-json" type="button"
             class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
             <span class="material-symbols-rounded text-[18px]">download</span>
-            Exporter mes pensées (.json)
+            Exporter mes données (.json)
           </button>
 
           <label class="w-full py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition">
@@ -519,8 +597,435 @@
     const STORAGE_NOTES_KEY = 'mes_pensees_notes_v1';
     const STORAGE_CATS_KEY = 'mes_pensees_categories_v1';
     const STORAGE_THEME_KEY = 'mes_pensees_theme_mode_v1';
+    const STORAGE_BDAYS_KEY = 'mes_pensees_birthdays_v1';
     const IDB_NAME = 'MesPenseesDB';
     const IDB_STORE = 'stateStore';
+
+    // ==================== ÉPHÉMÉRIDE FRANÇAISE COMPLÈTE (366 JOURS) ====================
+    const EPHEMERIDE_FR = {
+      '01-01': "Jour de l'an • Sainte Marie",
+      '01-02': 'Saint Basile',
+      '01-03': 'Sainte Geneviève',
+      '01-04': 'Saint Odilon',
+      '01-05': 'Saint Édouard',
+      '01-06': 'Épiphanie • Sainte Mélaine',
+      '01-07': 'Saint Raymond',
+      '01-08': 'Saint Lucien',
+      '01-09': 'Sainte Alix',
+      '01-10': 'Saint Guillaume',
+      '01-11': 'Saint Paulin',
+      '01-12': 'Sainte Tatiana',
+      '01-13': 'Sainte Yvette',
+      '01-14': 'Sainte Nina',
+      '01-15': 'Saint Rémi',
+      '01-16': 'Saint Marcel',
+      '01-17': 'Sainte Roseline',
+      '01-18': 'Sainte Prisca',
+      '01-19': 'Saint Marius',
+      '01-20': 'Saint Sébastien',
+      '01-21': 'Sainte Agnès',
+      '01-22': 'Saint Vincent',
+      '01-23': 'Saint Barnard',
+      '01-24': 'Saint François de Sales',
+      '01-25': 'Conversion de Saint Paul',
+      '01-26': 'Sainte Paule',
+      '01-27': 'Sainte Angèle',
+      '01-28': "Saint Thomas d'Aquin",
+      '01-29': 'Saint Gildas',
+      '01-30': 'Sainte Martine',
+      '01-31': 'Sainte Marcelle',
+
+      '02-01': 'Sainte Ella',
+      '02-02': 'Présentation • Chandeleur',
+      '02-03': 'Saint Blaise',
+      '02-04': 'Sainte Véronique',
+      '02-05': 'Sainte Agathe',
+      '02-06': 'Saint Gaston',
+      '02-07': 'Sainte Eugénie',
+      '02-08': 'Sainte Jacqueline',
+      '02-09': 'Sainte Apolline',
+      '02-10': 'Saint Arnaud',
+      '02-11': 'Notre-Dame de Lourdes',
+      '02-12': 'Saint Félix',
+      '02-13': 'Sainte Béatrice',
+      '02-14': 'Saint Valentin',
+      '02-15': 'Saint Claude',
+      '02-16': 'Sainte Julienne',
+      '02-17': 'Saint Alexis',
+      '02-18': 'Sainte Bernadette',
+      '02-19': 'Saint Gabin',
+      '02-20': 'Sainte Aimée',
+      '02-21': 'Saint Damien',
+      '02-22': 'Sainte Isabelle',
+      '02-23': 'Saint Lazare',
+      '02-24': 'Saint Modeste',
+      '02-25': 'Saint Roméo',
+      '02-26': 'Saint Nestor',
+      '02-27': 'Sainte Honorine',
+      '02-28': 'Saint Romain',
+      '02-29': 'Saint Auguste',
+
+      '03-01': 'Saint Aubin',
+      '03-02': 'Saint Charles le Bon',
+      '03-03': 'Saint Guénolé',
+      '03-04': 'Saint Casimir',
+      '03-05': 'Sainte Olive',
+      '03-06': 'Sainte Colette',
+      '03-07': 'Sainte Félicité',
+      '03-08': 'Saint Jean de Dieu',
+      '03-09': 'Sainte Françoise',
+      '03-10': 'Saint Vivien',
+      '03-11': 'Sainte Rosine',
+      '03-12': 'Sainte Justine',
+      '03-13': 'Saint Rodrigue',
+      '03-14': 'Sainte Mathilde',
+      '03-15': 'Sainte Louise',
+      '03-16': 'Sainte Bénédicte',
+      '03-17': 'Saint Patrice',
+      '03-18': 'Saint Cyrille',
+      '03-19': 'Saint Joseph',
+      '03-20': 'Saint Herbert • Printemps',
+      '03-21': 'Sainte Clémence',
+      '03-22': 'Sainte Léa',
+      '03-23': 'Saint Victorien',
+      '03-24': 'Sainte Catherine de Suède',
+      '03-25': 'Annonciation • Saint Humbert',
+      '03-26': 'Sainte Larissa',
+      '03-27': 'Saint Habib',
+      '03-28': 'Saint Gontran',
+      '03-29': 'Sainte Gwladys',
+      '03-30': 'Saint Amédée',
+      '03-31': 'Saint Benjamin',
+
+      '04-01': 'Saint Hugues',
+      '04-02': 'Sainte Sandrine',
+      '04-03': 'Saint Richard',
+      '04-04': 'Saint Isidore',
+      '04-05': 'Sainte Irène',
+      '04-06': 'Saint Marcellin',
+      '04-07': 'Saint Jean-Baptiste de la Salle',
+      '04-08': 'Sainte Julie',
+      '04-09': 'Saint Gautier',
+      '04-10': 'Saint Fulbert',
+      '04-11': 'Saint Stanislas',
+      '04-12': 'Saint Jules',
+      '04-13': 'Sainte Ida',
+      '04-14': 'Saint Maxime',
+      '04-15': 'Saint Paterne',
+      '04-16': 'Saint Benoît-Joseph',
+      '04-17': 'Saint Anicet',
+      '04-18': 'Saint Parfait',
+      '04-19': 'Sainte Emma',
+      '04-20': 'Sainte Odette',
+      '04-21': 'Saint Anselme',
+      '04-22': 'Saint Alexandre',
+      '04-23': 'Saint Georges',
+      '04-24': 'Saint Fidèle',
+      '04-25': 'Saint Marc',
+      '04-26': 'Sainte Alida',
+      '04-27': 'Sainte Zita',
+      '04-28': 'Sainte Valérie',
+      '04-29': 'Sainte Catherine de Sienne',
+      '04-30': 'Saint Robert',
+
+      '05-01': 'Fête du Travail • Saint Jérémie',
+      '05-02': 'Saint Boris',
+      '05-03': 'Saints Philippe et Jacques',
+      '05-04': 'Saint Sylvain',
+      '05-05': 'Sainte Judith',
+      '05-06': 'Sainte Prudence',
+      '05-07': 'Sainte Gisèle',
+      '05-08': 'Victoire 1945 • Saint Désiré',
+      '05-09': 'Sainte Pacôme',
+      '05-10': 'Sainte Solange',
+      '05-11': 'Sainte Estelle',
+      '05-12': 'Saint Achille',
+      '05-13': 'Sainte Rolande',
+      '05-14': 'Saint Matthias',
+      '05-15': 'Sainte Denise',
+      '05-16': 'Saint Honoré',
+      '05-17': 'Saint Pascal',
+      '05-18': 'Saint Éric',
+      '05-19': 'Saint Yves',
+      '05-20': 'Saint Bernardin',
+      '05-21': 'Saint Constantin',
+      '05-22': 'Saint Émile',
+      '05-23': 'Saint Didier',
+      '05-24': 'Saint Donatien',
+      '05-25': 'Sainte Sophie',
+      '05-26': 'Saint Bérenger',
+      '05-27': 'Saint Augustin',
+      '05-28': 'Saint Germain',
+      '05-29': 'Saint Aymar',
+      '05-30': 'Saint Ferdinand',
+      '05-31': 'Visitation • Sainte Perrine',
+
+      '06-01': 'Saint Justin',
+      '06-02': 'Sainte Blandine',
+      '06-03': 'Saint Kévin',
+      '06-04': 'Sainte Clotilde',
+      '06-05': 'Saint Igor',
+      '06-06': 'Saint Norbert',
+      '06-07': 'Saint Gilbert',
+      '06-08': 'Saint Médard',
+      '06-09': 'Sainte Diane',
+      '06-10': 'Saint Landry',
+      '06-11': 'Saint Barnabé',
+      '06-12': 'Saint Guy',
+      '06-13': 'Saint Antoine de Padoue',
+      '06-14': 'Saint Élisée',
+      '06-15': 'Sainte Germaine',
+      '06-16': 'Saint Jean-François Régis',
+      '06-17': 'Saint Hervé',
+      '06-18': 'Saint Léonce',
+      '06-19': 'Saint Romuald',
+      '06-20': 'Saint Silvère',
+      '06-21': 'Saint Rodolphe • Été',
+      '06-22': 'Saint Alban',
+      '06-23': 'Sainte Audrey',
+      '06-24': 'Saint Jean-Baptiste',
+      '06-25': 'Saint Prosper',
+      '06-26': 'Saint Anthelme',
+      '06-27': 'Saint Fernand',
+      '06-28': 'Saint Irénée',
+      '06-29': 'Saints Pierre et Paul',
+      '06-30': 'Saint Martial',
+
+      '07-01': 'Saint Thierry',
+      '07-02': 'Saint Martinien',
+      '07-03': 'Saint Thomas',
+      '07-04': 'Saint Florent',
+      '07-05': 'Saint Antoine',
+      '07-06': 'Sainte Mariette',
+      '07-07': 'Saint Raoul',
+      '07-08': 'Saint Thibault',
+      '07-09': 'Sainte Amandine',
+      '07-10': 'Saint Ulrich',
+      '07-11': 'Saint Benoît',
+      '07-12': 'Saint Olivier',
+      '07-13': 'Saints Henri et Joël',
+      '07-14': 'Fête Nationale • Saint Camille',
+      '07-15': 'Saint Donald',
+      '07-16': 'Notre-Dame du Mont-Carmel',
+      '07-17': 'Sainte Charlotte',
+      '07-18': 'Saint Frédéric',
+      '07-19': 'Saint Arsène',
+      '07-20': 'Sainte Marina',
+      '07-21': 'Saint Victor',
+      '07-22': 'Sainte Marie-Madeleine',
+      '07-23': 'Sainte Brigitte',
+      '07-24': 'Sainte Christine',
+      '07-25': 'Saint Jacques',
+      '07-26': 'Sainte Anne • Saint Joachim',
+      '07-27': 'Sainte Nathalie',
+      '07-28': 'Saint Samson',
+      '07-29': 'Sainte Marthe',
+      '07-30': 'Sainte Juliette',
+      '07-31': 'Saint Ignace de Loyola',
+
+      '08-01': 'Saint Alphonse',
+      '08-02': 'Saint Julien Eymard',
+      '08-03': 'Sainte Lydie',
+      '08-04': 'Saint Jean-Marie Vianney',
+      '08-05': 'Saint Abel',
+      '08-06': 'Transfiguration • Saint Octavien',
+      '08-07': 'Saint Gaétan',
+      '08-08': 'Saint Dominique',
+      '08-09': 'Saint Amour',
+      '08-10': 'Saint Laurent',
+      '08-11': 'Sainte Claire',
+      '08-12': 'Sainte Clarisse',
+      '08-13': 'Saint Hippolyte',
+      '08-14': 'Saint Évrard',
+      '08-15': 'Assomption • Sainte Marie',
+      '08-16': 'Saint Armel',
+      '08-17': 'Saint Hyacinthe',
+      '08-18': 'Sainte Hélène',
+      '08-19': 'Saint Jean Eudes',
+      '08-20': 'Saint Bernard',
+      '08-21': 'Saint Christophe',
+      '08-22': 'Saint Fabrice',
+      '08-23': 'Sainte Rose de Lima',
+      '08-24': 'Saint Barthélemy',
+      '08-25': 'Saint Louis',
+      '08-26': 'Sainte Natacha',
+      '08-27': 'Sainte Monique',
+      '08-28': 'Saint Augustin',
+      '08-29': 'Sainte Sabine',
+      '08-30': 'Saint Fiacre',
+      '08-31': 'Saint Aristide',
+
+      '09-01': 'Saint Gilles',
+      '09-02': 'Sainte Ingrid',
+      '09-03': 'Saint Grégoire',
+      '09-04': 'Sainte Rosalie',
+      '09-05': 'Sainte Raïssa',
+      '09-06': 'Saint Bertrand',
+      '09-07': 'Sainte Reine',
+      '09-08': 'Nativité • Saint Adrien',
+      '09-09': 'Saint Alain',
+      '09-10': 'Sainte Inès',
+      '09-11': 'Saint Adelphe',
+      '09-12': 'Saint Apollinaire',
+      '09-13': 'Saint Aimé',
+      '09-14': 'La Sainte-Croix',
+      '09-15': 'Saint Roland',
+      '09-16': 'Sainte Édith',
+      '09-17': 'Saint Renaud',
+      '09-18': 'Sainte Nadège',
+      '09-19': 'Sainte Émilie',
+      '09-20': 'Saint Davy',
+      '09-21': 'Saint Matthieu',
+      '09-22': 'Saint Maurice • Automne',
+      '09-23': 'Saint Constant',
+      '09-24': 'Sainte Thècle',
+      '09-25': 'Saint Hermann',
+      '09-26': 'Saints Côme et Damien',
+      '09-27': 'Saint Vincent de Paul',
+      '09-28': 'Saint Venceslas',
+      '09-29': 'Saints Michel, Gabriel et Raphaël',
+      '09-30': 'Saint Jérôme',
+
+      '10-01': 'Sainte Thérèse de l’Enfant-Jésus',
+      '10-02': 'Saint Léger',
+      '10-03': 'Saint Gérard',
+      '10-04': "Saint François d'Assise",
+      '10-05': 'Sainte Fleur',
+      '10-06': 'Saint Bruno',
+      '10-07': 'Saint Serge',
+      '10-08': 'Sainte Pélagie',
+      '10-09': 'Saint Denis',
+      '10-10': 'Saint Ghislain',
+      '10-11': 'Saint Firmin',
+      '10-12': 'Saint Wilfried',
+      '10-13': 'Saint Géraud',
+      '10-14': 'Saint Juste',
+      '10-15': 'Sainte Thérèse d’Avila',
+      '10-16': 'Sainte Edwige',
+      '10-17': 'Saint Baudouin',
+      '10-18': 'Saint Luc',
+      '10-19': 'Saint René',
+      '10-20': 'Sainte Adeline',
+      '10-21': 'Sainte Céline',
+      '10-22': 'Sainte Élodie',
+      '10-23': 'Saint Jean de Capistran',
+      '10-24': 'Saint Florentin',
+      '10-25': 'Saint Crépin',
+      '10-26': 'Saint Dimitri',
+      '10-27': 'Sainte Émeline',
+      '10-28': 'Saints Simon et Jude',
+      '10-29': 'Saint Narcisse',
+      '10-30': 'Sainte Bienvenue',
+      '10-31': 'Saint Quentin',
+
+      '11-01': 'Toussaint',
+      '11-02': 'Défunts',
+      '11-03': 'Saint Hubert',
+      '11-04': 'Saint Charles',
+      '11-05': 'Sainte Sylvie',
+      '11-06': 'Sainte Bertille',
+      '11-07': 'Sainte Carine',
+      '11-08': 'Saint Geoffroy',
+      '11-09': 'Saint Théodore',
+      '11-10': 'Saint Léon',
+      '11-11': 'Armistice 1918 • Saint Martin',
+      '11-12': 'Saint Christian',
+      '11-13': 'Saint Brice',
+      '11-14': 'Saint Sidoine',
+      '11-15': 'Saint Albert',
+      '11-16': 'Sainte Marguerite',
+      '11-17': 'Sainte Élisabeth',
+      '11-18': 'Sainte Aude',
+      '11-19': 'Saint Tanguy',
+      '11-20': 'Saint Edmond',
+      '11-21': 'Présentation de Marie',
+      '11-22': 'Sainte Cécile',
+      '11-23': 'Saint Clément',
+      '11-24': 'Sainte Flora',
+      '11-25': 'Sainte Catherine',
+      '11-26': 'Sainte Delphine',
+      '11-27': 'Saint Séverin',
+      '11-28': 'Saint Jacques de la Marche',
+      '11-29': 'Saint Saturnin',
+      '11-30': 'Saint André',
+
+      '12-01': 'Sainte Florence',
+      '12-02': 'Sainte Viviane',
+      '12-03': 'Saint François-Xavier',
+      '12-04': 'Sainte Barbara',
+      '12-05': 'Saint Gérald',
+      '12-06': 'Saint Nicolas',
+      '12-07': 'Saint Ambroise',
+      '12-08': 'Immaculée Conception',
+      '12-09': 'Saint Pierre Fourier',
+      '12-10': 'Saint Romaric',
+      '12-11': 'Saint Daniel',
+      '12-12': 'Sainte Jeanne-Françoise de Chantal',
+      '12-13': 'Sainte Lucie',
+      '12-14': 'Sainte Odile',
+      '12-15': 'Sainte Ninon',
+      '12-16': 'Sainte Alice',
+      '12-17': 'Saint Gaël',
+      '12-18': 'Saint Gatien',
+      '12-19': 'Saint Urbain',
+      '12-20': 'Saint Théophile',
+      '12-21': 'Saint Pierre Canisius • Hiver',
+      '12-22': 'Sainte Françoise-Xavière',
+      '12-23': 'Saint Armand',
+      '12-24': 'Sainte Adèle',
+      '12-25': 'Noël',
+      '12-26': 'Saint Étienne',
+      '12-27': 'Saint Jean',
+      '12-28': 'Saints Innocents',
+      '12-29': 'Saint David',
+      '12-30': 'Saint Roger',
+      '12-31': 'Saint Sylvestre'
+    };
+
+    // ==================== ANNIVERSAIRES SYNCHRONISÉS DEPUIS L'AGENDA ====================
+    const INITIAL_BIRTHDAYS = [
+      { id: 'bday-01-04-vanessa', md: '01-04', name: 'Vanessa' },
+      { id: 'bday-01-06-rowenn', md: '01-06', name: 'Rowenn' },
+      { id: 'bday-01-07-julien', md: '01-07', name: 'Julien Chardon' },
+      { id: 'bday-01-21-noe', md: '01-21', name: 'Noé' },
+      { id: 'bday-01-26-amelie', md: '01-26', name: 'Amélie' },
+      { id: 'bday-02-23-guims', md: '02-23', name: 'Guims' },
+      { id: 'bday-03-03-dovi', md: '03-03', name: 'Dovi' },
+      { id: 'bday-03-06-naima', md: '03-06', name: 'Naïma Tammakti' },
+      { id: 'bday-03-09-claudine', md: '03-09', name: 'Claudine' },
+      { id: 'bday-03-09-maman', md: '03-09', name: 'Maman' },
+      { id: 'bday-03-20-sarah', md: '03-20', name: 'Sarah' },
+      { id: 'bday-03-21-doriane', md: '03-21', name: 'Doriane' },
+      { id: 'bday-03-27-rodolphe', md: '03-27', name: 'Rodolphe' },
+      { id: 'bday-04-01-pierrette', md: '04-01', name: 'Pierrette' },
+      { id: 'bday-04-02-doriane-t', md: '04-02', name: 'Doriane Tixier' },
+      { id: 'bday-04-03-mamie', md: '04-03', name: 'Mamie' },
+      { id: 'bday-04-03-selim', md: '04-03', name: 'Sélim' },
+      { id: 'bday-04-12-jessica', md: '04-12', name: 'Jessica' },
+      { id: 'bday-04-12-papa', md: '04-12', name: 'Papa' },
+      { id: 'bday-04-16-ambre', md: '04-16', name: 'Ambre' },
+      { id: 'bday-05-09-ilyana', md: '05-09', name: 'Ilyana Betelu (Chesneau)' },
+      { id: 'bday-05-09-alexis', md: '05-09', name: 'Alexis' },
+      { id: 'bday-05-17-florian', md: '05-17', name: 'Florian' },
+      { id: 'bday-05-23-christine', md: '05-23', name: 'Christine Tixier' },
+      { id: 'bday-06-10-gilbert', md: '06-10', name: 'Gilbert' },
+      { id: 'bday-06-11-marine', md: '06-11', name: 'Marine' },
+      { id: 'bday-06-27-lucy', md: '06-27', name: 'Lucy' },
+      { id: 'bday-07-01-assya', md: '07-01', name: 'Assya' },
+      { id: 'bday-07-07-joseph', md: '07-07', name: 'Joseph' },
+      { id: 'bday-07-07-sylvia', md: '07-07', name: 'Sylvia' },
+      { id: 'bday-08-06-emilie', md: '08-06', name: 'Émilie Guilloteau' },
+      { id: 'bday-08-21-daniele', md: '08-21', name: 'Danièle' },
+      { id: 'bday-08-22-dominique', md: '08-22', name: 'Dominique Tixier' },
+      { id: 'bday-09-16-milo', md: '09-16', name: 'Milo' },
+      { id: 'bday-09-19-manon', md: '09-19', name: 'Manon' },
+      { id: 'bday-09-25-mon-coeur', md: '09-25', name: 'Mon ❤️' },
+      { id: 'bday-10-06-edouard', md: '10-06', name: 'Édouard Thibault' },
+      { id: 'bday-10-06-guillaume', md: '10-06', name: 'Guillaume Tixier' },
+      { id: 'bday-10-25-gianni', md: '10-25', name: 'Gianni' },
+      { id: 'bday-12-22-ludo', md: '12-22', name: 'Ludo' },
+      { id: 'bday-12-28-sofiane', md: '12-28', name: 'Sofiane' }
+    ];
 
     const NATURES = [
       { id: 'Pensée', color: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300', dot: 'bg-indigo-500' },
@@ -553,6 +1058,7 @@
     const state = {
       notes: [],
       customCategories: [],
+      birthdays: [],
       themeMode: 'auto',
       currentView: 'dashboard',
       searchQuery: '',
@@ -615,12 +1121,15 @@
     async function initLocalStorage() {
       let loadedNotes = null;
       let loadedCats = null;
+      let loadedBdays = null;
 
       try {
         const rawNotes = localStorage.getItem(STORAGE_NOTES_KEY);
         if (rawNotes !== null) loadedNotes = JSON.parse(rawNotes);
         const rawCats = localStorage.getItem(STORAGE_CATS_KEY);
         if (rawCats !== null) loadedCats = JSON.parse(rawCats);
+        const rawBdays = localStorage.getItem(STORAGE_BDAYS_KEY);
+        if (rawBdays !== null) loadedBdays = JSON.parse(rawBdays);
       } catch (e) {}
 
       if (loadedNotes === null) {
@@ -637,9 +1146,24 @@
           try { localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(idbCats)); } catch (e) {}
         }
       }
+      if (loadedBdays === null) {
+        const idbBdays = await readIDB(STORAGE_BDAYS_KEY);
+        if (Array.isArray(idbBdays)) {
+          loadedBdays = idbBdays;
+          try { localStorage.setItem(STORAGE_BDAYS_KEY, JSON.stringify(idbBdays)); } catch (e) {}
+        }
+      }
 
       state.notes = Array.isArray(loadedNotes) ? loadedNotes : [];
       state.customCategories = Array.isArray(loadedCats) ? loadedCats : [];
+
+      if (Array.isArray(loadedBdays)) {
+        state.birthdays = loadedBdays;
+      } else {
+        state.birthdays = [...INITIAL_BIRTHDAYS];
+        await persistBirthdays();
+      }
+
       state.notes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
       renderAll();
@@ -651,6 +1175,40 @@
         localStorage.setItem(STORAGE_NOTES_KEY, serialized);
       } catch (err) {}
       await writeIDB(STORAGE_NOTES_KEY, state.notes);
+    }
+
+    async function persistBirthdays() {
+      state.birthdays.sort((a, b) => a.md.localeCompare(b.md) || a.name.localeCompare(b.name, 'fr'));
+      const serialized = JSON.stringify(state.birthdays);
+      try {
+        localStorage.setItem(STORAGE_BDAYS_KEY, serialized);
+      } catch (err) {}
+      await writeIDB(STORAGE_BDAYS_KEY, state.birthdays);
+    }
+
+    async function addBirthday(name, dateStr) {
+      const cleanName = name.trim();
+      if (!cleanName || !dateStr || dateStr.length < 10) return false;
+      const md = dateStr.slice(5, 10); // MM-DD
+      const newEntry = {
+        id: 'bday-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        md,
+        name: cleanName
+      };
+      state.birthdays.push(newEntry);
+      await persistBirthdays();
+      renderAll();
+      renderBirthdaysManageList();
+      showToast(`Anniversaire de ${cleanName} ajouté`);
+      return true;
+    }
+
+    async function removeBirthday(id) {
+      state.birthdays = state.birthdays.filter(b => b.id !== id);
+      await persistBirthdays();
+      renderAll();
+      renderBirthdaysManageList();
+      showToast('Anniversaire supprimé');
     }
 
     async function saveNoteToStore(noteData, editId = null) {
@@ -738,12 +1296,62 @@
       screen.orientation?.lock?.('portrait').catch(() => {});
     }
 
-    // -------------------- UTILITAIRES DE DATE --------------------
+    // -------------------- UTILITAIRES DE DATE, ÉPHÉMÉRIDE & ANNIVERSAIRES --------------------
     function toDateKey(date) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, '0');
       const d = String(date.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
+    }
+
+    function toMonthDayKey(dateOrDateKey) {
+      if (typeof dateOrDateKey === 'string') {
+        return dateOrDateKey.slice(5, 10);
+      }
+      const m = String(dateOrDateKey.getMonth() + 1).padStart(2, '0');
+      const d = String(dateOrDateKey.getDate()).padStart(2, '0');
+      return `${m}-${d}`;
+    }
+
+    function getEphemerideForKey(dateOrDateKey) {
+      const md = toMonthDayKey(dateOrDateKey);
+      return EPHEMERIDE_FR[md] || 'Bonne journée';
+    }
+
+    function getBirthdaysForMonthDay(md) {
+      return state.birthdays.filter(b => b.md === md);
+    }
+
+    function getUpcomingBirthdays(daysAhead = 15) {
+      const now = new Date();
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const results = [];
+
+      state.birthdays.forEach(b => {
+        const [m, d] = b.md.split('-').map(Number);
+        let candidate = new Date(startOfToday.getFullYear(), m - 1, d);
+        if (candidate < startOfToday) {
+          candidate = new Date(startOfToday.getFullYear() + 1, m - 1, d);
+        }
+        const diffDays = Math.round((candidate - startOfToday) / (1000 * 60 * 60 * 24));
+        if (diffDays >= 0 && diffDays <= daysAhead) {
+          results.push({
+            ...b,
+            diffDays,
+            formattedDay: `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`,
+            targetDateKey: toDateKey(candidate)
+          });
+        }
+      });
+
+      results.sort((a, b) => a.diffDays - b.diffDays || a.name.localeCompare(b.name, 'fr'));
+      return results;
+    }
+
+    function formatMonthDayFr(md) {
+      const [m, d] = md.split('-').map(Number);
+      const fakeDate = new Date(2024, m - 1, d);
+      return fakeDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
     }
 
     function toTimeInputString(date) {
@@ -801,7 +1409,13 @@
 
     // -------------------- EXPORT / IMPORT JSON --------------------
     function exportDataJSON() {
-      const payload = { app: 'MesPensees', exportedAt: new Date().toISOString(), notes: state.notes, customCategories: state.customCategories };
+      const payload = {
+        app: 'MesPensees',
+        exportedAt: new Date().toISOString(),
+        notes: state.notes,
+        customCategories: state.customCategories,
+        birthdays: state.birthdays
+      };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -825,6 +1439,10 @@
             state.customCategories = data.customCategories;
             try { localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(state.customCategories)); } catch (err) {}
             await writeIDB(STORAGE_CATS_KEY, state.customCategories);
+          }
+          if (Array.isArray(data.birthdays)) {
+            state.birthdays = data.birthdays;
+            await persistBirthdays();
           }
           await persistNotes();
           renderAll();
@@ -1003,11 +1621,80 @@
 
     // -------------------- RENDU INTERFACE --------------------
     function renderAll() {
+      renderDashboardEphemerideAndBirthdays();
       renderStats();
       renderFilters();
       renderFilterIndicator();
       renderDashboardNotes();
       renderCalendar();
+    }
+
+    function renderDashboardEphemerideAndBirthdays() {
+      const today = new Date();
+      const ephEl = document.getElementById('dashboard-ephemeride');
+      const bdayBox = document.getElementById('dashboard-birthdays-box');
+      if (!ephEl || !bdayBox) return;
+
+      ephEl.textContent = getEphemerideForKey(today);
+
+      const upcoming = getUpcomingBirthdays(15);
+      const todayBdays = upcoming.filter(b => b.diffDays === 0);
+      const nextBdays = upcoming.filter(b => b.diffDays > 0);
+
+      let html = '';
+
+      if (todayBdays.length > 0) {
+        html += `
+          <div class="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-800/70">
+            <span class="material-symbols-rounded text-rose-500 text-[18px] shrink-0">cake</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-bold text-rose-700 dark:text-rose-300">
+                Joyeux anniversaire aujourd'hui !
+              </p>
+              <p class="text-xs font-semibold text-rose-900 dark:text-rose-100 truncate">
+                ${todayBdays.map(b => escapeHTML(b.name)).join(' • ')}
+              </p>
+            </div>
+          </div>`;
+      }
+
+      if (nextBdays.length > 0) {
+        const chips = nextBdays.slice(0, 4).map(b => {
+          const whenLabel = b.diffDays === 1 ? 'Demain' : `dans ${b.diffDays}j • ${b.formattedDay}`;
+          return `
+            <button type="button" data-jump-date="${b.targetDateKey}"
+              class="bday-jump-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-700/80 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-[11px] text-slate-700 dark:text-slate-200 transition active:scale-95">
+              <span class="material-symbols-rounded text-[13px] text-rose-500">cake</span>
+              <span class="font-semibold">${escapeHTML(b.name)}</span>
+              <span class="text-slate-400 dark:text-slate-400 text-[10px]">(${whenLabel})</span>
+            </button>`;
+        }).join('');
+
+        html += `
+          <div class="space-y-1">
+            <p class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Prochains anniversaires</p>
+            <div class="flex flex-wrap gap-1.5">${chips}</div>
+          </div>`;
+      } else if (todayBdays.length === 0) {
+        html += `
+          <p class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
+            <span class="material-symbols-rounded text-[14px] text-rose-400">cake</span>
+            <span>Aucun anniversaire dans les 15 prochains jours (${state.birthdays.length} dans l'agenda)</span>
+          </p>`;
+      }
+
+      bdayBox.innerHTML = html;
+
+      bdayBox.querySelectorAll('.bday-jump-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetKey = btn.dataset.jumpDate;
+          if (!targetKey) return;
+          const [y, m] = targetKey.split('-').map(Number);
+          state.calendarDate = new Date(y, m - 1, 1);
+          state.selectedDateStr = targetKey;
+          switchView('calendar');
+        });
+      });
     }
 
     function renderStats() {
@@ -1235,11 +1922,13 @@
       const todayKey = toDateKey(new Date());
 
       let html = '';
-      for (let i = 0; i < startOffset; i++) html += `<div class="h-11"></div>`;
+      for (let i = 0; i < startOffset; i++) html += `<div class="h-12"></div>`;
 
       for (let day = 1; day <= totalDays; day++) {
-        const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const md = `${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const key = `${year}-${md}`;
         const dayNotes = notesByDay[key] || [];
+        const dayBdays = getBirthdaysForMonthDay(md);
         const isSelected = key === state.selectedDateStr;
         const isToday = key === todayKey;
 
@@ -1248,17 +1937,21 @@
           return `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : st.dot}"></span>`;
         }).join('');
 
+        const bdayBadge = dayBdays.length > 0
+          ? `<span class="material-symbols-rounded text-[11px] leading-none ${isSelected ? 'text-amber-200' : 'text-rose-500'}">cake</span>`
+          : '';
+
         html += `
           <button type="button" data-date="${key}"
-            class="cal-day h-11 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition active:scale-95 ${
+            class="cal-day relative h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition active:scale-95 ${
               isSelected
                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                 : isToday
                   ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-300 dark:ring-indigo-700'
                   : 'hover:bg-slate-100 dark:hover:bg-slate-700/70 text-slate-700 dark:text-slate-200'
             }">
-            <span>${day}</span>
-            <div class="flex items-center gap-0.5 h-1.5">${dots}</div>
+            <span class="leading-none">${day}</span>
+            <div class="flex items-center gap-0.5 h-2.5">${bdayBadge}${dots}</div>
           </button>`;
       }
 
@@ -1276,7 +1969,39 @@
 
     function renderSelectedDayNotes(dayNotes) {
       document.getElementById('selected-day-title').textContent = formatDayHeader(state.selectedDateStr);
-      document.getElementById('selected-day-count').textContent = `${dayNotes.length} élément${dayNotes.length > 1 ? 's' : ''}`;
+      document.getElementById('selected-day-ephemeride-text').textContent = getEphemerideForKey(state.selectedDateStr);
+
+      const md = toMonthDayKey(state.selectedDateStr);
+      const dayBdays = getBirthdaysForMonthDay(md);
+
+      const totalItems = dayNotes.length + dayBdays.length;
+      document.getElementById('selected-day-count').textContent = `${totalItems} élément${totalItems > 1 ? 's' : ''}`;
+
+      const bdayContainer = document.getElementById('calendar-day-birthdays');
+      if (dayBdays.length > 0) {
+        bdayContainer.innerHTML = dayBdays.map(b => `
+          <div class="bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800/70 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+                <span class="material-symbols-rounded text-[20px]">cake</span>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Anniversaire (Agenda)</p>
+                <p class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHTML(b.name)}</p>
+              </div>
+            </div>
+            <button type="button" data-open-bday-manager="1" class="text-[11px] font-semibold text-rose-600 dark:text-rose-300 hover:underline shrink-0">
+              Gérer
+            </button>
+          </div>
+        `).join('');
+
+        bdayContainer.querySelectorAll('[data-open-bday-manager]').forEach(btn => {
+          btn.addEventListener('click', openBirthdaysModal);
+        });
+      } else {
+        bdayContainer.innerHTML = '';
+      }
 
       const container = document.getElementById('calendar-day-notes');
       if (dayNotes.length === 0) {
@@ -1293,6 +2018,60 @@
     }
 
     // -------------------- MODALES --------------------
+    function renderBirthdaysManageList() {
+      const listEl = document.getElementById('birthdays-manage-list');
+      const totalEl = document.getElementById('birthdays-total-label');
+      if (!listEl) return;
+
+      totalEl.textContent = `${state.birthdays.length} anniversaire${state.birthdays.length > 1 ? 's' : ''} enregistré${state.birthdays.length > 1 ? 's' : ''}`;
+
+      if (state.birthdays.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Aucun anniversaire enregistré.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.birthdays.map(b => `
+        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-500 flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[18px]">cake</span>
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHTML(b.name)}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 capitalize">${formatMonthDayFr(b.md)}</p>
+            </div>
+          </div>
+          <button type="button" data-del-bday="${b.id}" aria-label="Supprimer"
+            class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+            <span class="material-symbols-rounded text-[18px]">delete</span>
+          </button>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-del-bday]').forEach(btn => {
+        btn.addEventListener('click', () => removeBirthday(btn.dataset.delBday));
+      });
+    }
+
+    function openBirthdaysModal() {
+      renderBirthdaysManageList();
+      const backdrop = document.getElementById('birthdays-modal-backdrop');
+      const sheet = document.getElementById('birthdays-modal-sheet');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        sheet.classList.remove('sheet-enter');
+        sheet.classList.add('sheet-open');
+      });
+    }
+
+    function closeBirthdaysModal() {
+      const backdrop = document.getElementById('birthdays-modal-backdrop');
+      const sheet = document.getElementById('birthdays-modal-sheet');
+      sheet.classList.remove('sheet-open');
+      sheet.classList.add('sheet-enter');
+      setTimeout(() => backdrop.classList.add('hidden'), 250);
+    }
+
     function openFilterModal() {
       renderFilters();
       const backdrop = document.getElementById('filter-modal-backdrop');
@@ -1441,6 +2220,22 @@
       document.getElementById('btn-add-text').addEventListener('click', () => openNoteModal({ autoVoice: false }));
       document.getElementById('nav-calendar').addEventListener('click', () => switchView('calendar'));
       document.getElementById('fab-mic').addEventListener('click', () => openNoteModal({ autoVoice: true }));
+
+      // Gestion des anniversaires
+      document.getElementById('btn-manage-birthdays').addEventListener('click', openBirthdaysModal);
+      document.getElementById('btn-close-birthdays-modal').addEventListener('click', closeBirthdaysModal);
+      document.getElementById('birthdays-modal-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'birthdays-modal-backdrop') closeBirthdaysModal();
+      });
+      document.getElementById('birthday-add-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('bday-name-input');
+        const dateInput = document.getElementById('bday-date-input');
+        if (await addBirthday(nameInput.value, dateInput.value)) {
+          nameInput.value = '';
+          dateInput.value = '';
+        }
+      });
 
       // Clic sur la carte "Aujourd'hui" pour basculer le filtre du jour
       document.getElementById('card-filter-today').addEventListener('click', () => {
