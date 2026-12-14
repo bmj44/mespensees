@@ -155,44 +155,51 @@
         </div>
       </header>
 
-      <!-- Menu d'accueil : Tableau | Courses | + (Texte) | Sport | Agenda | Filtres -->
-      <nav class="px-2 py-2 flex items-center justify-between gap-0.5">
+      <!-- Menu d'accueil : Tableau | Courses | Menus | + (Texte) | Sport | Agenda | Filtres -->
+      <nav class="px-1.5 py-2 flex items-center justify-between gap-0.5">
         <button id="nav-dashboard" type="button"
-          class="flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95">
-          <span class="material-symbols-rounded text-[20px]">dashboard</span>
-          <span class="text-[10px] font-semibold">Tableau</span>
+          class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95">
+          <span class="material-symbols-rounded text-[19px]">dashboard</span>
+          <span class="text-[9.5px] font-semibold">Tableau</span>
         </button>
 
         <button id="nav-shopping" type="button"
-          class="relative flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-          <span class="material-symbols-rounded text-[20px]">shopping_cart</span>
-          <span class="text-[10px] font-semibold">Courses</span>
-          <span id="shopping-nav-badge" class="hidden absolute -top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-orange-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+          class="relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[19px]">shopping_cart</span>
+          <span class="text-[9.5px] font-semibold">Courses</span>
+          <span id="shopping-nav-badge" class="hidden absolute -top-0.5 right-0 min-w-[15px] h-4 px-1 rounded-full bg-orange-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
         </button>
 
+        <a id="nav-menus" href="https://www.clicetmiam.fr/mesmenus/5637/6129/2026/09/07" target="_blank" rel="noopener noreferrer"
+          aria-label="Menus" title="Ouvrir Clic & Miam Menus"
+          class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[19px]">restaurant_menu</span>
+          <span class="text-[9.5px] font-semibold">Menus</span>
+        </a>
+
         <button id="btn-add-text" type="button" aria-label="Créer une pensée sans le micro" title="Nouvelle pensée (texte)"
-          class="w-10 h-10 rounded-2xl bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-orange-500 dark:text-orange-400 border border-zinc-200/90 dark:border-zinc-800 shadow-2xs flex items-center justify-center transition-transform active:scale-90">
-          <span class="material-symbols-rounded text-[23px]">add</span>
+          class="w-9 h-9 rounded-2xl bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-orange-500 dark:text-orange-400 border border-zinc-200/90 dark:border-zinc-800 shadow-2xs flex items-center justify-center transition-transform active:scale-90 shrink-0">
+          <span class="material-symbols-rounded text-[21px]">add</span>
         </button>
 
         <a id="nav-sport" href="https://bmj44.github.io/garmin-lieu/" target="_blank" rel="noopener noreferrer"
           aria-label="Sport" title="Ouvrir le suivi Sport"
-          class="flex flex-col items-center justify-center py-1 px-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/35 transition-transform active:scale-90">
-          <span class="material-symbols-rounded text-[21px] leading-none">directions_run</span>
-          <span class="text-[10px] font-semibold leading-tight mt-0.5">Sport</span>
+          class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[19px]">directions_run</span>
+          <span class="text-[9.5px] font-semibold">Sport</span>
         </a>
 
         <button id="nav-calendar" type="button"
-          class="flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-          <span class="material-symbols-rounded text-[20px]">calendar_month</span>
-          <span class="text-[10px] font-semibold">Agenda</span>
+          class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[19px]">calendar_month</span>
+          <span class="text-[9.5px] font-semibold">Agenda</span>
         </button>
 
         <button id="nav-filters" type="button"
-          class="relative flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-          <span class="material-symbols-rounded text-[20px]">tune</span>
-          <span class="text-[10px] font-semibold">Filtres</span>
-          <span id="filter-active-dot" class="hidden absolute top-1 right-1.5 w-2 h-2 rounded-full bg-orange-500"></span>
+          class="relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[19px]">tune</span>
+          <span class="text-[9.5px] font-semibold">Filtres</span>
+          <span id="filter-active-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500"></span>
         </button>
       </nav>
     </div>
@@ -202,6 +209,31 @@
 
       <!-- ==================== VUE 1 : TABLEAU DE BORD ==================== -->
       <section id="view-dashboard" class="space-y-4">
+
+        <!-- Bandeau Météo Joué-sur-Erdre (44440) -->
+        <div class="bg-white dark:bg-zinc-900 rounded-2xl p-3.5 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <span id="weather-icon" class="material-symbols-rounded text-[20px]">partly_cloudy_day</span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 truncate">
+                Joué-sur-Erdre • 44440
+              </p>
+              <p id="weather-main-line" class="text-xs font-bold text-zinc-800 dark:text-zinc-100 truncate">
+                Chargement météo...
+              </p>
+              <p id="weather-sub-line" class="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                —
+              </p>
+            </div>
+          </div>
+
+          <button id="btn-refresh-weather" type="button" aria-label="Actualiser la météo" title="Actualiser la météo"
+            class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-emerald-500/15 text-zinc-600 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 shrink-0 transition active:scale-95">
+            <span id="weather-refresh-icon" class="material-symbols-rounded text-[18px]">refresh</span>
+          </button>
+        </div>
 
         <!-- Encart Éphéméride & Anniversaires (Agenda) -->
         <div class="bg-white dark:bg-zinc-900 rounded-2xl p-3.5 border border-zinc-200/80 dark:border-zinc-800 shadow-sm space-y-2.5">
@@ -218,34 +250,11 @@
             <button id="btn-manage-birthdays" type="button" aria-label="Gérer les anniversaires" title="Gérer les anniversaires"
               class="px-2.5 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 text-orange-600 dark:text-orange-400 border border-orange-500/25 text-[11px] font-semibold flex items-center gap-1 shrink-0 transition active:scale-95">
               <span class="material-symbols-rounded text-[15px]">cake</span>
-              <span>Fêtes</span>
+              <span>Anniversaires</span>
             </button>
           </div>
 
           <div id="dashboard-birthdays-box" class="pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-1.5"></div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2.5">
-          <div class="bg-white dark:bg-zinc-900 p-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-sm">
-            <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Total</p>
-            <p id="stat-total" class="text-xl font-bold text-zinc-900 dark:text-white mt-0.5">0</p>
-          </div>
-          <button id="card-filter-today" type="button" title="Filtrer uniquement les pensées d'aujourd'hui"
-            class="text-left bg-white dark:bg-zinc-900 p-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-sm transition active:scale-95">
-            <div class="flex items-center justify-between gap-1">
-              <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Aujourd'hui</p>
-              <span id="today-filter-icon" class="material-symbols-rounded text-[14px] text-orange-500 opacity-60">filter_alt</span>
-            </div>
-            <p id="stat-today" class="text-xl font-bold text-orange-500 dark:text-orange-400 mt-0.5">0</p>
-          </button>
-          <button id="card-shortcut-shopping" type="button" title="Ouvrir ma liste de courses"
-            class="text-left bg-white dark:bg-zinc-900 p-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 hover:border-emerald-500/50 shadow-sm transition active:scale-95">
-            <div class="flex items-center justify-between gap-1">
-              <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Courses</p>
-              <span class="material-symbols-rounded text-[14px] text-emerald-500">shopping_cart</span>
-            </div>
-            <p id="stat-shopping-count" class="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">0</p>
-          </button>
         </div>
 
         <div id="active-filter-banner" class="hidden items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs">
@@ -451,7 +460,7 @@
         <div class="px-5 py-3 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="material-symbols-rounded text-emerald-600 dark:text-emerald-400 text-[22px]">tune</span>
-            <h2 class="text-base font-bold">Recherche & Filtres</h2>
+            <h2 class="text-base font-bold">Recherche &amp; Filtres</h2>
           </div>
           <button id="btn-close-filter-modal" type="button" class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500">
             <span class="material-symbols-rounded text-[20px]">close</span>
@@ -676,10 +685,34 @@
     const STORAGE_THEME_KEY = 'mes_pensees_theme_mode_v1';
     const STORAGE_BDAYS_KEY = 'mes_pensees_birthdays_v1';
     const STORAGE_SHOPPING_KEY = 'mes_pensees_shopping_v1';
+    const STORAGE_WEATHER_KEY = 'mon_app_weather_joue_44440_v1';
     const IDB_NAME = 'MesPenseesDB';
     const IDB_STORE = 'stateStore';
 
-    // ==================== RAYONS COURSES & DÉTECTION AUTO ====================
+    const JOUE_LAT = 47.4959;
+    const JOUE_LNG = -1.4174;
+
+    const WMO_FR = {
+      0: { label: 'Ciel dégagé', icon: 'wb_sunny' },
+      1: { label: 'Peu nuageux', icon: 'partly_cloudy_day' },
+      2: { label: 'Partiellement nuageux', icon: 'partly_cloudy_day' },
+      3: { label: 'Couvert', icon: 'cloud' },
+      45: { label: 'Brouillard', icon: 'foggy' },
+      48: { label: 'Brouillard givrant', icon: 'foggy' },
+      51: { label: 'Bruine légère', icon: 'rainy' },
+      53: { label: 'Bruine modérée', icon: 'rainy' },
+      55: { label: 'Bruine dense', icon: 'rainy' },
+      61: { label: 'Pluie faible', icon: 'rainy' },
+      63: { label: 'Pluie modérée', icon: 'rainy' },
+      65: { label: 'Pluie forte', icon: 'rainy' },
+      80: { label: 'Averses faibles', icon: 'rainy' },
+      81: { label: 'Averses modérées', icon: 'rainy' },
+      82: { label: 'Averses violentes', icon: 'thunderstorm' },
+      95: { label: 'Orage', icon: 'thunderstorm' },
+      96: { label: 'Orage et grêle', icon: 'thunderstorm' },
+      99: { label: 'Orage violent', icon: 'thunderstorm' }
+    };
+
     const SHOPPING_AISLES = [
       { id: 'Fruits & Légumes', icon: '🥬', keywords: ['pomme', 'banane', 'orange', 'citron', 'tomate', 'carotte', 'salade', 'courgette', 'oignon', 'ail', 'pomme de terre', 'patate', 'poire', 'fraise', 'raisin', 'avocat', 'concombre', 'poivron', 'champignon', 'haricot', 'brocoli', 'légume', 'fruit'] },
       { id: 'Frais & Crèmerie', icon: '🧀', keywords: ['lait', 'beurre', 'crème', 'yaourt', 'fromage', 'oeuf', 'œuf', 'jambon', 'lardon', 'râpé', 'mozzarella', 'camembert', 'comté', 'emmental', 'dessert', 'compote'] },
@@ -703,7 +736,6 @@
       return 'Autre';
     }
 
-    // ==================== ÉPHÉMÉRIDE FRANÇAISE COMPLÈTE (366 JOURS) ====================
     const EPHEMERIDE_FR = {
       '01-01': "Jour de l'an • Sainte Marie",
       '01-02': 'Saint Basile',
@@ -736,7 +768,6 @@
       '01-29': 'Saint Gildas',
       '01-30': 'Sainte Martine',
       '01-31': 'Sainte Marcelle',
-
       '02-01': 'Sainte Ella',
       '02-02': 'Présentation • Chandeleur',
       '02-03': 'Saint Blaise',
@@ -766,7 +797,6 @@
       '02-27': 'Sainte Honorine',
       '02-28': 'Saint Romain',
       '02-29': 'Saint Auguste',
-
       '03-01': 'Saint Aubin',
       '03-02': 'Saint Charles le Bon',
       '03-03': 'Saint Guénolé',
@@ -798,7 +828,6 @@
       '03-29': 'Sainte Gwladys',
       '03-30': 'Saint Amédée',
       '03-31': 'Saint Benjamin',
-
       '04-01': 'Saint Hugues',
       '04-02': 'Sainte Sandrine',
       '04-03': 'Saint Richard',
@@ -829,7 +858,6 @@
       '04-28': 'Sainte Valérie',
       '04-29': 'Sainte Catherine de Sienne',
       '04-30': 'Saint Robert',
-
       '05-01': 'Fête du Travail • Saint Jérémie',
       '05-02': 'Saint Boris',
       '05-03': 'Saints Philippe et Jacques',
@@ -861,7 +889,6 @@
       '05-29': 'Saint Aymar',
       '05-30': 'Saint Ferdinand',
       '05-31': 'Visitation • Sainte Perrine',
-
       '06-01': 'Saint Justin',
       '06-02': 'Sainte Blandine',
       '06-03': 'Saint Kévin',
@@ -892,7 +919,6 @@
       '06-28': 'Saint Irénée',
       '06-29': 'Saints Pierre et Paul',
       '06-30': 'Saint Martial',
-
       '07-01': 'Saint Thierry',
       '07-02': 'Saint Martinien',
       '07-03': 'Saint Thomas',
@@ -924,7 +950,6 @@
       '07-29': 'Sainte Marthe',
       '07-30': 'Sainte Juliette',
       '07-31': 'Saint Ignace de Loyola',
-
       '08-01': 'Saint Alphonse',
       '08-02': 'Saint Julien Eymard',
       '08-03': 'Sainte Lydie',
@@ -956,7 +981,6 @@
       '08-29': 'Sainte Sabine',
       '08-30': 'Saint Fiacre',
       '08-31': 'Saint Aristide',
-
       '09-01': 'Saint Gilles',
       '09-02': 'Sainte Ingrid',
       '09-03': 'Saint Grégoire',
@@ -987,7 +1011,6 @@
       '09-28': 'Saint Venceslas',
       '09-29': 'Saints Michel, Gabriel et Raphaël',
       '09-30': 'Saint Jérôme',
-
       '10-01': 'Sainte Thérèse de l’Enfant-Jésus',
       '10-02': 'Saint Léger',
       '10-03': 'Saint Gérard',
@@ -1019,7 +1042,6 @@
       '10-29': 'Saint Narcisse',
       '10-30': 'Sainte Bienvenue',
       '10-31': 'Saint Quentin',
-
       '11-01': 'Toussaint',
       '11-02': 'Défunts',
       '11-03': 'Saint Hubert',
@@ -1050,7 +1072,6 @@
       '11-28': 'Saint Jacques de la Marche',
       '11-29': 'Saint Saturnin',
       '11-30': 'Saint André',
-
       '12-01': 'Sainte Florence',
       '12-02': 'Sainte Viviane',
       '12-03': 'Saint François-Xavier',
@@ -1084,7 +1105,6 @@
       '12-31': 'Saint Sylvestre'
     };
 
-    // ==================== ANNIVERSAIRES SYNCHRONISÉS DEPUIS L'AGENDA ====================
     const INITIAL_BIRTHDAYS = [
       { id: 'bday-01-04-vanessa', md: '01-04', name: 'Vanessa' },
       { id: 'bday-01-06-rowenn', md: '01-06', name: 'Rowenn' },
@@ -1147,21 +1167,22 @@
         'Événement': ['rdv', 'rendez-vous', 'anniversaire', 'réunion', 'dîner', 'soirée', 'concert', 'médecin', 'voyage', 'demain'],
         'Souvenir': ['souvenir', 'magnifique', 'super moment', 'vacances', 'nostalgie', 'heureux', 'inoubliable'],
         'Note rapide': ['code', 'numéro', 'adresse', 'mot de passe', 'liste', 'note']
-      },
-      category: {
-        'Travail': ['réunion', 'client', 'patron', 'bureau', 'dossier', 'mail', 'collègue', 'présentation', 'travail', 'projet pro'],
-        'Famille': ['maman', 'papa', 'enfant', 'enfants', 'famille', 'anniversaire', 'école', 'maison', 'frère', 'sœur'],
-        'Santé': ['médecin', 'dentiste', 'sport', 'courir', 'pharmacie', 'sommeil', 'santé', 'médicament', 'rendez-vous médical', 'mal au dos'],
-        'Finances': ['banque', 'payer', 'facture', 'impôts', 'budget', 'euro', 'euros', 'virement', 'assurance', 'argent'],
-        'Projets': ['projet', 'site', 'application', 'bricolage', 'rénovation', 'lancer', 'objectif']
       }
     };
+
+    function toDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
     const state = {
       notes: [],
       customCategories: [],
       birthdays: [],
       shoppingItems: [],
+      weather: null,
       themeMode: 'auto',
       currentView: 'dashboard',
       searchQuery: '',
@@ -1179,7 +1200,91 @@
       shoppingRecognition: null
     };
 
-    // -------------------- DOUBLE PERSISTANCE --------------------
+    function renderWeatherBanner() {
+      const mainEl = document.getElementById('weather-main-line');
+      const subEl = document.getElementById('weather-sub-line');
+      const iconEl = document.getElementById('weather-icon');
+      if (!mainEl || !subEl || !iconEl) return;
+
+      const w = state.weather;
+      if (!w) {
+        mainEl.textContent = 'Météo indisponible';
+        subEl.textContent = 'Touchez actualiser pour réessayer';
+        return;
+      }
+
+      const info = WMO_FR[w.code] || { label: 'Conditions variables', icon: 'partly_cloudy_day' };
+      iconEl.textContent = info.icon;
+      const tempTxt = w.temp != null ? `${Math.round(w.temp * 10) / 10}°C` : '—';
+      mainEl.textContent = `${tempTxt} • ${info.label}`;
+
+      const details = [];
+      if (w.apparent != null) details.push(`Ressenti ${Math.round(w.apparent * 10) / 10}°C`);
+      if (w.wind != null) details.push(`Vent ${Math.round(w.wind)} km/h`);
+      if (w.maxTemp != null && w.minTemp != null) {
+        details.push(`Min ${Math.round(w.minTemp)}° / Max ${Math.round(w.maxTemp)}°`);
+      }
+      subEl.textContent = details.join(' • ') || 'Joué-sur-Erdre (44440)';
+    }
+
+    async function fetchJoueWeather(force = false) {
+      const iconEl = document.getElementById('weather-refresh-icon');
+      if (!force) {
+        try {
+          const cachedRaw = localStorage.getItem(STORAGE_WEATHER_KEY);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (cached && cached.data && (Date.now() - cached.fetchedAt) < 20 * 60 * 1000) {
+              state.weather = cached.data;
+              renderWeatherBanner();
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      iconEl?.classList.add('animate-spin');
+      try {
+        const url = new URL('https://api.open-meteo.com/v1/forecast');
+        url.searchParams.set('latitude', String(JOUE_LAT));
+        url.searchParams.set('longitude', String(JOUE_LNG));
+        url.searchParams.set('current', 'temperature_2m,apparent_temperature,weather_code,wind_speed_10m');
+        url.searchParams.set('daily', 'temperature_2m_max,temperature_2m_min');
+        url.searchParams.set('wind_speed_unit', 'kmh');
+        url.searchParams.set('timezone', 'Europe/Paris');
+
+        const res = await fetch(url.toString());
+        if (!res.ok) throw new Error('Météo HTTP');
+        const json = await res.json();
+        const cur = json.current || {};
+        const daily = json.daily || {};
+
+        const data = {
+          temp: cur.temperature_2m,
+          apparent: cur.apparent_temperature,
+          code: cur.weather_code,
+          wind: cur.wind_speed_10m,
+          maxTemp: Array.isArray(daily.temperature_2m_max) ? daily.temperature_2m_max[0] : null,
+          minTemp: Array.isArray(daily.temperature_2m_min) ? daily.temperature_2m_min[0] : null
+        };
+
+        state.weather = data;
+        try {
+          localStorage.setItem(STORAGE_WEATHER_KEY, JSON.stringify({
+            fetchedAt: Date.now(),
+            data
+          }));
+        } catch (e) {}
+        renderWeatherBanner();
+        if (force) showToast('Météo de Joué-sur-Erdre actualisée');
+      } catch (e) {
+        if (!state.weather) renderWeatherBanner();
+        if (force) showToast('Impossible de charger la météo');
+      } finally {
+        iconEl?.classList.remove('animate-spin');
+      }
+    }
+
     function openIDB() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) return reject(new Error('IndexedDB indisponible'));
@@ -1310,7 +1415,6 @@
       await writeIDB(STORAGE_SHOPPING_KEY, state.shoppingItems);
     }
 
-    // ==================== GESTION LISTE DE COURSES ====================
     async function addShoppingItemsFromText(rawText, chosenAisle = 'auto', silent = false) {
       const parts = rawText
         .split(/[,;\n]+|\s+et\s+/i)
@@ -1346,7 +1450,6 @@
 
       await persistShopping();
       renderShopping();
-      renderStats();
 
       if (!silent) {
         if (addedCount > 1) showToast(`${addedCount} articles ajoutés aux courses`);
@@ -1362,14 +1465,12 @@
       item.checked = !item.checked;
       await persistShopping();
       renderShopping();
-      renderStats();
     }
 
     async function removeShoppingItem(id) {
       state.shoppingItems = state.shoppingItems.filter(it => it.id !== id);
       await persistShopping();
       renderShopping();
-      renderStats();
     }
 
     async function clearCheckedShoppingItems() {
@@ -1378,7 +1479,6 @@
       if (state.shoppingItems.length !== before) {
         await persistShopping();
         renderShopping();
-        renderStats();
         showToast('Panier vidé');
       }
     }
@@ -1500,7 +1600,6 @@
       return formatted;
     }
 
-    // -------------------- GESTION DU THÈME --------------------
     const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     function applyTheme(mode, notify = false) {
@@ -1544,14 +1643,6 @@
 
     function lockPortraitOrientation() {
       screen.orientation?.lock?.('portrait').catch(() => {});
-    }
-
-    // -------------------- UTILITAIRES DE DATE, ÉPHÉMÉRIDE & ANNIVERSAIRES --------------------
-    function toDateKey(date) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      const d = String(date.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
     }
 
     function toMonthDayKey(dateOrDateKey) {
@@ -1657,7 +1748,6 @@
       }, 2800);
     }
 
-    // -------------------- EXPORT / IMPORT JSON --------------------
     function exportDataJSON() {
       const payload = {
         app: 'MonApp',
@@ -1710,7 +1800,6 @@
       reader.readAsText(file);
     }
 
-    // -------------------- EXTRACTION VOCALE DE CATÉGORIE & NATURE --------------------
     async function parseVoiceCommands(rawText, isFinal = false) {
       let cleanedText = rawText;
       const natureSel = document.getElementById('input-nature');
@@ -1772,7 +1861,6 @@
       return cleanedText;
     }
 
-    // -------------------- RECONNAISSANCE VOCALE --------------------
     function initSpeechRecognition() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) return null;
@@ -1874,10 +1962,9 @@
       }
     }
 
-    // -------------------- RENDU INTERFACE --------------------
     function renderAll() {
+      renderWeatherBanner();
       renderDashboardEphemerideAndBirthdays();
-      renderStats();
       renderFilters();
       renderFilterIndicator();
       renderDashboardNotes();
@@ -2046,28 +2133,6 @@
       });
     }
 
-    function renderStats() {
-      const todayKey = toDateKey(new Date());
-      const todayCount = state.notes.filter(n => n.dateKey === todayKey).length;
-      const pendingShoppingCount = state.shoppingItems.filter(it => !it.checked).length;
-
-      document.getElementById('stat-total').textContent = state.notes.length;
-      document.getElementById('stat-today').textContent = todayCount;
-      document.getElementById('stat-shopping-count').textContent = pendingShoppingCount;
-
-      const todayCard = document.getElementById('card-filter-today');
-      const todayIcon = document.getElementById('today-filter-icon');
-      if (state.filterTodayOnly) {
-        todayCard.classList.remove('bg-white', 'dark:bg-zinc-900', 'border-zinc-200/80', 'dark:border-zinc-800');
-        todayCard.classList.add('bg-orange-500/10', 'border-orange-500', 'ring-2', 'ring-orange-500/30');
-        todayIcon.classList.remove('opacity-60');
-      } else {
-        todayCard.classList.add('bg-white', 'dark:bg-zinc-900', 'border-zinc-200/80', 'dark:border-zinc-800');
-        todayCard.classList.remove('bg-orange-500/10', 'border-orange-500', 'ring-2', 'ring-orange-500/30');
-        todayIcon.classList.add('opacity-60');
-      }
-    }
-
     function renderFilterIndicator() {
       const parts = [];
       if (state.filterTodayOnly) parts.push("Aujourd'hui");
@@ -2148,7 +2213,6 @@
       const searchInput = document.getElementById('search-input');
       if (searchInput) searchInput.value = '';
       document.getElementById('btn-clear-search').classList.add('hidden');
-      renderStats();
       renderFilters();
       renderFilterIndicator();
       renderDashboardNotes();
@@ -2250,7 +2314,7 @@
           <div class="text-center py-10 px-4 bg-white dark:bg-zinc-900/70 rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-800">
             <span class="material-symbols-rounded text-4xl text-zinc-300 dark:text-zinc-600">edit_note</span>
             <p class="text-sm font-semibold text-zinc-600 dark:text-zinc-300 mt-2">Aucune pensée enregistrée</p>
-            <p class="text-xs text-zinc-400 mt-1">${state.filterTodayOnly ? "Aucune pensée pour aujourd'hui. Appuyez à nouveau sur « Aujourd'hui » pour tout réafficher." : 'Appuyez sur + ci-dessus pour ajouter une note.'}</p>
+            <p class="text-xs text-zinc-400 mt-1">Appuyez sur + ci-dessus pour ajouter une note.</p>
           </div>`;
         return;
       }
@@ -2259,7 +2323,6 @@
       attachCardActions(container);
     }
 
-    // -------------------- RENDU CALENDRIER --------------------
     function renderCalendar() {
       const grid = document.getElementById('calendar-grid');
       const monthLabel = document.getElementById('calendar-month-label');
@@ -2377,7 +2440,6 @@
       attachCardActions(container);
     }
 
-    // -------------------- MODALES --------------------
     function renderBirthdaysManageList() {
       const listEl = document.getElementById('birthdays-manage-list');
       const totalEl = document.getElementById('birthdays-total-label');
@@ -2547,7 +2609,6 @@
       document.getElementById('delete-modal').classList.add('hidden');
     }
 
-    // -------------------- NAVIGATION --------------------
     function switchView(view) {
       state.currentView = view;
       const dash = document.getElementById('view-dashboard');
@@ -2558,8 +2619,8 @@
       const navShop = document.getElementById('nav-shopping');
       const navCal = document.getElementById('nav-calendar');
 
-      const activeCls = 'relative flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95';
-      const inactiveCls = 'relative flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95';
+      const activeCls = 'relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95';
+      const inactiveCls = 'relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95';
 
       dash.classList.add('hidden');
       shop.classList.add('hidden');
@@ -2583,17 +2644,15 @@
       }
     }
 
-    // -------------------- ÉVÉNEMENTS --------------------
     function bindEvents() {
       document.getElementById('btn-theme-toggle').addEventListener('click', cycleThemeMode);
       document.getElementById('nav-dashboard').addEventListener('click', () => switchView('dashboard'));
       document.getElementById('nav-shopping').addEventListener('click', () => switchView('shopping'));
-      document.getElementById('card-shortcut-shopping').addEventListener('click', () => switchView('shopping'));
       document.getElementById('nav-filters').addEventListener('click', openFilterModal);
       document.getElementById('btn-add-text').addEventListener('click', () => openNoteModal({ autoVoice: false }));
       document.getElementById('nav-calendar').addEventListener('click', () => switchView('calendar'));
+      document.getElementById('btn-refresh-weather').addEventListener('click', () => fetchJoueWeather(true));
 
-      // Événements Liste de courses
       document.getElementById('shopping-add-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const input = document.getElementById('shopping-item-input');
@@ -2607,7 +2666,6 @@
       document.getElementById('btn-shopping-voice').addEventListener('click', startShoppingVoice);
       document.getElementById('btn-clear-checked-shopping').addEventListener('click', clearCheckedShoppingItems);
 
-      // Gestion des anniversaires
       document.getElementById('btn-manage-birthdays').addEventListener('click', openBirthdaysModal);
       document.getElementById('btn-close-birthdays-modal').addEventListener('click', closeBirthdaysModal);
       document.getElementById('birthdays-modal-backdrop').addEventListener('click', (e) => {
@@ -2623,15 +2681,6 @@
         }
       });
 
-      // Clic sur la carte "Aujourd'hui" pour basculer le filtre du jour
-      document.getElementById('card-filter-today').addEventListener('click', () => {
-        state.filterTodayOnly = !state.filterTodayOnly;
-        renderStats();
-        renderFilterIndicator();
-        renderDashboardNotes();
-      });
-
-      // Clic sur la disquette en haut de la modale de création/édition
       document.getElementById('btn-quick-save-note').addEventListener('click', () => {
         const form = document.getElementById('note-form');
         const detailInput = document.getElementById('input-detail');
@@ -2775,7 +2824,6 @@
       });
     }
 
-    // -------------------- DÉMARRAGE --------------------
     window.addEventListener('DOMContentLoaded', async () => {
       lockPortraitOrientation();
       initTheme();
@@ -2783,6 +2831,7 @@
       populateFormSelects();
       bindEvents();
       await initLocalStorage();
+      fetchJoueWeather(false);
 
       const params = new URLSearchParams(window.location.search);
       if (params.get('vocal') === '1') {
