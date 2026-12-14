@@ -7,11 +7,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Mes Pensées — Assistant & Journal Android</title>
+  <title>Mon app</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2309090B'/%3E%3Crect x='6' y='6' width='88' height='88' rx='20' fill='none' stroke='%2310B981' stroke-width='4'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white'%3E🧠%3C/text%3E%3C/svg%3E" />
 
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Mes%20Pens%C3%A9es%22%2C%22short_name%22%3A%22Pens%C3%A9es%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2309090B%22%2C%22theme_color%22%3A%22%2309090B%22%7D" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Mon%20app%22%2C%22short_name%22%3A%22Mon%20app%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2309090B%22%2C%22theme_color%22%3A%22%2309090B%22%7D" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -118,11 +118,11 @@
     </div>
     <h2 class="text-lg font-bold tracking-tight">Mode portrait requis</h2>
     <p class="text-xs text-zinc-400 max-w-xs mt-1.5 leading-relaxed">
-      Veuillez redresser votre OnePlus 15 à la verticale pour utiliser <strong class="text-emerald-400">Mes Pensées</strong>.
+      Veuillez redresser votre téléphone à la verticale pour utiliser <strong class="text-emerald-400">Mon app</strong>.
     </p>
   </div>
 
-  <!-- Conteneur principal (Charte graphique Noir / Vert / Orange, respecte la barre système Android en bas) -->
+  <!-- Conteneur principal -->
   <div id="app-shell" class="w-full max-w-md h-[100dvh] sm:h-[92vh] sm:my-4 sm:rounded-[2.2rem] sm:shadow-2xl sm:border sm:border-zinc-300/80 dark:sm:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex flex-col relative overflow-hidden app-bottom-clearance">
 
     <!-- Bloc supérieur fixe -->
@@ -132,16 +132,10 @@
           <div class="w-9 h-9 rounded-2xl bg-zinc-950 dark:bg-zinc-900 border border-emerald-500/50 text-emerald-500 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/15">
             <span class="material-symbols-rounded text-[20px]">psychology</span>
           </div>
-          <div class="min-w-0">
-            <h1 class="text-base font-bold tracking-tight leading-tight truncate">Mes Pensées</h1>
-            <p id="sync-status" class="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1 truncate">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0"></span>
-              Stocké sur ce tel
-            </p>
-          </div>
+          <h1 class="text-base font-bold tracking-tight leading-tight truncate">Mon app</h1>
         </div>
 
-        <!-- Date du jour centrée en haut (Accent Orange) -->
+        <!-- Date du jour centrée en haut -->
         <div class="shrink-0">
           <span id="header-today-date" class="inline-block px-2.5 py-1 rounded-full bg-orange-500/10 dark:bg-orange-500/15 border border-orange-500/30 text-[11px] font-semibold text-orange-600 dark:text-orange-400 capitalize">
             Aujourd'hui
@@ -161,35 +155,44 @@
         </div>
       </header>
 
-      <!-- Menu d'accueil : Tableau | Filtres | + (Texte) | Micro (Vocal) | Calendrier -->
-      <nav class="px-2.5 py-2 flex items-center justify-between gap-1">
+      <!-- Menu d'accueil : Tableau | Courses | + (Texte) | Sport | Agenda | Filtres -->
+      <nav class="px-2 py-2 flex items-center justify-between gap-0.5">
         <button id="nav-dashboard" type="button"
-          class="flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95">
-          <span class="material-symbols-rounded text-[21px]">dashboard</span>
+          class="flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95">
+          <span class="material-symbols-rounded text-[20px]">dashboard</span>
           <span class="text-[10px] font-semibold">Tableau</span>
         </button>
 
-        <button id="nav-filters" type="button"
-          class="relative flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-          <span class="material-symbols-rounded text-[21px]">tune</span>
-          <span class="text-[10px] font-semibold">Filtres</span>
-          <span id="filter-active-dot" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-orange-500"></span>
+        <button id="nav-shopping" type="button"
+          class="relative flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[20px]">shopping_cart</span>
+          <span class="text-[10px] font-semibold">Courses</span>
+          <span id="shopping-nav-badge" class="hidden absolute -top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-orange-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
         </button>
 
         <button id="btn-add-text" type="button" aria-label="Créer une pensée sans le micro" title="Nouvelle pensée (texte)"
-          class="w-11 h-11 rounded-2xl bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-orange-500 dark:text-orange-400 border border-zinc-200/90 dark:border-zinc-800 shadow-2xs flex items-center justify-center transition-transform active:scale-90">
-          <span class="material-symbols-rounded text-[24px]">add</span>
+          class="w-10 h-10 rounded-2xl bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-orange-500 dark:text-orange-400 border border-zinc-200/90 dark:border-zinc-800 shadow-2xs flex items-center justify-center transition-transform active:scale-90">
+          <span class="material-symbols-rounded text-[23px]">add</span>
         </button>
 
-        <button id="fab-mic" type="button" aria-label="Nouvelle pensée vocale" title="Nouvelle pensée (vocal)"
-          class="w-12 h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/35 flex items-center justify-center transition-transform active:scale-90">
-          <span class="material-symbols-rounded text-[26px]">mic</span>
-        </button>
+        <a id="nav-sport" href="https://bmj44.github.io/garmin-lieu/" target="_blank" rel="noopener noreferrer"
+          aria-label="Sport" title="Ouvrir le suivi Sport"
+          class="flex flex-col items-center justify-center py-1 px-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/35 transition-transform active:scale-90">
+          <span class="material-symbols-rounded text-[21px] leading-none">directions_run</span>
+          <span class="text-[10px] font-semibold leading-tight mt-0.5">Sport</span>
+        </a>
 
         <button id="nav-calendar" type="button"
-          class="flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-          <span class="material-symbols-rounded text-[21px]">calendar_month</span>
-          <span class="text-[10px] font-semibold">Calendrier</span>
+          class="flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[20px]">calendar_month</span>
+          <span class="text-[10px] font-semibold">Agenda</span>
+        </button>
+
+        <button id="nav-filters" type="button"
+          class="relative flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[20px]">tune</span>
+          <span class="text-[10px] font-semibold">Filtres</span>
+          <span id="filter-active-dot" class="hidden absolute top-1 right-1.5 w-2 h-2 rounded-full bg-orange-500"></span>
         </button>
       </nav>
     </div>
@@ -215,7 +218,7 @@
             <button id="btn-manage-birthdays" type="button" aria-label="Gérer les anniversaires" title="Gérer les anniversaires"
               class="px-2.5 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 text-orange-600 dark:text-orange-400 border border-orange-500/25 text-[11px] font-semibold flex items-center gap-1 shrink-0 transition active:scale-95">
               <span class="material-symbols-rounded text-[15px]">cake</span>
-              <span>Agenda</span>
+              <span>Fêtes</span>
             </button>
           </div>
 
@@ -235,10 +238,14 @@
             </div>
             <p id="stat-today" class="text-xl font-bold text-orange-500 dark:text-orange-400 mt-0.5">0</p>
           </button>
-          <div class="bg-white dark:bg-zinc-900 p-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-sm">
-            <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Top cat.</p>
-            <p id="stat-top-cat" class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-1.5 truncate">—</p>
-          </div>
+          <button id="card-shortcut-shopping" type="button" title="Ouvrir ma liste de courses"
+            class="text-left bg-white dark:bg-zinc-900 p-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 hover:border-emerald-500/50 shadow-sm transition active:scale-95">
+            <div class="flex items-center justify-between gap-1">
+              <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Courses</p>
+              <span class="material-symbols-rounded text-[14px] text-emerald-500">shopping_cart</span>
+            </div>
+            <p id="stat-shopping-count" class="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">0</p>
+          </button>
         </div>
 
         <div id="active-filter-banner" class="hidden items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs">
@@ -261,7 +268,79 @@
 
       </section>
 
-      <!-- ==================== VUE 2 : CALENDRIER ==================== -->
+      <!-- ==================== VUE 2 : LISTE DE COURSES ==================== -->
+      <section id="view-shopping" class="hidden space-y-4">
+
+        <!-- Formulaire d'ajout express (texte + micro) -->
+        <div class="bg-white dark:bg-zinc-900 rounded-3xl p-4 border border-zinc-200/80 dark:border-zinc-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <span class="material-symbols-rounded text-[19px]">shopping_cart</span>
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-zinc-900 dark:text-white">Ma liste de courses</h2>
+                <p id="shopping-subtitle" class="text-[11px] text-zinc-500 dark:text-zinc-400">0 article à acheter</p>
+              </div>
+            </div>
+
+            <button id="btn-shopping-voice" type="button" title="Dicter des articles"
+              class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition active:scale-95">
+              <span id="shopping-voice-icon" class="material-symbols-rounded text-[17px]">mic</span>
+              <span id="shopping-voice-label">Dicter</span>
+            </button>
+          </div>
+
+          <form id="shopping-add-form" class="space-y-2.5">
+            <div class="flex gap-2">
+              <input id="shopping-item-input" type="text" placeholder="Ex: Lait, pommes, pain..." autocomplete="off"
+                class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500" />
+              <button type="submit" aria-label="Ajouter à la liste"
+                class="px-4 py-2.5 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold flex items-center justify-center gap-1 shrink-0 shadow-sm transition active:scale-95">
+                <span class="material-symbols-rounded text-[19px]">add</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label for="shopping-aisle-select" class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 shrink-0">Rayon :</label>
+              <select id="shopping-aisle-select"
+                class="flex-1 px-3 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+                <option value="auto">✨ Détection automatique</option>
+                <option value="Fruits & Légumes">🥬 Fruits & Légumes</option>
+                <option value="Frais & Crèmerie">🧀 Frais & Crèmerie</option>
+                <option value="Boucherie & Poisson">🥩 Boucherie & Poisson</option>
+                <option value="Boulangerie">🥖 Boulangerie</option>
+                <option value="Épicerie">🍝 Épicerie</option>
+                <option value="Boissons">🥤 Boissons</option>
+                <option value="Surgelés">❄️ Surgelés</option>
+                <option value="Hygiène & Maison">🧼 Hygiène & Maison</option>
+                <option value="Autre">📦 Autre</option>
+              </select>
+            </div>
+          </form>
+        </div>
+
+        <!-- Articles restants à acheter (groupés par rayon) -->
+        <div id="shopping-pending-list" class="space-y-3"></div>
+
+        <!-- Section articles cochés ("Dans le panier") -->
+        <div id="shopping-checked-wrapper" class="hidden space-y-2.5 pt-2">
+          <div class="flex items-center justify-between px-1">
+            <h3 id="shopping-checked-title" class="text-xs font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+              Dans le panier (0)
+            </h3>
+            <button id="btn-clear-checked-shopping" type="button"
+              class="text-xs font-semibold text-orange-600 dark:text-orange-400 hover:underline flex items-center gap-1">
+              <span class="material-symbols-rounded text-[15px]">delete_sweep</span>
+              Vider le panier
+            </button>
+          </div>
+          <div id="shopping-checked-list" class="space-y-1.5"></div>
+        </div>
+
+      </section>
+
+      <!-- ==================== VUE 3 : CALENDRIER ==================== -->
       <section id="view-calendar" class="hidden space-y-4">
 
         <div class="bg-white dark:bg-zinc-900 rounded-3xl p-4 border border-zinc-200/80 dark:border-zinc-800 shadow-sm">
@@ -341,7 +420,6 @@
         </div>
 
         <div class="p-5 safe-sheet-bottom overflow-y-auto space-y-4">
-          <!-- Formulaire ajout rapide -->
           <form id="birthday-add-form" class="bg-zinc-50 dark:bg-zinc-900 p-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 space-y-2.5">
             <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Ajouter un anniversaire</p>
             <div class="flex gap-2">
@@ -357,7 +435,6 @@
             </button>
           </form>
 
-          <!-- Liste complète triée par mois/jour -->
           <div id="birthdays-manage-list" class="space-y-2"></div>
         </div>
       </div>
@@ -429,7 +506,6 @@
             <p id="modal-timestamp" class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate"></p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <!-- Icône disquette accessible au-dessus du clavier -->
             <button id="btn-quick-save-note" type="button" aria-label="Enregistrer la pensée" title="Enregistrer (disquette)"
               class="p-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition active:scale-95 flex items-center justify-center">
               <span class="material-symbols-rounded text-[20px]">save</span>
@@ -548,7 +624,7 @@
         </div>
 
         <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-          Vos pensées et anniversaires sont enregistrés uniquement sur votre OnePlus 15. Exportez une copie de secours en cas de changement d'appareil.
+          Vos pensées, courses et anniversaires sont enregistrés sur votre appareil. Exportez une copie de secours en cas de changement d'appareil.
         </p>
 
         <div class="space-y-2.5">
@@ -599,8 +675,33 @@
     const STORAGE_CATS_KEY = 'mes_pensees_categories_v1';
     const STORAGE_THEME_KEY = 'mes_pensees_theme_mode_v1';
     const STORAGE_BDAYS_KEY = 'mes_pensees_birthdays_v1';
+    const STORAGE_SHOPPING_KEY = 'mes_pensees_shopping_v1';
     const IDB_NAME = 'MesPenseesDB';
     const IDB_STORE = 'stateStore';
+
+    // ==================== RAYONS COURSES & DÉTECTION AUTO ====================
+    const SHOPPING_AISLES = [
+      { id: 'Fruits & Légumes', icon: '🥬', keywords: ['pomme', 'banane', 'orange', 'citron', 'tomate', 'carotte', 'salade', 'courgette', 'oignon', 'ail', 'pomme de terre', 'patate', 'poire', 'fraise', 'raisin', 'avocat', 'concombre', 'poivron', 'champignon', 'haricot', 'brocoli', 'légume', 'fruit'] },
+      { id: 'Frais & Crèmerie', icon: '🧀', keywords: ['lait', 'beurre', 'crème', 'yaourt', 'fromage', 'oeuf', 'œuf', 'jambon', 'lardon', 'râpé', 'mozzarella', 'camembert', 'comté', 'emmental', 'dessert', 'compote'] },
+      { id: 'Boucherie & Poisson', icon: '🥩', keywords: ['poulet', 'steak', 'viande', 'bœuf', 'porc', 'saucisse', 'merguez', 'escalope', 'poisson', 'saumon', 'cabillaud', 'crevette', 'thon', 'dinde', 'rôti'] },
+      { id: 'Boulangerie', icon: '🥖', keywords: ['pain', 'baguette', 'croissant', 'brioche', 'pain de mie', 'galette', 'gâteau', 'tarte'] },
+      { id: 'Épicerie', icon: '🍝', keywords: ['pâte', 'riz', 'farine', 'sucre', 'sel', 'poivre', 'huile', 'vinaigre', 'café', 'thé', 'chocolat', 'biscuit', 'céréale', 'confiture', 'miel', 'sauce', 'ketchup', 'mayonnaise', 'moutarde', 'conserve', 'lentille', 'pois', 'chips', 'noix', 'amande'] },
+      { id: 'Boissons', icon: '🥤', keywords: ['eau', 'jus', 'coca', 'soda', 'sirop', 'bière', 'vin', 'cidre', 'limonade', 'lait d'] },
+      { id: 'Surgelés', icon: '❄️', keywords: ['surgelé', 'glace', 'frite', 'pizza', 'sorbet', 'petit pois surgelé'] },
+      { id: 'Hygiène & Maison', icon: '🧼', keywords: ['papier toilette', 'pq', 'sopalin', 'essuie-tout', 'lessive', 'savon', 'gel douche', 'shampoing', 'dentifrice', 'brosse', 'éponge', 'liquide vaisselle', 'tablette lave-vaisselle', 'sac poubelle', 'mouchoir', 'déodorant', 'coton', 'javel', 'nettoyant'] },
+      { id: 'Autre', icon: '📦', keywords: [] }
+    ];
+
+    function detectShoppingAisle(itemName) {
+      const lower = itemName.toLowerCase();
+      for (const aisle of SHOPPING_AISLES) {
+        if (aisle.id === 'Autre') continue;
+        if (aisle.keywords.some(kw => lower.includes(kw))) {
+          return aisle.id;
+        }
+      }
+      return 'Autre';
+    }
 
     // ==================== ÉPHÉMÉRIDE FRANÇAISE COMPLÈTE (366 JOURS) ====================
     const EPHEMERIDE_FR = {
@@ -1060,6 +1161,7 @@
       notes: [],
       customCategories: [],
       birthdays: [],
+      shoppingItems: [],
       themeMode: 'auto',
       currentView: 'dashboard',
       searchQuery: '',
@@ -1072,7 +1174,9 @@
       targetDateForNewNote: null,
       pendingDeleteId: null,
       isRecording: false,
-      recognition: null
+      isShoppingRecording: false,
+      recognition: null,
+      shoppingRecognition: null
     };
 
     // -------------------- DOUBLE PERSISTANCE --------------------
@@ -1123,6 +1227,7 @@
       let loadedNotes = null;
       let loadedCats = null;
       let loadedBdays = null;
+      let loadedShopping = null;
 
       try {
         const rawNotes = localStorage.getItem(STORAGE_NOTES_KEY);
@@ -1131,6 +1236,8 @@
         if (rawCats !== null) loadedCats = JSON.parse(rawCats);
         const rawBdays = localStorage.getItem(STORAGE_BDAYS_KEY);
         if (rawBdays !== null) loadedBdays = JSON.parse(rawBdays);
+        const rawShopping = localStorage.getItem(STORAGE_SHOPPING_KEY);
+        if (rawShopping !== null) loadedShopping = JSON.parse(rawShopping);
       } catch (e) {}
 
       if (loadedNotes === null) {
@@ -1154,9 +1261,17 @@
           try { localStorage.setItem(STORAGE_BDAYS_KEY, JSON.stringify(idbBdays)); } catch (e) {}
         }
       }
+      if (loadedShopping === null) {
+        const idbShopping = await readIDB(STORAGE_SHOPPING_KEY);
+        if (Array.isArray(idbShopping)) {
+          loadedShopping = idbShopping;
+          try { localStorage.setItem(STORAGE_SHOPPING_KEY, JSON.stringify(idbShopping)); } catch (e) {}
+        }
+      }
 
       state.notes = Array.isArray(loadedNotes) ? loadedNotes : [];
       state.customCategories = Array.isArray(loadedCats) ? loadedCats : [];
+      state.shoppingItems = Array.isArray(loadedShopping) ? loadedShopping : [];
 
       if (Array.isArray(loadedBdays)) {
         state.birthdays = loadedBdays;
@@ -1187,10 +1302,144 @@
       await writeIDB(STORAGE_BDAYS_KEY, state.birthdays);
     }
 
+    async function persistShopping() {
+      const serialized = JSON.stringify(state.shoppingItems);
+      try {
+        localStorage.setItem(STORAGE_SHOPPING_KEY, serialized);
+      } catch (err) {}
+      await writeIDB(STORAGE_SHOPPING_KEY, state.shoppingItems);
+    }
+
+    // ==================== GESTION LISTE DE COURSES ====================
+    async function addShoppingItemsFromText(rawText, chosenAisle = 'auto', silent = false) {
+      const parts = rawText
+        .split(/[,;\n]+|\s+et\s+/i)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      if (parts.length === 0) return 0;
+
+      let addedCount = 0;
+      parts.forEach(part => {
+        const formatted = part.charAt(0).toUpperCase() + part.slice(1);
+        const existing = state.shoppingItems.find(
+          it => it.name.toLowerCase() === formatted.toLowerCase()
+        );
+        if (existing) {
+          if (existing.checked) {
+            existing.checked = false;
+            existing.createdAt = new Date().toISOString();
+            addedCount++;
+          }
+        } else {
+          const aisle = chosenAisle === 'auto' ? detectShoppingAisle(formatted) : chosenAisle;
+          state.shoppingItems.unshift({
+            id: 'shop-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            name: formatted,
+            aisle,
+            checked: false,
+            createdAt: new Date().toISOString()
+          });
+          addedCount++;
+        }
+      });
+
+      await persistShopping();
+      renderShopping();
+      renderStats();
+
+      if (!silent) {
+        if (addedCount > 1) showToast(`${addedCount} articles ajoutés aux courses`);
+        else if (addedCount === 1) showToast(`« ${parts[0]} » ajouté aux courses`);
+        else showToast('Déjà dans votre liste de courses');
+      }
+      return addedCount;
+    }
+
+    async function toggleShoppingItem(id) {
+      const item = state.shoppingItems.find(it => it.id === id);
+      if (!item) return;
+      item.checked = !item.checked;
+      await persistShopping();
+      renderShopping();
+      renderStats();
+    }
+
+    async function removeShoppingItem(id) {
+      state.shoppingItems = state.shoppingItems.filter(it => it.id !== id);
+      await persistShopping();
+      renderShopping();
+      renderStats();
+    }
+
+    async function clearCheckedShoppingItems() {
+      const before = state.shoppingItems.length;
+      state.shoppingItems = state.shoppingItems.filter(it => !it.checked);
+      if (state.shoppingItems.length !== before) {
+        await persistShopping();
+        renderShopping();
+        renderStats();
+        showToast('Panier vidé');
+      }
+    }
+
+    function startShoppingVoice() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('Utilisez le micro du clavier');
+        return;
+      }
+
+      if (state.isShoppingRecording && state.shoppingRecognition) {
+        try { state.shoppingRecognition.stop(); } catch (e) {}
+        return;
+      }
+
+      const rec = new SpeechRecognition();
+      rec.lang = 'fr-FR';
+      rec.continuous = false;
+      rec.interimResults = false;
+      state.shoppingRecognition = rec;
+
+      const btn = document.getElementById('btn-shopping-voice');
+      const icon = document.getElementById('shopping-voice-icon');
+      const label = document.getElementById('shopping-voice-label');
+
+      rec.onstart = () => {
+        state.isShoppingRecording = true;
+        btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+        btn.classList.add('bg-orange-600', 'animate-pulse');
+        icon.textContent = 'stop';
+        label.textContent = 'Écoute...';
+      };
+
+      rec.onresult = async (event) => {
+        const transcript = event.results[0]?.[0]?.transcript || '';
+        if (transcript.trim()) {
+          const aisle = document.getElementById('shopping-aisle-select').value;
+          await addShoppingItemsFromText(transcript, aisle);
+        }
+      };
+
+      rec.onerror = () => {
+        showToast('Dictée interrompue');
+      };
+
+      rec.onend = () => {
+        state.isShoppingRecording = false;
+        btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+        btn.classList.remove('bg-orange-600', 'animate-pulse');
+        icon.textContent = 'mic';
+        label.textContent = 'Dicter';
+      };
+
+      try { rec.start(); } catch (e) {}
+    }
+
     async function addBirthday(name, dateStr) {
       const cleanName = name.trim();
       if (!cleanName || !dateStr || dateStr.length < 10) return false;
-      const md = dateStr.slice(5, 10); // MM-DD
+      const md = dateStr.slice(5, 10);
       const newEntry = {
         id: 'bday-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         md,
@@ -1267,7 +1516,7 @@
 
       const icon = document.getElementById('theme-icon');
       const labels = {
-        auto: { icon: 'brightness_auto', toast: 'Thème : Automatique (téléphone)' },
+        auto: { icon: 'brightness_auto', toast: 'Thème : Automatique (système)' },
         light: { icon: 'light_mode', toast: 'Thème : Mode clair' },
         dark: { icon: 'dark_mode', toast: 'Thème : Mode sombre (Noir)' }
       };
@@ -1411,17 +1660,18 @@
     // -------------------- EXPORT / IMPORT JSON --------------------
     function exportDataJSON() {
       const payload = {
-        app: 'MesPensees',
+        app: 'MonApp',
         exportedAt: new Date().toISOString(),
         notes: state.notes,
         customCategories: state.customCategories,
-        birthdays: state.birthdays
+        birthdays: state.birthdays,
+        shoppingItems: state.shoppingItems
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `mes-pensees-${toDateKey(new Date())}.json`;
+      a.download = `mon-app-${toDateKey(new Date())}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1444,6 +1694,10 @@
           if (Array.isArray(data.birthdays)) {
             state.birthdays = data.birthdays;
             await persistBirthdays();
+          }
+          if (Array.isArray(data.shoppingItems)) {
+            state.shoppingItems = data.shoppingItems;
+            await persistShopping();
           }
           await persistNotes();
           renderAll();
@@ -1578,7 +1832,7 @@
       }
       if (!state.recognition) {
         document.getElementById('voice-status-text').textContent = 'Dictée non supportée';
-        document.getElementById('voice-hint-text').textContent = 'Utilisez le micro du clavier Android';
+        document.getElementById('voice-hint-text').textContent = 'Utilisez le micro du clavier';
         return;
       }
       try {
@@ -1627,7 +1881,101 @@
       renderFilters();
       renderFilterIndicator();
       renderDashboardNotes();
+      renderShopping();
       renderCalendar();
+    }
+
+    function renderShopping() {
+      const pendingListEl = document.getElementById('shopping-pending-list');
+      const checkedWrapperEl = document.getElementById('shopping-checked-wrapper');
+      const checkedListEl = document.getElementById('shopping-checked-list');
+      const checkedTitleEl = document.getElementById('shopping-checked-title');
+      const subtitleEl = document.getElementById('shopping-subtitle');
+      const navBadgeEl = document.getElementById('shopping-nav-badge');
+
+      if (!pendingListEl) return;
+
+      const pending = state.shoppingItems.filter(it => !it.checked);
+      const checked = state.shoppingItems.filter(it => it.checked);
+
+      subtitleEl.textContent = `${pending.length} article${pending.length > 1 ? 's' : ''} à acheter`;
+
+      if (pending.length > 0) {
+        navBadgeEl.textContent = pending.length > 99 ? '99+' : String(pending.length);
+        navBadgeEl.classList.remove('hidden');
+      } else {
+        navBadgeEl.classList.add('hidden');
+      }
+
+      if (pending.length === 0) {
+        pendingListEl.innerHTML = `
+          <div class="text-center py-9 px-4 bg-white dark:bg-zinc-900/70 rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-800">
+            <span class="material-symbols-rounded text-4xl text-zinc-300 dark:text-zinc-600">shopping_bag</span>
+            <p class="text-sm font-semibold text-zinc-600 dark:text-zinc-300 mt-2">Liste de courses vide</p>
+            <p class="text-xs text-zinc-400 mt-1">Ajoutez vos articles ci-dessus ou dictez-les à voix haute.</p>
+          </div>`;
+      } else {
+        const groupedHtml = SHOPPING_AISLES.map(aisleObj => {
+          const itemsInAisle = pending.filter(it => (it.aisle || 'Autre') === aisleObj.id);
+          if (itemsInAisle.length === 0) return '';
+
+          const rows = itemsInAisle.map(it => `
+            <div class="flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-2xs transition">
+              <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left py-0.5 active:scale-[0.99]">
+                <span class="w-5 h-5 rounded-lg border-2 border-emerald-500/70 flex items-center justify-center shrink-0"></span>
+                <span class="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">${escapeHTML(it.name)}</span>
+              </button>
+              <button type="button" data-del-shop="${it.id}" aria-label="Supprimer l'article"
+                class="p-1.5 rounded-lg text-zinc-400 hover:text-orange-600 hover:bg-orange-500/10 transition shrink-0">
+                <span class="material-symbols-rounded text-[17px]">close</span>
+              </button>
+            </div>
+          `).join('');
+
+          return `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between px-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  ${aisleObj.icon} ${aisleObj.id}
+                </span>
+                <span class="text-[10px] font-semibold text-zinc-400">${itemsInAisle.length}</span>
+              </div>
+              <div class="space-y-1.5">${rows}</div>
+            </div>
+          `;
+        }).join('');
+
+        pendingListEl.innerHTML = groupedHtml;
+      }
+
+      if (checked.length > 0) {
+        checkedWrapperEl.classList.remove('hidden');
+        checkedTitleEl.textContent = `Dans le panier (${checked.length})`;
+        checkedListEl.innerHTML = checked.map(it => `
+          <div class="flex items-center justify-between gap-2.5 px-3.5 py-2 rounded-2xl bg-zinc-100/80 dark:bg-zinc-900/50 border border-zinc-200/60 dark:border-zinc-800/60 opacity-75">
+            <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left py-0.5">
+              <span class="w-5 h-5 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                <span class="material-symbols-rounded text-[15px]">check</span>
+              </span>
+              <span class="text-sm text-zinc-500 dark:text-zinc-400 line-through truncate">${escapeHTML(it.name)}</span>
+            </button>
+            <button type="button" data-del-shop="${it.id}" aria-label="Supprimer l'article"
+              class="p-1 rounded-lg text-zinc-400 hover:text-orange-600 transition shrink-0">
+              <span class="material-symbols-rounded text-[16px]">close</span>
+            </button>
+          </div>
+        `).join('');
+      } else {
+        checkedWrapperEl.classList.add('hidden');
+        checkedListEl.innerHTML = '';
+      }
+
+      document.querySelectorAll('[data-toggle-shop]').forEach(btn => {
+        btn.addEventListener('click', () => toggleShoppingItem(btn.dataset.toggleShop));
+      });
+      document.querySelectorAll('[data-del-shop]').forEach(btn => {
+        btn.addEventListener('click', () => removeShoppingItem(btn.dataset.delShop));
+      });
     }
 
     function renderDashboardEphemerideAndBirthdays() {
@@ -1701,13 +2049,11 @@
     function renderStats() {
       const todayKey = toDateKey(new Date());
       const todayCount = state.notes.filter(n => n.dateKey === todayKey).length;
-      const catCounts = {};
-      state.notes.forEach(n => { catCounts[n.category] = (catCounts[n.category] || 0) + 1; });
-      const topCat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '—';
+      const pendingShoppingCount = state.shoppingItems.filter(it => !it.checked).length;
 
       document.getElementById('stat-total').textContent = state.notes.length;
       document.getElementById('stat-today').textContent = todayCount;
-      document.getElementById('stat-top-cat').textContent = topCat;
+      document.getElementById('stat-shopping-count').textContent = pendingShoppingCount;
 
       const todayCard = document.getElementById('card-filter-today');
       const todayIcon = document.getElementById('today-filter-icon');
@@ -1819,6 +2165,10 @@
               <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">#${note.category}</span>
             </div>
             <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-to-shop="${note.id}" aria-label="Ajouter aux courses" title="Envoyer dans la liste de courses"
+                class="btn-to-shop p-1.5 rounded-lg text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-500/10 transition">
+                <span class="material-symbols-rounded text-[18px]">add_shopping_cart</span>
+              </button>
               <button type="button" data-edit="${note.id}" aria-label="Modifier"
                 class="btn-edit-note p-1.5 rounded-lg text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-500/10 transition">
                 <span class="material-symbols-rounded text-[18px]">edit</span>
@@ -1848,9 +2198,18 @@
     function attachCardActions(container) {
       container.querySelectorAll('.note-card').forEach(card => {
         card.addEventListener('click', (e) => {
-          if (e.target.closest('.btn-edit-note, .btn-delete-note')) return;
+          if (e.target.closest('.btn-edit-note, .btn-delete-note, .btn-to-shop')) return;
           const noteId = card.dataset.cardEdit;
           if (noteId) openNoteModal({ editId: noteId });
+        });
+      });
+      container.querySelectorAll('.btn-to-shop').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const note = state.notes.find(n => n.id === btn.dataset.toShop);
+          if (note) {
+            await addShoppingItemsFromText(note.detail, 'auto');
+          }
         });
       });
       container.querySelectorAll('.btn-edit-note').forEach(btn => {
@@ -1891,7 +2250,7 @@
           <div class="text-center py-10 px-4 bg-white dark:bg-zinc-900/70 rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-800">
             <span class="material-symbols-rounded text-4xl text-zinc-300 dark:text-zinc-600">edit_note</span>
             <p class="text-sm font-semibold text-zinc-600 dark:text-zinc-300 mt-2">Aucune pensée enregistrée</p>
-            <p class="text-xs text-zinc-400 mt-1">${state.filterTodayOnly ? "Aucune pensée pour aujourd'hui. Appuyez à nouveau sur « Aujourd'hui » pour tout réafficher." : 'Appuyez sur + ou sur le micro ci-dessus pour ajouter une note.'}</p>
+            <p class="text-xs text-zinc-400 mt-1">${state.filterTodayOnly ? "Aucune pensée pour aujourd'hui. Appuyez à nouveau sur « Aujourd'hui » pour tout réafficher." : 'Appuyez sur + ci-dessus pour ajouter une note.'}</p>
           </div>`;
         return;
       }
@@ -2192,23 +2551,34 @@
     function switchView(view) {
       state.currentView = view;
       const dash = document.getElementById('view-dashboard');
+      const shop = document.getElementById('view-shopping');
       const cal = document.getElementById('view-calendar');
+
       const navDash = document.getElementById('nav-dashboard');
+      const navShop = document.getElementById('nav-shopping');
       const navCal = document.getElementById('nav-calendar');
 
-      const activeCls = 'flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95';
-      const inactiveCls = 'flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95';
+      const activeCls = 'relative flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95';
+      const inactiveCls = 'relative flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95';
+
+      dash.classList.add('hidden');
+      shop.classList.add('hidden');
+      cal.classList.add('hidden');
+
+      navDash.className = inactiveCls;
+      navShop.className = inactiveCls;
+      navCal.className = inactiveCls;
 
       if (view === 'dashboard') {
         dash.classList.remove('hidden');
-        cal.classList.add('hidden');
         navDash.className = activeCls;
-        navCal.className = inactiveCls;
+      } else if (view === 'shopping') {
+        shop.classList.remove('hidden');
+        navShop.className = activeCls;
+        renderShopping();
       } else {
-        dash.classList.add('hidden');
         cal.classList.remove('hidden');
         navCal.className = activeCls;
-        navDash.className = inactiveCls;
         renderCalendar();
       }
     }
@@ -2217,10 +2587,25 @@
     function bindEvents() {
       document.getElementById('btn-theme-toggle').addEventListener('click', cycleThemeMode);
       document.getElementById('nav-dashboard').addEventListener('click', () => switchView('dashboard'));
+      document.getElementById('nav-shopping').addEventListener('click', () => switchView('shopping'));
+      document.getElementById('card-shortcut-shopping').addEventListener('click', () => switchView('shopping'));
       document.getElementById('nav-filters').addEventListener('click', openFilterModal);
       document.getElementById('btn-add-text').addEventListener('click', () => openNoteModal({ autoVoice: false }));
       document.getElementById('nav-calendar').addEventListener('click', () => switchView('calendar'));
-      document.getElementById('fab-mic').addEventListener('click', () => openNoteModal({ autoVoice: true }));
+
+      // Événements Liste de courses
+      document.getElementById('shopping-add-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('shopping-item-input');
+        const aisle = document.getElementById('shopping-aisle-select').value;
+        if (input.value.trim()) {
+          await addShoppingItemsFromText(input.value, aisle);
+          input.value = '';
+          input.focus();
+        }
+      });
+      document.getElementById('btn-shopping-voice').addEventListener('click', startShoppingVoice);
+      document.getElementById('btn-clear-checked-shopping').addEventListener('click', clearCheckedShoppingItems);
 
       // Gestion des anniversaires
       document.getElementById('btn-manage-birthdays').addEventListener('click', openBirthdaysModal);
@@ -2375,7 +2760,7 @@
           showToast('Pensée mise à jour');
         } else {
           await saveNoteToStore(payload);
-          showToast('Pensée enregistrée sur le téléphone');
+          showToast('Pensée enregistrée');
         }
         closeNoteModal();
       });
