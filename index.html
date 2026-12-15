@@ -260,16 +260,16 @@
             </div>
 
             <div class="flex items-center gap-2">
-              <label for="shopping-aisle-select" class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 shrink-0">Rayon :</label>
+              <label for="shopping-aisle-select" class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 shrink-0">Thème :</label>
               <select id="shopping-aisle-select"
                 class="flex-1 px-3 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
-                <option value="auto">✨ Détection automatique</option>
+                <option value="auto">✨ Détection automatique (ordre visite)</option>
               </select>
             </div>
           </form>
         </div>
 
-        <!-- Articles restants à acheter (groupés par rayon dans votre ordre) -->
+        <!-- Articles restants à acheter (groupés par grands thèmes dans l'ordre de visite) -->
         <div id="shopping-pending-list" class="space-y-3"></div>
 
         <!-- Section articles cochés ("Dans le panier") -->
@@ -701,64 +701,164 @@
       99: { label: 'Orage violent', icon: 'thunderstorm' }
     };
 
-    // Ordre exact des rayons dans le magasin
+    // Grands thèmes classés dans l'ordre exact de votre sens de circulation en magasin,
+    // avec sous-étapes ordonnées à l'intérieur de chaque grand thème
     const SHOPPING_AISLES = [
-      { id: 'Entretien & Beauté', icon: '🧴', keywords: ['savon', 'gel douche', 'shampoing', 'shampooing', 'dentifrice', 'brosse', 'éponge', 'liquide vaisselle', 'tablette lave-vaisselle', 'lave-vaisselle', 'sac poubelle', 'déodorant', 'coton', 'javel', 'nettoyant', 'papier toilette', 'pq', 'sopalin', 'essuie-tout', 'crème hydratante', 'rasoir', 'entretien', 'beauté', 'hygiène', 'désodorisant', 'lingette'] },
-      { id: 'Mouchoirs', icon: '🤧', keywords: ['mouchoir', 'kleenex'] },
-      { id: 'Lessive', icon: '🧺', keywords: ['lessive', 'adoucissant', 'assouplissant', 'détachant', 'ariel', 'skip', 'persil', 'soupline'] },
-      { id: 'Chips', icon: '🥔', keywords: ['chips', 'tuiles', 'pringles', 'cacahuète', 'pistache', 'biscuit apéro', 'apéritif', 'bretzel', 'pop-corn'] },
-      { id: 'Café', icon: '☕', keywords: ['café', 'dosette', 'capsule', 'nespresso', 'senseo', 'expresso', 'décaféiné', 'filtre à café'] },
-      { id: 'Compotes', icon: '🍎', keywords: ['compote', 'pom\'potes', 'pompote', 'purée de fruit'] },
-      { id: 'Pain de mie', icon: '🍞', keywords: ['pain de mie', 'pain mie', 'pain complet', 'pain brioché', 'harry\'s', 'harrys', 'biscotte', 'pain grillé', 'wrap', 'tortilla'] },
-      { id: 'Petits déjeuners', icon: '🥣', keywords: ['céréale', 'muesli', 'flocon d\'avoine', 'confiture', 'miel', 'nutella', 'pâte à tartiner', 'brioche', 'chocolat en poudre', 'nesquik', 'banania', 'thé', 'infusion', 'tisane', 'biscuit', 'madeleine', 'gâteau', 'petit déjeuner', 'petit-déjeuner', 'croissant', 'pain au chocolat'] },
-      { id: 'Conserves', icon: '🥫', keywords: ['conserve', 'boîte', 'haricot vert', 'petit pois', 'maïs', 'lentille', 'pois chiche', 'flageolet', 'ravioli', 'cassoulet', 'thon en boîte', 'sardine', 'maquereau', 'tomate pelée', 'concentré de tomate', 'coulis de tomate', 'champignon en boîte', 'cornichon', 'olive'] },
-      { id: 'Soupes', icon: '🍲', keywords: ['soupe', 'velouté', 'potage', 'bouillon', 'bouillon cube', 'knorr', 'liebig'] },
-      { id: 'Pâtes', icon: '🍝', keywords: ['pâte', 'spaghetti', 'penne', 'coquillette', 'tagliatelle', 'fusilli', 'macaroni', 'lasagne', 'gnocchi', 'nouille', 'farfalle'] },
-      { id: 'Riz', icon: '🍚', keywords: ['riz', 'basmati', 'thaï', 'risotto', 'semoule', 'boulgour', 'quinoa', 'blé', 'ebly'] },
-      { id: 'Sauces', icon: '🥫', keywords: ['sauce', 'ketchup', 'mayonnaise', 'moutarde', 'pesto', 'bolognaise', 'carbonara', 'vinaigrette', 'huile', 'vinaigre', 'sel', 'poivre', 'épice', 'herbe', 'sauce tomate', 'béchamel'] },
-      { id: 'Produits exotiques', icon: '🍜', keywords: ['exotique', 'sauce soja', 'soja', 'lait de coco', 'curry', 'colombo', 'nems', 'samoussa', 'nouille chinoise', 'wasabi', 'gingembre', 'épice du monde', 'mexicain', 'asiatique', 'tacos', 'fajitas', 'guacamole', 'houmous'] },
-      { id: 'Fruits', icon: '🍓', keywords: ['pomme', 'banane', 'orange', 'citron', 'poire', 'fraise', 'framboise', 'myrtille', 'raisin', 'clémentine', 'mandarine', 'kiwi', 'mangue', 'ananas', 'melon', 'pastèque', 'pêche', 'nectarine', 'abricot', 'prune', 'cerise', 'fruit'] },
-      { id: 'Légumes', icon: '🥕', keywords: ['tomate', 'carotte', 'salade', 'laitue', 'courgette', 'oignon', 'ail', 'échalote', 'pomme de terre', 'patate', 'avocat', 'concombre', 'poivron', 'champignon', 'haricot', 'brocoli', 'chou', 'chou-fleur', 'poireau', 'navet', 'radis', 'épinard', 'aubergine', 'courge', 'potimarron', 'céleri', 'légume'] },
-      { id: 'Eau', icon: '💧', keywords: ['eau', 'cristaline', 'evian', 'vittel', 'volvic', 'hépar', 'badoit', 'perrier', 'san pellegrino', 'eau gazeuse', 'eau pétillante', 'pack d\'eau'] },
-      { id: 'Viandes', icon: '🥩', keywords: ['poulet', 'steak', 'viande', 'bœuf', 'boeuf', 'porc', 'saucisse', 'merguez', 'chipolata', 'escalope', 'dinde', 'rôti', 'jambon', 'lardon', 'canard', 'veau', 'agneau', 'côtelette', 'haché', 'cordon bleu', 'nuggets'] },
-      { id: 'Poissons', icon: '🐟', keywords: ['poisson', 'saumon', 'cabillaud', 'crevette', 'colin', 'lieu', 'truite', 'bar', 'dorade', 'daurade', 'moules', 'huître', 'coquille saint-jacques', 'surimi', 'saumon fumé', 'pavé de saumon'] },
-      { id: 'Fromage', icon: '🧀', keywords: ['fromage', 'râpé', 'gruyère', 'emmental', 'comté', 'camembert', 'brie', 'chèvre', 'mozzarella', 'parmesan', 'roquefort', 'raclette', 'reblochon', 'cantal', 'feta', 'kiri', 'vache qui rit', 'babybel', 'boursin', 'saint-moret', 'beurre', 'crème fraîche', 'lait', 'oeuf', 'œuf'] },
-      { id: 'Dessert', icon: '🍮', keywords: ['dessert', 'yaourt', 'danette', 'flan', 'mousse au chocolat', 'crème dessert', 'riz au lait', 'semoule au lait', 'tiramisu', 'île flottante', 'petit suisse', 'fromage blanc', 'actimel', 'liégeois', 'panna cotta', 'tarte'] },
-      { id: 'Surgelés', icon: '❄️', keywords: ['surgelé', 'glace', 'frite', 'pizza', 'sorbet', 'bâtonnet', 'cône', 'magnum', 'haricot vert surgelé', 'poêlée', 'poisson pané'] },
-      { id: 'Autre', icon: '📦', keywords: [] }
+      {
+        id: '1. Entretien, Beauté & Lessive',
+        icon: '🧴',
+        subSteps: [
+          { label: 'Entretien & beauté', keywords: ['savon', 'gel douche', 'shampoing', 'shampooing', 'dentifrice', 'brosse', 'éponge', 'liquide vaisselle', 'tablette lave-vaisselle', 'lave-vaisselle', 'sac poubelle', 'déodorant', 'coton', 'javel', 'nettoyant', 'papier toilette', 'pq', 'sopalin', 'essuie-tout', 'crème hydratante', 'rasoir', 'entretien', 'beauté', 'hygiène', 'désodorisant', 'lingette'] },
+          { label: 'Mouchoirs', keywords: ['mouchoir', 'kleenex'] },
+          { label: 'Lessive', keywords: ['lessive', 'adoucissant', 'assouplissant', 'détachant', 'ariel', 'skip', 'persil', 'soupline'] }
+        ]
+      },
+      {
+        id: '2. Apéritif & Petit-déjeuner',
+        icon: '☕',
+        subSteps: [
+          { label: 'Chips', keywords: ['chips', 'tuiles', 'pringles', 'cacahuète', 'pistache', 'biscuit apéro', 'apéritif', 'bretzel', 'pop-corn'] },
+          { label: 'Café', keywords: ['café', 'dosette', 'capsule', 'nespresso', 'senseo', 'expresso', 'décaféiné', 'filtre à café'] },
+          { label: 'Compotes', keywords: ['compote', 'pom\'potes', 'pompote', 'purée de fruit'] },
+          { label: 'Pain de mie', keywords: ['pain de mie', 'pain mie', 'pain complet', 'pain brioché', 'harry\'s', 'harrys', 'biscotte', 'pain grillé', 'wrap', 'tortilla'] },
+          { label: 'Petits déjeuners', keywords: ['céréale', 'muesli', 'flocon d\'avoine', 'confiture', 'miel', 'nutella', 'pâte à tartiner', 'brioche', 'chocolat en poudre', 'nesquik', 'banania', 'thé', 'infusion', 'tisane', 'biscuit', 'madeleine', 'gâteau', 'petit déjeuner', 'petit-déjeuner', 'croissant', 'pain au chocolat', 'pain', 'baguette'] }
+        ]
+      },
+      {
+        id: '3. Épicerie salée & Monde',
+        icon: '🍝',
+        subSteps: [
+          { label: 'Conserves', keywords: ['conserve', 'boîte', 'haricot vert', 'petit pois', 'maïs', 'lentille', 'pois chiche', 'flageolet', 'ravioli', 'cassoulet', 'thon en boîte', 'sardine', 'maquereau', 'tomate pelée', 'concentré de tomate', 'coulis de tomate', 'champignon en boîte', 'cornichon', 'olive'] },
+          { label: 'Soupes', keywords: ['soupe', 'velouté', 'potage', 'bouillon', 'bouillon cube', 'knorr', 'liebig'] },
+          { label: 'Pâtes', keywords: ['pâte', 'spaghetti', 'penne', 'coquillette', 'tagliatelle', 'fusilli', 'macaroni', 'lasagne', 'gnocchi', 'nouille', 'farfalle'] },
+          { label: 'Riz', keywords: ['riz', 'basmati', 'thaï', 'risotto', 'semoule', 'boulgour', 'quinoa', 'blé', 'ebly'] },
+          { label: 'Sauces', keywords: ['sauce', 'ketchup', 'mayonnaise', 'moutarde', 'pesto', 'bolognaise', 'carbonara', 'vinaigrette', 'huile', 'vinaigre', 'sel', 'poivre', 'épice', 'herbe', 'sauce tomate', 'béchamel'] },
+          { label: 'Produits exotiques', keywords: ['exotique', 'sauce soja', 'soja', 'lait de coco', 'curry', 'colombo', 'nems', 'samoussa', 'nouille chinoise', 'wasabi', 'gingembre', 'épice du monde', 'mexicain', 'asiatique', 'tacos', 'fajitas', 'guacamole', 'houmous'] }
+        ]
+      },
+      {
+        id: '4. Fruits & Légumes',
+        icon: '🥬',
+        subSteps: [
+          { label: 'Fruits', keywords: ['pomme', 'banane', 'orange', 'citron', 'poire', 'fraise', 'framboise', 'myrtille', 'raisin', 'clémentine', 'mandarine', 'kiwi', 'mangue', 'ananas', 'melon', 'pastèque', 'pêche', 'nectarine', 'abricot', 'prune', 'cerise', 'fruit'] },
+          { label: 'Légumes', keywords: ['tomate', 'carotte', 'salade', 'laitue', 'courgette', 'oignon', 'ail', 'échalote', 'pomme de terre', 'patate', 'avocat', 'concombre', 'poivron', 'champignon', 'haricot', 'brocoli', 'chou', 'chou-fleur', 'poireau', 'navet', 'radis', 'épinard', 'aubergine', 'courge', 'potimarron', 'céleri', 'légume'] }
+        ]
+      },
+      {
+        id: '5. Boissons & Eau',
+        icon: '💧',
+        subSteps: [
+          { label: 'Eau', keywords: ['eau', 'cristaline', 'evian', 'vittel', 'volvic', 'hépar', 'badoit', 'perrier', 'san pellegrino', 'eau gazeuse', 'eau pétillante', 'pack d\'eau'] },
+          { label: 'Boissons', keywords: ['jus', 'coca', 'soda', 'sirop', 'bière', 'vin', 'cidre', 'limonade', 'oasis', 'ice tea'] }
+        ]
+      },
+      {
+        id: '6. Boucherie & Poissonnerie',
+        icon: '🥩',
+        subSteps: [
+          { label: 'Viandes', keywords: ['poulet', 'steak', 'viande', 'bœuf', 'boeuf', 'porc', 'saucisse', 'merguez', 'chipolata', 'escalope', 'dinde', 'rôti', 'jambon', 'lardon', 'canard', 'veau', 'agneau', 'côtelette', 'haché', 'cordon bleu', 'nuggets'] },
+          { label: 'Poissons', keywords: ['poisson', 'saumon', 'cabillaud', 'crevette', 'colin', 'lieu', 'truite', 'bar', 'dorade', 'daurade', 'moules', 'huître', 'coquille saint-jacques', 'surimi', 'saumon fumé', 'pavé de saumon', 'thon'] }
+        ]
+      },
+      {
+        id: '7. Frais, Fromages & Desserts',
+        icon: '🧀',
+        subSteps: [
+          { label: 'Fromage', keywords: ['fromage', 'râpé', 'gruyère', 'emmental', 'comté', 'camembert', 'brie', 'chèvre', 'mozzarella', 'parmesan', 'roquefort', 'raclette', 'reblochon', 'cantal', 'feta', 'kiri', 'vache qui rit', 'babybel', 'boursin', 'saint-moret', 'beurre', 'crème fraîche', 'lait', 'oeuf', 'œuf'] },
+          { label: 'Dessert', keywords: ['dessert', 'yaourt', 'danette', 'flan', 'mousse au chocolat', 'crème dessert', 'riz au lait', 'semoule au lait', 'tiramisu', 'île flottante', 'petit suisse', 'fromage blanc', 'actimel', 'liégeois', 'panna cotta', 'tarte'] }
+        ]
+      },
+      {
+        id: '8. Surgelés',
+        icon: '❄️',
+        subSteps: [
+          { label: 'Surgelés', keywords: ['surgelé', 'glace', 'frite', 'pizza', 'sorbet', 'bâtonnet', 'cône', 'magnum', 'haricot vert surgelé', 'poêlée', 'poisson pané'] }
+        ]
+      },
+      {
+        id: '9. Autre',
+        icon: '📦',
+        subSteps: []
+      }
     ];
 
     const LEGACY_AISLE_MAP = {
-      'Fruits & Légumes': 'Légumes',
-      'Frais & Crèmerie': 'Fromage',
-      'Boucherie & Poisson': 'Viandes',
-      'Boulangerie': 'Pain de mie',
-      'Épicerie': 'Pâtes',
-      'Boissons': 'Eau',
-      'Hygiène & Maison': 'Entretien & Beauté'
+      'Entretien & Beauté': '1. Entretien, Beauté & Lessive',
+      'Mouchoirs': '1. Entretien, Beauté & Lessive',
+      'Lessive': '1. Entretien, Beauté & Lessive',
+      'Hygiène & Maison': '1. Entretien, Beauté & Lessive',
+      'Chips': '2. Apéritif & Petit-déjeuner',
+      'Café': '2. Apéritif & Petit-déjeuner',
+      'Compotes': '2. Apéritif & Petit-déjeuner',
+      'Pain de mie': '2. Apéritif & Petit-déjeuner',
+      'Petits déjeuners': '2. Apéritif & Petit-déjeuner',
+      'Boulangerie': '2. Apéritif & Petit-déjeuner',
+      'Conserves': '3. Épicerie salée & Monde',
+      'Soupes': '3. Épicerie salée & Monde',
+      'Pâtes': '3. Épicerie salée & Monde',
+      'Riz': '3. Épicerie salée & Monde',
+      'Sauces': '3. Épicerie salée & Monde',
+      'Produits exotiques': '3. Épicerie salée & Monde',
+      'Épicerie': '3. Épicerie salée & Monde',
+      'Fruits': '4. Fruits & Légumes',
+      'Légumes': '4. Fruits & Légumes',
+      'Fruits & Légumes': '4. Fruits & Légumes',
+      'Eau': '5. Boissons & Eau',
+      'Boissons': '5. Boissons & Eau',
+      'Viandes': '6. Boucherie & Poissonnerie',
+      'Poissons': '6. Boucherie & Poissonnerie',
+      'Boucherie & Poisson': '6. Boucherie & Poissonnerie',
+      'Fromage': '7. Frais, Fromages & Desserts',
+      'Dessert': '7. Frais, Fromages & Desserts',
+      'Frais & Crèmerie': '7. Frais, Fromages & Desserts',
+      'Surgelés': '8. Surgelés',
+      'Autre': '9. Autre'
     };
 
     function normalizeAisle(aisle) {
-      if (!aisle) return 'Autre';
+      if (!aisle) return '9. Autre';
       if (SHOPPING_AISLES.some(a => a.id === aisle)) return aisle;
-      return LEGACY_AISLE_MAP[aisle] || 'Autre';
+      return LEGACY_AISLE_MAP[aisle] || '9. Autre';
     }
 
-    function detectShoppingAisle(itemName) {
+    // Détecte le grand thème ET l'indice de sous-rayon pour classer dans l'ordre exact de la visite
+    function classifyShoppingItem(itemName) {
       const lower = itemName.toLowerCase().trim();
-      for (const aisle of SHOPPING_AISLES) {
-        if (aisle.id === 'Autre') continue;
-        if (aisle.keywords.some(kw => lower.includes(kw))) {
-          return aisle.id;
+      for (const theme of SHOPPING_AISLES) {
+        if (!theme.subSteps || theme.subSteps.length === 0) continue;
+        for (let stepIdx = 0; stepIdx < theme.subSteps.length; stepIdx++) {
+          const step = theme.subSteps[stepIdx];
+          if (step.keywords.some(kw => lower.includes(kw))) {
+            return { aisle: theme.id, subOrder: stepIdx, subLabel: step.label };
+          }
         }
       }
-      return 'Autre';
+      return { aisle: '9. Autre', subOrder: 99, subLabel: '' };
+    }
+
+    function getItemVisitPosition(item) {
+      const normalizedAisle = normalizeAisle(item.aisle);
+      const theme = SHOPPING_AISLES.find(a => a.id === normalizedAisle);
+      if (!theme || !theme.subSteps || theme.subSteps.length === 0) {
+        return { subOrder: 99, subLabel: '' };
+      }
+      const lower = (item.name || '').toLowerCase().trim();
+      for (let stepIdx = 0; stepIdx < theme.subSteps.length; stepIdx++) {
+        const step = theme.subSteps[stepIdx];
+        if (step.keywords.some(kw => lower.includes(kw))) {
+          return { subOrder: stepIdx, subLabel: step.label };
+        }
+      }
+      return {
+        subOrder: typeof item.subOrder === 'number' ? item.subOrder : 98,
+        subLabel: item.subLabel || ''
+      };
     }
 
     function populateShoppingAisleSelect() {
       const sel = document.getElementById('shopping-aisle-select');
       if (!sel) return;
-      sel.innerHTML = `<option value="auto">✨ Détection automatique</option>` +
+      sel.innerHTML = `<option value="auto">✨ Détection automatique (ordre visite)</option>` +
         SHOPPING_AISLES.map(a => `<option value="${a.id}">${a.icon} ${a.id}</option>`).join('');
     }
 
@@ -1464,11 +1564,14 @@
             addedCount++;
           }
         } else {
-          const aisle = chosenAisle === 'auto' ? detectShoppingAisle(formatted) : normalizeAisle(chosenAisle);
+          const classified = classifyShoppingItem(formatted);
+          const aisle = chosenAisle === 'auto' ? classified.aisle : normalizeAisle(chosenAisle);
           state.shoppingItems.unshift({
             id: 'shop-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             name: formatted,
             aisle,
+            subOrder: classified.subOrder,
+            subLabel: classified.subLabel,
             checked: false,
             createdAt: new Date().toISOString()
           });
@@ -2013,7 +2116,7 @@
       const pending = state.shoppingItems.filter(it => !it.checked);
       const checked = state.shoppingItems.filter(it => it.checked);
 
-      subtitleEl.textContent = `${pending.length} article${pending.length > 1 ? 's' : ''} à acheter`;
+      subtitleEl.textContent = `${pending.length} article${pending.length > 1 ? 's' : ''} à acheter • trié par sens de visite`;
 
       if (pending.length > 0) {
         navBadgeEl.textContent = pending.length > 99 ? '99+' : String(pending.length);
@@ -2030,30 +2133,42 @@
             <p class="text-xs text-zinc-400 mt-1">Ajoutez vos articles ci-dessus ou dictez-les à voix haute.</p>
           </div>`;
       } else {
-        const groupedHtml = SHOPPING_AISLES.map(aisleObj => {
-          const itemsInAisle = pending.filter(it => normalizeAisle(it.aisle) === aisleObj.id);
-          if (itemsInAisle.length === 0) return '';
+        const groupedHtml = SHOPPING_AISLES.map(themeObj => {
+          const itemsInTheme = pending
+            .filter(it => normalizeAisle(it.aisle) === themeObj.id)
+            .map(it => ({ item: it, pos: getItemVisitPosition(it) }))
+            .sort((a, b) => a.pos.subOrder - b.pos.subOrder || a.item.name.localeCompare(b.item.name, 'fr'));
 
-          const rows = itemsInAisle.map(it => `
-            <div class="flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-2xs transition">
-              <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left py-0.5 active:scale-[0.99]">
-                <span class="w-5 h-5 rounded-lg border-2 border-emerald-500/70 flex items-center justify-center shrink-0"></span>
-                <span class="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">${escapeHTML(it.name)}</span>
-              </button>
-              <button type="button" data-del-shop="${it.id}" aria-label="Supprimer l'article"
-                class="p-1.5 rounded-lg text-zinc-400 hover:text-orange-600 hover:bg-orange-500/10 transition shrink-0">
-                <span class="material-symbols-rounded text-[17px]">close</span>
-              </button>
-            </div>
-          `).join('');
+          if (itemsInTheme.length === 0) return '';
+
+          const rows = itemsInTheme.map(({ item: it, pos }) => {
+            const subBadge = pos.subLabel
+              ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">${escapeHTML(pos.subLabel)}</span>`
+              : '';
+            return `
+              <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-2xs transition">
+                <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left py-0.5 active:scale-[0.99]">
+                  <span class="w-5 h-5 rounded-lg border-2 border-emerald-500/70 flex items-center justify-center shrink-0"></span>
+                  <span class="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">${escapeHTML(it.name)}</span>
+                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${subBadge}
+                  <button type="button" data-del-shop="${it.id}" aria-label="Supprimer l'article"
+                    class="p-1.5 rounded-lg text-zinc-400 hover:text-orange-600 hover:bg-orange-500/10 transition shrink-0">
+                    <span class="material-symbols-rounded text-[17px]">close</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
 
           return `
             <div class="space-y-1.5">
               <div class="flex items-center justify-between px-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  ${aisleObj.icon} ${aisleObj.id}
+                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300">
+                  ${themeObj.icon} ${themeObj.id}
                 </span>
-                <span class="text-[10px] font-semibold text-zinc-400">${itemsInAisle.length}</span>
+                <span class="text-[10px] font-semibold text-zinc-400">${itemsInTheme.length}</span>
               </div>
               <div class="space-y-1.5">${rows}</div>
             </div>
