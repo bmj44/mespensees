@@ -54,8 +54,15 @@
     body {
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
-      overscroll-behavior: none;
+      overscroll-behavior-x: none;
+      overscroll-behavior-y: auto;
       touch-action: pan-y;
+    }
+
+    #main-swipe-area {
+      overscroll-behavior-x: none;
+      overscroll-behavior-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .safe-top {
@@ -113,7 +120,7 @@
     }
   </style>
 </head>
-<body class="bg-zinc-100 dark:bg-black text-zinc-900 dark:text-zinc-100 overflow-hidden transition-colors duration-200">
+<body class="bg-zinc-100 dark:bg-black text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
 
   <!-- Écran de blocage paysage -->
   <div id="landscape-lock" class="fixed inset-0 z-50 bg-black text-white flex-col items-center justify-center p-6 text-center select-none">
@@ -150,6 +157,11 @@
           </div>
 
           <div class="flex items-center gap-0.5 shrink-0">
+            <button id="btn-reload-app" type="button" aria-label="Rafraîchir l'application" title="Rafraîchir l'application"
+              class="p-2 rounded-full hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition active:scale-95">
+              <span class="material-symbols-rounded text-[21px]">refresh</span>
+            </button>
+
             <button id="btn-backup-menu" type="button" aria-label="Sauvegarde et restauration"
               class="p-2 rounded-full hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition active:scale-95">
               <span class="material-symbols-rounded text-[21px]">save</span>
@@ -727,7 +739,7 @@
         id: '2. Apéritif & Petit-déjeuner',
         icon: '☕',
         subSteps: [
-          { label: 'Chips', keywords: ['chips', 'tuiles', 'pringles', 'cacahuète', 'pistache', 'amande', 'biscuit apéro', 'apéritif', 'bretzel', 'pop-corn'] },
+          { label: 'Chips', keywords: ['chips', 'tuiles', 'pringles', 'cacahuète', 'pistache', 'biscuit apéro', 'apéritif', 'bretzel', 'pop-corn'] },
           { label: 'Café', keywords: ['café', 'dosette', 'capsule', 'nespresso', 'senseo', 'expresso', 'décaféiné', 'filtre à café'] },
           { label: 'Compotes', keywords: ['compote', 'pom\'potes', 'pompote', 'purée de fruit'] },
           { label: 'Pain de mie', keywords: ['pain de mie', 'pain mie', 'pain complet', 'pain brioché', 'harry\'s', 'harrys', 'biscotte', 'pain grillé', 'wrap', 'tortilla'] },
@@ -1533,28 +1545,28 @@
       renderAll();
     }
 
-    async function persistNotes() {
-      const serialized = JSON.stringify(state.notes);
+    function flushLocalStorageSync() {
       try {
-        localStorage.setItem(STORAGE_NOTES_KEY, serialized);
+        localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(state.notes));
+        localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(state.customCategories));
+        localStorage.setItem(STORAGE_BDAYS_KEY, JSON.stringify(state.birthdays));
+        localStorage.setItem(STORAGE_SHOPPING_KEY, JSON.stringify(state.shoppingItems));
       } catch (err) {}
+    }
+
+    async function persistNotes() {
+      flushLocalStorageSync();
       await writeIDB(STORAGE_NOTES_KEY, state.notes);
     }
 
     async function persistBirthdays() {
       state.birthdays.sort((a, b) => a.md.localeCompare(b.md) || a.name.localeCompare(b.name, 'fr'));
-      const serialized = JSON.stringify(state.birthdays);
-      try {
-        localStorage.setItem(STORAGE_BDAYS_KEY, serialized);
-      } catch (err) {}
+      flushLocalStorageSync();
       await writeIDB(STORAGE_BDAYS_KEY, state.birthdays);
     }
 
     async function persistShopping() {
-      const serialized = JSON.stringify(state.shoppingItems);
-      try {
-        localStorage.setItem(STORAGE_SHOPPING_KEY, serialized);
-      } catch (err) {}
+      flushLocalStorageSync();
       await writeIDB(STORAGE_SHOPPING_KEY, state.shoppingItems);
     }
 
@@ -1740,9 +1752,7 @@
       }
       const formatted = clean.charAt(0).toUpperCase() + clean.slice(1);
       state.customCategories = [...state.customCategories, formatted];
-      try {
-        localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(state.customCategories));
-      } catch (err) {}
+      flushLocalStorageSync();
       await writeIDB(STORAGE_CATS_KEY, state.customCategories);
       populateFormSelects(formatted);
       renderFilters();
@@ -1928,7 +1938,7 @@
           state.notes = data.notes;
           if (Array.isArray(data.customCategories)) {
             state.customCategories = data.customCategories;
-            try { localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(state.customCategories)); } catch (err) {}
+            flushLocalStorageSync();
             await writeIDB(STORAGE_CATS_KEY, state.customCategories);
           }
           if (Array.isArray(data.birthdays)) {
@@ -2742,7 +2752,7 @@
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
 
-        if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
 
         const currentIndex = SWIPEABLE_VIEWS.indexOf(state.currentView);
         if (currentIndex === -1) return;
@@ -2853,6 +2863,10 @@
     }
 
     function bindEvents() {
+      document.getElementById('btn-reload-app').addEventListener('click', () => {
+        flushLocalStorageSync();
+        window.location.reload();
+      });
       document.getElementById('btn-theme-toggle').addEventListener('click', cycleThemeMode);
       document.getElementById('nav-dashboard').addEventListener('click', () => switchView('dashboard'));
       document.getElementById('nav-shopping').addEventListener('click', () => switchView('shopping'));
@@ -3030,6 +3044,9 @@
         }
         closeDeleteModal();
       });
+
+      window.addEventListener('pagehide', flushLocalStorageSync);
+      window.addEventListener('beforeunload', flushLocalStorageSync);
 
       bindDelegatedEvents();
     }
