@@ -44,6 +44,12 @@
   </script>
 
   <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -106,7 +112,7 @@
     }
   </style>
 </head>
-<body class="bg-zinc-100 dark:bg-black text-zinc-900 dark:text-zinc-100 min-h-[100dvh] flex justify-center transition-colors duration-200">
+<body class="bg-zinc-100 dark:bg-black text-zinc-900 dark:text-zinc-100 h-[100dvh] flex justify-center overflow-hidden transition-colors duration-200">
 
   <!-- Écran de blocage paysage -->
   <div id="landscape-lock" class="fixed inset-0 z-50 bg-black text-white flex-col items-center justify-center p-6 text-center select-none">
@@ -120,11 +126,11 @@
   </div>
 
   <!-- Conteneur principal -->
-  <div id="app-shell" class="w-full max-w-md h-[100dvh] sm:h-[92vh] sm:my-4 sm:rounded-[2.2rem] sm:shadow-2xl sm:border sm:border-zinc-300/80 dark:sm:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex flex-col relative overflow-hidden">
+  <div id="app-shell" class="w-full max-w-md h-[100dvh] sm:h-[92dvh] sm:my-auto sm:rounded-[2.2rem] sm:shadow-2xl sm:border sm:border-zinc-300/80 dark:sm:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex flex-col relative overflow-hidden shrink-0">
 
     <!-- En-tête supérieur fixe -->
-    <div class="sticky top-0 z-20 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/90 safe-top">
-      <header class="px-4 pb-2.5 flex items-center justify-between gap-2">
+    <header class="shrink-0 z-20 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/90 safe-top">
+      <div class="px-4 pb-2.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-2xl bg-zinc-950 dark:bg-zinc-900 border border-emerald-500/50 text-emerald-500 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/15">
             <span class="material-symbols-rounded text-[20px]">psychology</span>
@@ -150,11 +156,11 @@
             <span id="theme-icon" class="material-symbols-rounded text-[21px]">brightness_auto</span>
           </button>
         </div>
-      </header>
-    </div>
+      </div>
+    </header>
 
     <!-- Zone de contenu principal scrollable (compatible swipe gauche / droite) -->
-    <main id="main-swipe-area" class="flex-1 overflow-y-auto px-4 pt-3.5 pb-6 space-y-4">
+    <main id="main-swipe-area" class="flex-1 min-h-0 overflow-y-auto px-4 pt-3.5 pb-5 space-y-4">
 
       <!-- ==================== VUE 1 : TABLEAU DE BORD ==================== -->
       <section id="view-dashboard" class="space-y-4">
@@ -348,8 +354,8 @@
 
     </main>
 
-    <!-- ==================== MENU DE NAVIGATION EN BAS (POUR LE POUCE) ==================== -->
-    <nav aria-label="Navigation principale" class="sticky bottom-0 z-20 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-md border-t border-zinc-200/80 dark:border-zinc-800/90 px-1.5 pt-1.5 safe-bottom-nav flex items-center justify-between gap-0.5">
+    <!-- ==================== MENU DE NAVIGATION EN BAS (TOUJOURS VISIBLE) ==================== -->
+    <nav id="bottom-nav" aria-label="Navigation principale" class="shrink-0 z-20 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-md border-t border-zinc-200/80 dark:border-zinc-800/90 px-1.5 pt-1.5 safe-bottom-nav flex items-center justify-between gap-0.5">
       <button id="nav-dashboard" type="button"
         class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95">
         <span class="material-symbols-rounded text-[20px]">dashboard</span>
@@ -701,8 +707,6 @@
       99: { label: 'Orage violent', icon: 'thunderstorm' }
     };
 
-    // Grands thèmes classés dans l'ordre exact de votre sens de circulation en magasin,
-    // avec sous-étapes ordonnées à l'intérieur de chaque grand thème
     const SHOPPING_AISLES = [
       {
         id: '1. Entretien, Beauté & Lessive',
@@ -821,7 +825,6 @@
       return LEGACY_AISLE_MAP[aisle] || '9. Autre';
     }
 
-    // Détecte le grand thème ET l'indice de sous-rayon pour classer dans l'ordre exact de la visite
     function classifyShoppingItem(itemName) {
       const lower = itemName.toLowerCase().trim();
       for (const theme of SHOPPING_AISLES) {
@@ -1296,6 +1299,12 @@
       }
     };
 
+    const modalCloseTimers = {
+      birthdays: null,
+      filter: null,
+      note: null
+    };
+
     function toDateKey(date) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -1545,7 +1554,7 @@
 
     async function addShoppingItemsFromText(rawText, chosenAisle = 'auto', silent = false) {
       const parts = rawText
-        .split(/[,;\n]+|\s+et\s+/i)
+        .split(/[,;\n]+/)
         .map(s => s.trim())
         .filter(Boolean);
 
@@ -1679,7 +1688,9 @@
       state.birthdays.push(newEntry);
       await persistBirthdays();
       renderAll();
-      renderBirthdaysManageList();
+      if (!document.getElementById('birthdays-modal-backdrop').classList.contains('hidden')) {
+        renderBirthdaysManageList();
+      }
       showToast(`Anniversaire de ${cleanName} ajouté`);
       return true;
     }
@@ -1688,7 +1699,9 @@
       state.birthdays = state.birthdays.filter(b => b.id !== id);
       await persistBirthdays();
       renderAll();
-      renderBirthdaysManageList();
+      if (!document.getElementById('birthdays-modal-backdrop').classList.contains('hidden')) {
+        renderBirthdaysManageList();
+      }
       showToast('Anniversaire supprimé');
     }
 
@@ -2199,13 +2212,6 @@
         checkedWrapperEl.classList.add('hidden');
         checkedListEl.innerHTML = '';
       }
-
-      document.querySelectorAll('[data-toggle-shop]').forEach(btn => {
-        btn.addEventListener('click', () => toggleShoppingItem(btn.dataset.toggleShop));
-      });
-      document.querySelectorAll('[data-del-shop]').forEach(btn => {
-        btn.addEventListener('click', () => removeShoppingItem(btn.dataset.delShop));
-      });
     }
 
     function renderDashboardEphemerideAndBirthdays() {
@@ -2263,17 +2269,6 @@
       }
 
       bdayBox.innerHTML = html;
-
-      bdayBox.querySelectorAll('.bday-jump-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const targetKey = btn.dataset.jumpDate;
-          if (!targetKey) return;
-          const [y, m] = targetKey.split('-').map(Number);
-          state.calendarDate = new Date(y, m - 1, 1);
-          state.selectedDateStr = targetKey;
-          switchView('calendar');
-        });
-      });
     }
 
     function renderFilterIndicator() {
@@ -2326,26 +2321,6 @@
             #${cat}
           </button>`;
       }).join('');
-
-      natureContainer.querySelectorAll('.chip-nature').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const val = btn.dataset.nature;
-          state.filterNature = state.filterNature === val ? '' : val;
-          renderFilters();
-          renderFilterIndicator();
-          renderDashboardNotes();
-        });
-      });
-
-      catContainer.querySelectorAll('.chip-category').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const val = btn.dataset.category;
-          state.filterCategory = state.filterCategory === val ? '' : val;
-          renderFilters();
-          renderFilterIndicator();
-          renderDashboardNotes();
-        });
-      });
     }
 
     function resetAllFilters() {
@@ -2368,8 +2343,8 @@
           class="note-card cursor-pointer bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-zinc-200/80 dark:border-zinc-800 hover:border-emerald-500/50 shadow-sm hover:shadow-md transition space-y-2.5 active:scale-[0.99]">
           <div class="flex items-start justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${style.color}">${note.nature}</span>
-              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">#${note.category}</span>
+              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${style.color}">${escapeHTML(note.nature)}</span>
+              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">#${escapeHTML(note.category)}</span>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               <button type="button" data-to-shop="${note.id}" aria-label="Ajouter aux courses" title="Envoyer dans la liste de courses"
@@ -2399,38 +2374,7 @@
     }
 
     function escapeHTML(str = '') {
-      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    function attachCardActions(container) {
-      container.querySelectorAll('.note-card').forEach(card => {
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('.btn-edit-note, .btn-delete-note, .btn-to-shop')) return;
-          const noteId = card.dataset.cardEdit;
-          if (noteId) openNoteModal({ editId: noteId });
-        });
-      });
-      container.querySelectorAll('.btn-to-shop').forEach(btn => {
-        btn.addEventListener('click', async (e) => {
-          e.stopPropagation();
-          const note = state.notes.find(n => n.id === btn.dataset.toShop);
-          if (note) {
-            await addShoppingItemsFromText(note.detail, 'auto');
-          }
-        });
-      });
-      container.querySelectorAll('.btn-edit-note').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openNoteModal({ editId: btn.dataset.edit });
-        });
-      });
-      container.querySelectorAll('.btn-delete-note').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openDeleteModal(btn.dataset.delete);
-        });
-      });
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
     function renderDashboardNotes() {
@@ -2463,7 +2407,6 @@
       }
 
       container.innerHTML = filtered.map(createNoteCardHTML).join('');
-      attachCardActions(container);
     }
 
     function renderCalendar() {
@@ -2522,14 +2465,6 @@
       }
 
       grid.innerHTML = html;
-
-      grid.querySelectorAll('.cal-day').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.selectedDateStr = btn.dataset.date;
-          renderCalendar();
-        });
-      });
-
       renderSelectedDayNotes(notesByDay[state.selectedDateStr] || []);
     }
 
@@ -2561,10 +2496,6 @@
             </button>
           </div>
         `).join('');
-
-        bdayContainer.querySelectorAll('[data-open-bday-manager]').forEach(btn => {
-          btn.addEventListener('click', openBirthdaysModal);
-        });
       } else {
         bdayContainer.innerHTML = '';
       }
@@ -2580,7 +2511,6 @@
       }
 
       container.innerHTML = dayNotes.map(createNoteCardHTML).join('');
-      attachCardActions(container);
     }
 
     function renderBirthdaysManageList() {
@@ -2612,48 +2542,50 @@
           </button>
         </div>
       `).join('');
+    }
 
-      listEl.querySelectorAll('[data-del-bday]').forEach(btn => {
-        btn.addEventListener('click', () => removeBirthday(btn.dataset.delBday));
+    function openSheet(backdropId, sheetId, timerKey) {
+      clearTimeout(modalCloseTimers[timerKey]);
+      const backdrop = document.getElementById(backdropId);
+      const sheet = document.getElementById(sheetId);
+      backdrop.classList.remove('hidden');
+      sheet.classList.add('sheet-enter');
+      sheet.classList.remove('sheet-open');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          sheet.classList.remove('sheet-enter');
+          sheet.classList.add('sheet-open');
+        });
       });
+    }
+
+    function closeSheet(backdropId, sheetId, timerKey) {
+      clearTimeout(modalCloseTimers[timerKey]);
+      const backdrop = document.getElementById(backdropId);
+      const sheet = document.getElementById(sheetId);
+      sheet.classList.remove('sheet-open');
+      sheet.classList.add('sheet-enter');
+      modalCloseTimers[timerKey] = setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 250);
     }
 
     function openBirthdaysModal() {
       renderBirthdaysManageList();
-      const backdrop = document.getElementById('birthdays-modal-backdrop');
-      const sheet = document.getElementById('birthdays-modal-sheet');
-      backdrop.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        sheet.classList.remove('sheet-enter');
-        sheet.classList.add('sheet-open');
-      });
+      openSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays');
     }
 
     function closeBirthdaysModal() {
-      const backdrop = document.getElementById('birthdays-modal-backdrop');
-      const sheet = document.getElementById('birthdays-modal-sheet');
-      sheet.classList.remove('sheet-open');
-      sheet.classList.add('sheet-enter');
-      setTimeout(() => backdrop.classList.add('hidden'), 250);
+      closeSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays');
     }
 
     function openFilterModal() {
       renderFilters();
-      const backdrop = document.getElementById('filter-modal-backdrop');
-      const sheet = document.getElementById('filter-modal-sheet');
-      backdrop.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        sheet.classList.remove('sheet-enter');
-        sheet.classList.add('sheet-open');
-      });
+      openSheet('filter-modal-backdrop', 'filter-modal-sheet', 'filter');
     }
 
     function closeFilterModal() {
-      const backdrop = document.getElementById('filter-modal-backdrop');
-      const sheet = document.getElementById('filter-modal-sheet');
-      sheet.classList.remove('sheet-open');
-      sheet.classList.add('sheet-enter');
-      setTimeout(() => backdrop.classList.add('hidden'), 250);
+      closeSheet('filter-modal-backdrop', 'filter-modal-sheet', 'filter');
     }
 
     function populateFormSelects(selectedCategory = null) {
@@ -2665,8 +2597,8 @@
       natureSel.innerHTML = NATURES.map(n => `<option value="${n.id}">${n.id}</option>`).join('');
       catSel.innerHTML = getAllCategories().map(c => `<option value="${c}">${c}</option>`).join('');
 
-      natureSel.value = prevNature;
-      catSel.value = prevCat;
+      natureSel.value = NATURES.some(n => n.id === prevNature) ? prevNature : 'Pensée';
+      catSel.value = getAllCategories().includes(prevCat) ? prevCat : 'Personnel';
     }
 
     function updateModalTimestampPreview() {
@@ -2717,14 +2649,7 @@
       }
 
       updateModalTimestampPreview();
-
-      const backdrop = document.getElementById('note-modal-backdrop');
-      const sheet = document.getElementById('note-modal-sheet');
-      backdrop.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        sheet.classList.remove('sheet-enter');
-        sheet.classList.add('sheet-open');
-      });
+      openSheet('note-modal-backdrop', 'note-modal-sheet', 'note');
 
       if (autoVoice) {
         setTimeout(() => startRecording(), 250);
@@ -2735,11 +2660,7 @@
 
     function closeNoteModal() {
       stopRecording();
-      const backdrop = document.getElementById('note-modal-backdrop');
-      const sheet = document.getElementById('note-modal-sheet');
-      sheet.classList.remove('sheet-open');
-      sheet.classList.add('sheet-enter');
-      setTimeout(() => backdrop.classList.add('hidden'), 250);
+      closeSheet('note-modal-backdrop', 'note-modal-sheet', 'note');
     }
 
     function openDeleteModal(id) {
@@ -2787,6 +2708,8 @@
         navCal.className = activeCls;
         renderCalendar();
       }
+
+      document.getElementById('main-swipe-area').scrollTop = 0;
     }
 
     function initHorizontalSwipe() {
@@ -2824,6 +2747,103 @@
           switchView(SWIPEABLE_VIEWS[currentIndex - 1]);
         }
       }, { passive: true });
+    }
+
+    function bindDelegatedEvents() {
+      document.getElementById('dashboard-birthdays-box').addEventListener('click', (e) => {
+        const chip = e.target.closest('.bday-jump-chip');
+        if (!chip) return;
+        const targetKey = chip.dataset.jumpDate;
+        if (!targetKey) return;
+        const [y, m] = targetKey.split('-').map(Number);
+        state.calendarDate = new Date(y, m - 1, 1);
+        state.selectedDateStr = targetKey;
+        switchView('calendar');
+      });
+
+      const handleNoteListClick = async (e) => {
+        const shopBtn = e.target.closest('.btn-to-shop');
+        if (shopBtn) {
+          e.stopPropagation();
+          const note = state.notes.find(n => n.id === shopBtn.dataset.toShop);
+          if (note) await addShoppingItemsFromText(note.detail, 'auto');
+          return;
+        }
+        const editBtn = e.target.closest('.btn-edit-note');
+        if (editBtn) {
+          e.stopPropagation();
+          openNoteModal({ editId: editBtn.dataset.edit });
+          return;
+        }
+        const delBtn = e.target.closest('.btn-delete-note');
+        if (delBtn) {
+          e.stopPropagation();
+          openDeleteModal(delBtn.dataset.delete);
+          return;
+        }
+        const card = e.target.closest('.note-card');
+        if (card) {
+          openNoteModal({ editId: card.dataset.cardEdit });
+        }
+      };
+
+      document.getElementById('notes-list').addEventListener('click', handleNoteListClick);
+      document.getElementById('calendar-day-notes').addEventListener('click', handleNoteListClick);
+
+      const handleShoppingClick = async (e) => {
+        const toggleBtn = e.target.closest('[data-toggle-shop]');
+        if (toggleBtn) {
+          await toggleShoppingItem(toggleBtn.dataset.toggleShop);
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-shop]');
+        if (delBtn) {
+          await removeShoppingItem(delBtn.dataset.delShop);
+        }
+      };
+
+      document.getElementById('shopping-pending-list').addEventListener('click', handleShoppingClick);
+      document.getElementById('shopping-checked-list').addEventListener('click', handleShoppingClick);
+
+      document.getElementById('calendar-grid').addEventListener('click', (e) => {
+        const dayBtn = e.target.closest('.cal-day');
+        if (!dayBtn) return;
+        state.selectedDateStr = dayBtn.dataset.date;
+        renderCalendar();
+      });
+
+      document.getElementById('calendar-day-birthdays').addEventListener('click', (e) => {
+        if (e.target.closest('[data-open-bday-manager]')) {
+          openBirthdaysModal();
+        }
+      });
+
+      document.getElementById('birthdays-manage-list').addEventListener('click', async (e) => {
+        const delBtn = e.target.closest('[data-del-bday]');
+        if (delBtn) {
+          await removeBirthday(delBtn.dataset.delBday);
+        }
+      });
+
+      document.getElementById('filter-natures').addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-nature');
+        if (!btn) return;
+        const val = btn.dataset.nature;
+        state.filterNature = state.filterNature === val ? '' : val;
+        renderFilters();
+        renderFilterIndicator();
+        renderDashboardNotes();
+      });
+
+      document.getElementById('filter-categories').addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-category');
+        if (!btn) return;
+        const val = btn.dataset.category;
+        state.filterCategory = state.filterCategory === val ? '' : val;
+        renderFilters();
+        renderFilterIndicator();
+        renderDashboardNotes();
+      });
     }
 
     function bindEvents() {
@@ -3004,6 +3024,8 @@
         }
         closeDeleteModal();
       });
+
+      bindDelegatedEvents();
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
