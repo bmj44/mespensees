@@ -46,6 +46,7 @@
   <style>
     html, body {
       height: 100%;
+      width: 100%;
       margin: 0;
       padding: 0;
     }
@@ -53,7 +54,7 @@
     body {
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: none;
+      overscroll-behavior: none;
       touch-action: pan-y;
     }
 
@@ -106,13 +107,13 @@
       #landscape-lock {
         display: flex;
       }
-      #app-shell {
+      #app-viewport {
         display: none;
       }
     }
   </style>
 </head>
-<body class="bg-zinc-100 dark:bg-black text-zinc-900 dark:text-zinc-100 h-[100dvh] flex justify-center overflow-hidden transition-colors duration-200">
+<body class="bg-zinc-100 dark:bg-black text-zinc-900 dark:text-zinc-100 overflow-hidden transition-colors duration-200">
 
   <!-- Écran de blocage paysage -->
   <div id="landscape-lock" class="fixed inset-0 z-50 bg-black text-white flex-col items-center justify-center p-6 text-center select-none">
@@ -125,282 +126,287 @@
     </p>
   </div>
 
-  <!-- Conteneur principal -->
-  <div id="app-shell" class="w-full max-w-md h-[100dvh] sm:h-[92dvh] sm:my-auto sm:rounded-[2.2rem] sm:shadow-2xl sm:border sm:border-zinc-300/80 dark:sm:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex flex-col relative overflow-hidden shrink-0">
+  <!-- Cadre d'ancrage fixe pour éviter toute disparition du bandeau bas au rafraîchissement -->
+  <div id="app-viewport" class="fixed inset-0 flex justify-center sm:p-4 overflow-hidden">
 
-    <!-- En-tête supérieur fixe -->
-    <header class="shrink-0 z-20 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/90 safe-top">
-      <div class="px-4 pb-2.5 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-2xl bg-zinc-950 dark:bg-zinc-900 border border-emerald-500/50 text-emerald-500 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/15">
-            <span class="material-symbols-rounded text-[20px]">psychology</span>
-          </div>
-          <h1 class="text-base font-bold tracking-tight leading-tight truncate">Mon app</h1>
-        </div>
+    <!-- Conteneur principal -->
+    <div id="app-shell" class="w-full max-w-md h-full sm:h-[92dvh] sm:my-auto sm:rounded-[2.2rem] sm:shadow-2xl sm:border sm:border-zinc-300/80 dark:sm:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex flex-col relative overflow-hidden">
 
-        <!-- Date du jour centrée en haut -->
-        <div class="shrink-0">
-          <span id="header-today-date" class="inline-block px-2.5 py-1 rounded-full bg-orange-500/10 dark:bg-orange-500/15 border border-orange-500/30 text-[11px] font-semibold text-orange-600 dark:text-orange-400 capitalize">
-            Aujourd'hui
-          </span>
-        </div>
-
-        <div class="flex items-center gap-0.5 shrink-0">
-          <button id="btn-backup-menu" type="button" aria-label="Sauvegarde et restauration"
-            class="p-2 rounded-full hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition active:scale-95">
-            <span class="material-symbols-rounded text-[21px]">save</span>
-          </button>
-
-          <button id="btn-theme-toggle" type="button" aria-label="Mode d'affichage : Auto" title="Thème : Auto (système)"
-            class="p-2 rounded-full hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition active:scale-95">
-            <span id="theme-icon" class="material-symbols-rounded text-[21px]">brightness_auto</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Zone de contenu principal scrollable (compatible swipe gauche / droite) -->
-    <main id="main-swipe-area" class="flex-1 min-h-0 overflow-y-auto px-4 pt-3.5 pb-5 space-y-4">
-
-      <!-- ==================== VUE 1 : TABLEAU DE BORD ==================== -->
-      <section id="view-dashboard" class="space-y-4">
-
-        <!-- Bandeau Météo Joué-sur-Erdre (44440) -->
-        <div class="bg-white dark:bg-zinc-900 rounded-2xl p-3.5 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between gap-3">
+      <!-- En-tête supérieur fixe -->
+      <header class="shrink-0 z-20 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/90 safe-top">
+        <div class="px-4 pb-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-              <span id="weather-icon" class="material-symbols-rounded text-[20px]">partly_cloudy_day</span>
+            <div class="w-9 h-9 rounded-2xl bg-zinc-950 dark:bg-zinc-900 border border-emerald-500/50 text-emerald-500 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/15">
+              <span class="material-symbols-rounded text-[20px]">psychology</span>
             </div>
-            <div class="min-w-0">
-              <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 truncate">
-                Joué-sur-Erdre • 44440
-              </p>
-              <p id="weather-main-line" class="text-xs font-bold text-zinc-800 dark:text-zinc-100 truncate">
-                Chargement météo...
-              </p>
-              <p id="weather-sub-line" class="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
-                —
-              </p>
-            </div>
+            <h1 class="text-base font-bold tracking-tight leading-tight truncate">Mon app</h1>
           </div>
 
-          <button id="btn-refresh-weather" type="button" aria-label="Actualiser la météo" title="Actualiser la météo"
-            class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-emerald-500/15 text-zinc-600 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 shrink-0 transition active:scale-95">
-            <span id="weather-refresh-icon" class="material-symbols-rounded text-[18px]">refresh</span>
-          </button>
-        </div>
+          <!-- Date du jour centrée en haut -->
+          <div class="shrink-0">
+            <span id="header-today-date" class="inline-block px-2.5 py-1 rounded-full bg-orange-500/10 dark:bg-orange-500/15 border border-orange-500/30 text-[11px] font-semibold text-orange-600 dark:text-orange-400 capitalize">
+              Aujourd'hui
+            </span>
+          </div>
 
-        <!-- Encart Éphéméride & Anniversaires (Agenda) -->
-        <div class="bg-white dark:bg-zinc-900 rounded-2xl p-3.5 border border-zinc-200/80 dark:border-zinc-800 shadow-sm space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <div class="w-8 h-8 rounded-xl bg-orange-500/15 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
-                <span class="material-symbols-rounded text-[19px]">wb_sunny</span>
+          <div class="flex items-center gap-0.5 shrink-0">
+            <button id="btn-backup-menu" type="button" aria-label="Sauvegarde et restauration"
+              class="p-2 rounded-full hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition active:scale-95">
+              <span class="material-symbols-rounded text-[21px]">save</span>
+            </button>
+
+            <button id="btn-theme-toggle" type="button" aria-label="Mode d'affichage : Auto" title="Thème : Auto (système)"
+              class="p-2 rounded-full hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition active:scale-95">
+              <span id="theme-icon" class="material-symbols-rounded text-[21px]">brightness_auto</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Zone de contenu principal scrollable (compatible swipe gauche / droite) -->
+      <main id="main-swipe-area" class="flex-1 min-h-0 overflow-y-auto px-4 pt-3.5 pb-5 space-y-4">
+
+        <!-- ==================== VUE 1 : TABLEAU DE BORD ==================== -->
+        <section id="view-dashboard" class="space-y-4">
+
+          <!-- Bandeau Météo Joué-sur-Erdre (44440) -->
+          <div class="bg-white dark:bg-zinc-900 rounded-2xl p-3.5 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <span id="weather-icon" class="material-symbols-rounded text-[20px]">partly_cloudy_day</span>
               </div>
               <div class="min-w-0">
-                <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Éphéméride du jour</p>
-                <p id="dashboard-ephemeride" class="text-xs font-bold text-zinc-800 dark:text-zinc-100 truncate">—</p>
-              </div>
-            </div>
-            <button id="btn-manage-birthdays" type="button" aria-label="Gérer les anniversaires" title="Gérer les anniversaires"
-              class="px-2.5 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 text-orange-600 dark:text-orange-400 border border-orange-500/25 text-[11px] font-semibold flex items-center gap-1 shrink-0 transition active:scale-95">
-              <span class="material-symbols-rounded text-[15px]">cake</span>
-              <span>Anniversaires</span>
-            </button>
-          </div>
-
-          <div id="dashboard-birthdays-box" class="pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-1.5"></div>
-        </div>
-
-        <div id="active-filter-banner" class="hidden items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs">
-          <div class="flex items-center gap-2 min-w-0 text-emerald-800 dark:text-emerald-300">
-            <span class="material-symbols-rounded text-[17px] text-emerald-600 dark:text-emerald-400 shrink-0">filter_alt</span>
-            <span id="active-filter-summary" class="truncate font-medium">Filtre actif</span>
-          </div>
-          <button id="btn-banner-reset" type="button" class="shrink-0 font-semibold text-orange-600 dark:text-orange-400 hover:underline">
-            Effacer
-          </button>
-        </div>
-
-        <div class="space-y-3">
-          <div class="flex items-center justify-between px-0.5">
-            <h2 class="text-sm font-bold text-zinc-800 dark:text-zinc-200">Vos enregistrements</h2>
-            <span id="results-count" class="text-xs font-medium text-zinc-500 dark:text-zinc-400">0 note</span>
-          </div>
-          <div id="notes-list" class="space-y-3"></div>
-        </div>
-
-      </section>
-
-      <!-- ==================== VUE 2 : LISTE DE COURSES ==================== -->
-      <section id="view-shopping" class="hidden space-y-4">
-
-        <!-- Formulaire d'ajout express (texte + micro) -->
-        <div class="bg-white dark:bg-zinc-900 rounded-3xl p-4 border border-zinc-200/80 dark:border-zinc-800 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                <span class="material-symbols-rounded text-[19px]">shopping_cart</span>
-              </div>
-              <div>
-                <h2 class="text-sm font-bold text-zinc-900 dark:text-white">Ma liste de courses</h2>
-                <p id="shopping-subtitle" class="text-[11px] text-zinc-500 dark:text-zinc-400">0 article à acheter</p>
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 truncate">
+                  Joué-sur-Erdre • 44440
+                </p>
+                <p id="weather-main-line" class="text-xs font-bold text-zinc-800 dark:text-zinc-100 truncate">
+                  Chargement météo...
+                </p>
+                <p id="weather-sub-line" class="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                  —
+                </p>
               </div>
             </div>
 
-            <button id="btn-shopping-voice" type="button" title="Dicter des articles"
-              class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition active:scale-95">
-              <span id="shopping-voice-icon" class="material-symbols-rounded text-[17px]">mic</span>
-              <span id="shopping-voice-label">Dicter</span>
+            <button id="btn-refresh-weather" type="button" aria-label="Actualiser la météo" title="Actualiser la météo"
+              class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-emerald-500/15 text-zinc-600 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 shrink-0 transition active:scale-95">
+              <span id="weather-refresh-icon" class="material-symbols-rounded text-[18px]">refresh</span>
             </button>
           </div>
 
-          <form id="shopping-add-form" class="space-y-2.5">
-            <div class="flex gap-2">
-              <input id="shopping-item-input" type="text" placeholder="Ex: Lessive, café, pommes, saumon..." autocomplete="off"
-                class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500" />
-              <button type="submit" aria-label="Ajouter à la liste"
-                class="px-4 py-2.5 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold flex items-center justify-center gap-1 shrink-0 shadow-sm transition active:scale-95">
-                <span class="material-symbols-rounded text-[19px]">add</span>
+          <!-- Encart Éphéméride & Anniversaires (Agenda) -->
+          <div class="bg-white dark:bg-zinc-900 rounded-2xl p-3.5 border border-zinc-200/80 dark:border-zinc-800 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-orange-500/15 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-rounded text-[19px]">wb_sunny</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Éphéméride du jour</p>
+                  <p id="dashboard-ephemeride" class="text-xs font-bold text-zinc-800 dark:text-zinc-100 truncate">—</p>
+                </div>
+              </div>
+              <button id="btn-manage-birthdays" type="button" aria-label="Gérer les anniversaires" title="Gérer les anniversaires"
+                class="px-2.5 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 text-orange-600 dark:text-orange-400 border border-orange-500/25 text-[11px] font-semibold flex items-center gap-1 shrink-0 transition active:scale-95">
+                <span class="material-symbols-rounded text-[15px]">cake</span>
+                <span>Anniversaires</span>
               </button>
             </div>
 
-            <div class="flex items-center gap-2">
-              <label for="shopping-aisle-select" class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 shrink-0">Thème :</label>
-              <select id="shopping-aisle-select"
-                class="flex-1 px-3 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
-                <option value="auto">✨ Détection automatique (ordre visite)</option>
-              </select>
+            <div id="dashboard-birthdays-box" class="pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-1.5"></div>
+          </div>
+
+          <div id="active-filter-banner" class="hidden items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs">
+            <div class="flex items-center gap-2 min-w-0 text-emerald-800 dark:text-emerald-300">
+              <span class="material-symbols-rounded text-[17px] text-emerald-600 dark:text-emerald-400 shrink-0">filter_alt</span>
+              <span id="active-filter-summary" class="truncate font-medium">Filtre actif</span>
             </div>
-          </form>
-        </div>
-
-        <!-- Articles restants à acheter (groupés par grands thèmes dans l'ordre de visite) -->
-        <div id="shopping-pending-list" class="space-y-3"></div>
-
-        <!-- Section articles cochés ("Dans le panier") -->
-        <div id="shopping-checked-wrapper" class="hidden space-y-2.5 pt-2">
-          <div class="flex items-center justify-between px-1">
-            <h3 id="shopping-checked-title" class="text-xs font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-              Dans le panier (0)
-            </h3>
-            <button id="btn-clear-checked-shopping" type="button"
-              class="text-xs font-semibold text-orange-600 dark:text-orange-400 hover:underline flex items-center gap-1">
-              <span class="material-symbols-rounded text-[15px]">delete_sweep</span>
-              Vider le panier
+            <button id="btn-banner-reset" type="button" class="shrink-0 font-semibold text-orange-600 dark:text-orange-400 hover:underline">
+              Effacer
             </button>
           </div>
-          <div id="shopping-checked-list" class="space-y-1.5"></div>
-        </div>
 
-      </section>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-0.5">
+              <h2 class="text-sm font-bold text-zinc-800 dark:text-zinc-200">Vos enregistrements</h2>
+              <span id="results-count" class="text-xs font-medium text-zinc-500 dark:text-zinc-400">0 note</span>
+            </div>
+            <div id="notes-list" class="space-y-3"></div>
+          </div>
 
-      <!-- ==================== VUE 3 : CALENDRIER ==================== -->
-      <section id="view-calendar" class="hidden space-y-4">
+        </section>
 
-        <div class="bg-white dark:bg-zinc-900 rounded-3xl p-4 border border-zinc-200/80 dark:border-zinc-800 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <button id="btn-prev-month" type="button" class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition active:scale-95">
-              <span class="material-symbols-rounded text-[20px]">chevron_left</span>
-            </button>
-            <div class="text-center">
-              <h2 id="calendar-month-label" class="text-base font-bold capitalize">Décembre 2026</h2>
-              <button id="btn-today" type="button" class="text-[11px] font-semibold text-orange-600 dark:text-orange-400 hover:underline mt-0.5">
-                Aller à aujourd'hui
+        <!-- ==================== VUE 2 : LISTE DE COURSES ==================== -->
+        <section id="view-shopping" class="hidden space-y-4">
+
+          <!-- Formulaire d'ajout express (texte + micro) -->
+          <div class="bg-white dark:bg-zinc-900 rounded-3xl p-4 border border-zinc-200/80 dark:border-zinc-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <span class="material-symbols-rounded text-[19px]">shopping_cart</span>
+                </div>
+                <div>
+                  <h2 class="text-sm font-bold text-zinc-900 dark:text-white">Ma liste de courses</h2>
+                  <p id="shopping-subtitle" class="text-[11px] text-zinc-500 dark:text-zinc-400">0 article à acheter</p>
+                </div>
+              </div>
+
+              <button id="btn-shopping-voice" type="button" title="Dicter des articles"
+                class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition active:scale-95">
+                <span id="shopping-voice-icon" class="material-symbols-rounded text-[17px]">mic</span>
+                <span id="shopping-voice-label">Dicter</span>
               </button>
             </div>
-            <button id="btn-next-month" type="button" class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition active:scale-95">
-              <span class="material-symbols-rounded text-[20px]">chevron_right</span>
-            </button>
+
+            <form id="shopping-add-form" class="space-y-2.5">
+              <div class="flex gap-2">
+                <input id="shopping-item-input" type="text" placeholder="Ex: Lessive, café, pommes, saumon..." autocomplete="off"
+                  class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500" />
+                <button type="submit" aria-label="Ajouter à la liste"
+                  class="px-4 py-2.5 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold flex items-center justify-center gap-1 shrink-0 shadow-sm transition active:scale-95">
+                  <span class="material-symbols-rounded text-[19px]">add</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <label for="shopping-aisle-select" class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 shrink-0">Thème :</label>
+                <select id="shopping-aisle-select"
+                  class="flex-1 px-3 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+                  <option value="auto">✨ Détection automatique (ordre visite)</option>
+                </select>
+              </div>
+            </form>
           </div>
 
-          <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-zinc-400 dark:text-zinc-500 mb-2">
-            <div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div>
-          </div>
+          <!-- Articles restants à acheter (groupés par grands thèmes dans l'ordre de visite) -->
+          <div id="shopping-pending-list" class="space-y-3"></div>
 
-          <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
-
-          <div class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-[10px] text-zinc-400 dark:text-zinc-500">
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> Pensées</span>
-            <span class="flex items-center gap-1"><span class="material-symbols-rounded text-[12px] text-orange-500">cake</span> Anniversaire</span>
-          </div>
-        </div>
-
-        <div class="space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <h3 id="selected-day-title" class="text-sm font-bold capitalize text-zinc-800 dark:text-zinc-100">Aujourd'hui</h3>
-              <p id="selected-day-ephemeride" class="text-[11px] font-medium text-orange-600 dark:text-orange-400 flex items-center gap-1 mt-0.5">
-                <span class="material-symbols-rounded text-[14px]">wb_sunny</span>
-                <span id="selected-day-ephemeride-text">—</span>
-              </p>
-              <p id="selected-day-count" class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">0 élément</p>
+          <!-- Section articles cochés ("Dans le panier") -->
+          <div id="shopping-checked-wrapper" class="hidden space-y-2.5 pt-2">
+            <div class="flex items-center justify-between px-1">
+              <h3 id="shopping-checked-title" class="text-xs font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                Dans le panier (0)
+              </h3>
+              <button id="btn-clear-checked-shopping" type="button"
+                class="text-xs font-semibold text-orange-600 dark:text-orange-400 hover:underline flex items-center gap-1">
+                <span class="material-symbols-rounded text-[15px]">delete_sweep</span>
+                Vider le panier
+              </button>
             </div>
-            <button id="btn-add-for-day" type="button"
-              class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm shrink-0 transition active:scale-95">
-              <span class="material-symbols-rounded text-[16px]">add</span>
-              Ajouter ce jour
-            </button>
+            <div id="shopping-checked-list" class="space-y-1.5"></div>
           </div>
 
-          <!-- Cartes d'anniversaires du jour sélectionné -->
-          <div id="calendar-day-birthdays" class="space-y-2"></div>
+        </section>
 
-          <!-- Notes du jour sélectionné -->
-          <div id="calendar-day-notes" class="space-y-3"></div>
-        </div>
+        <!-- ==================== VUE 3 : CALENDRIER ==================== -->
+        <section id="view-calendar" class="hidden space-y-4">
 
-      </section>
+          <div class="bg-white dark:bg-zinc-900 rounded-3xl p-4 border border-zinc-200/80 dark:border-zinc-800 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <button id="btn-prev-month" type="button" class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition active:scale-95">
+                <span class="material-symbols-rounded text-[20px]">chevron_left</span>
+              </button>
+              <div class="text-center">
+                <h2 id="calendar-month-label" class="text-base font-bold capitalize">Décembre 2026</h2>
+                <button id="btn-today" type="button" class="text-[11px] font-semibold text-orange-600 dark:text-orange-400 hover:underline mt-0.5">
+                  Aller à aujourd'hui
+                </button>
+              </div>
+              <button id="btn-next-month" type="button" class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition active:scale-95">
+                <span class="material-symbols-rounded text-[20px]">chevron_right</span>
+              </button>
+            </div>
 
-    </main>
+            <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-zinc-400 dark:text-zinc-500 mb-2">
+              <div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div>
+            </div>
 
-    <!-- ==================== MENU DE NAVIGATION EN BAS (TOUJOURS VISIBLE) ==================== -->
-    <nav id="bottom-nav" aria-label="Navigation principale" class="shrink-0 z-20 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-md border-t border-zinc-200/80 dark:border-zinc-800/90 px-1.5 pt-1.5 safe-bottom-nav flex items-center justify-between gap-0.5">
-      <button id="nav-dashboard" type="button"
-        class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95">
-        <span class="material-symbols-rounded text-[20px]">dashboard</span>
-        <span class="text-[9.5px] font-semibold">Tableau</span>
-      </button>
+            <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
 
-      <button id="nav-shopping" type="button"
-        class="relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-        <span class="material-symbols-rounded text-[20px]">shopping_cart</span>
-        <span class="text-[9.5px] font-semibold">Courses</span>
-        <span id="shopping-nav-badge" class="hidden absolute -top-0.5 right-0 min-w-[15px] h-4 px-1 rounded-full bg-orange-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
-      </button>
+            <div class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-[10px] text-zinc-400 dark:text-zinc-500">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> Pensées</span>
+              <span class="flex items-center gap-1"><span class="material-symbols-rounded text-[12px] text-orange-500">cake</span> Anniversaire</span>
+            </div>
+          </div>
 
-      <a id="nav-menus" href="https://www.clicetmiam.fr/mesmenus/5637/6129/2026/09/07" target="_blank" rel="noopener noreferrer"
-        aria-label="Menus" title="Ouvrir Clic & Miam Menus"
-        class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-        <span class="material-symbols-rounded text-[20px]">restaurant_menu</span>
-        <span class="text-[9.5px] font-semibold">Menus</span>
-      </a>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h3 id="selected-day-title" class="text-sm font-bold capitalize text-zinc-800 dark:text-zinc-100">Aujourd'hui</h3>
+                <p id="selected-day-ephemeride" class="text-[11px] font-medium text-orange-600 dark:text-orange-400 flex items-center gap-1 mt-0.5">
+                  <span class="material-symbols-rounded text-[14px]">wb_sunny</span>
+                  <span id="selected-day-ephemeride-text">—</span>
+                </p>
+                <p id="selected-day-count" class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">0 élément</p>
+              </div>
+              <button id="btn-add-for-day" type="button"
+                class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm shrink-0 transition active:scale-95">
+                <span class="material-symbols-rounded text-[16px]">add</span>
+                Ajouter ce jour
+              </button>
+            </div>
 
-      <button id="btn-add-text" type="button" aria-label="Créer une pensée sans le micro" title="Nouvelle pensée (texte)"
-        class="w-11 h-11 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white shadow-md shadow-orange-600/25 flex items-center justify-center transition-transform active:scale-90 shrink-0">
-        <span class="material-symbols-rounded text-[24px]">add</span>
-      </button>
+            <!-- Cartes d'anniversaires du jour sélectionné -->
+            <div id="calendar-day-birthdays" class="space-y-2"></div>
 
-      <a id="nav-sport" href="https://bmj44.github.io/garmin-lieu/" target="_blank" rel="noopener noreferrer"
-        aria-label="Sport" title="Ouvrir le suivi Sport"
-        class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-        <span class="material-symbols-rounded text-[20px]">directions_run</span>
-        <span class="text-[9.5px] font-semibold">Sport</span>
-      </a>
+            <!-- Notes du jour sélectionné -->
+            <div id="calendar-day-notes" class="space-y-3"></div>
+          </div>
 
-      <button id="nav-calendar" type="button"
-        class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-        <span class="material-symbols-rounded text-[20px]">calendar_month</span>
-        <span class="text-[9.5px] font-semibold">Agenda</span>
-      </button>
+        </section>
 
-      <button id="nav-filters" type="button"
-        class="relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-        <span class="material-symbols-rounded text-[20px]">tune</span>
-        <span class="text-[9.5px] font-semibold">Filtres</span>
-        <span id="filter-active-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500"></span>
-      </button>
-    </nav>
+      </main>
+
+      <!-- ==================== MENU DE NAVIGATION EN BAS (Tableau, Courses, Agenda, +, Menus, Sport, Filtres) ==================== -->
+      <nav id="bottom-nav" aria-label="Navigation principale" class="shrink-0 z-20 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-md border-t border-zinc-200/80 dark:border-zinc-800/90 px-1.5 pt-1.5 safe-bottom-nav flex items-center justify-between gap-0.5">
+        <button id="nav-dashboard" type="button"
+          class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95">
+          <span class="material-symbols-rounded text-[20px]">dashboard</span>
+          <span class="text-[9.5px] font-semibold">Tableau</span>
+        </button>
+
+        <button id="nav-shopping" type="button"
+          class="relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[20px]">shopping_cart</span>
+          <span class="text-[9.5px] font-semibold">Courses</span>
+          <span id="shopping-nav-badge" class="hidden absolute -top-0.5 right-0 min-w-[15px] h-4 px-1 rounded-full bg-orange-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button id="nav-calendar" type="button"
+          class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[20px]">calendar_month</span>
+          <span class="text-[9.5px] font-semibold">Agenda</span>
+        </button>
+
+        <button id="btn-add-text" type="button" aria-label="Créer une pensée sans le micro" title="Nouvelle pensée (texte)"
+          class="w-11 h-11 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white shadow-md shadow-orange-600/25 flex items-center justify-center transition-transform active:scale-90 shrink-0">
+          <span class="material-symbols-rounded text-[24px]">add</span>
+        </button>
+
+        <a id="nav-menus" href="https://www.clicetmiam.fr/mesmenus/5637/6129/2026/09/07" target="_blank" rel="noopener noreferrer"
+          aria-label="Menus" title="Ouvrir Clic & Miam Menus"
+          class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[20px]">restaurant_menu</span>
+          <span class="text-[9.5px] font-semibold">Menus</span>
+        </a>
+
+        <a id="nav-sport" href="https://bmj44.github.io/garmin-lieu/" target="_blank" rel="noopener noreferrer"
+          aria-label="Sport" title="Ouvrir le suivi Sport"
+          class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[20px]">directions_run</span>
+          <span class="text-[9.5px] font-semibold">Sport</span>
+        </a>
+
+        <button id="nav-filters" type="button"
+          class="relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+          <span class="material-symbols-rounded text-[20px]">tune</span>
+          <span class="text-[9.5px] font-semibold">Filtres</span>
+          <span id="filter-active-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500"></span>
+        </button>
+      </nav>
+
+    </div>
 
     <!-- ==================== BOTTOM SHEET : GESTION DES ANNIVERSAIRES ==================== -->
     <div id="birthdays-modal-backdrop" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
