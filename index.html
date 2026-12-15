@@ -48,20 +48,17 @@
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
-      touch-action: manipulation;
+      touch-action: pan-y;
     }
 
     .safe-top {
-      padding-top: max(1rem, env(safe-area-inset-top));
+      padding-top: max(0.75rem, env(safe-area-inset-top));
     }
-    .safe-bottom {
-      padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+    .safe-bottom-nav {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
     }
     .safe-sheet-bottom {
       padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
-    }
-    .app-bottom-clearance {
-      padding-bottom: env(safe-area-inset-bottom);
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -123,11 +120,11 @@
   </div>
 
   <!-- Conteneur principal -->
-  <div id="app-shell" class="w-full max-w-md h-[100dvh] sm:h-[92vh] sm:my-4 sm:rounded-[2.2rem] sm:shadow-2xl sm:border sm:border-zinc-300/80 dark:sm:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex flex-col relative overflow-hidden app-bottom-clearance">
+  <div id="app-shell" class="w-full max-w-md h-[100dvh] sm:h-[92vh] sm:my-4 sm:rounded-[2.2rem] sm:shadow-2xl sm:border sm:border-zinc-300/80 dark:sm:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex flex-col relative overflow-hidden">
 
-    <!-- Bloc supérieur fixe -->
+    <!-- En-tête supérieur fixe -->
     <div class="sticky top-0 z-20 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/90 safe-top">
-      <header class="px-4 pb-2 flex items-center justify-between gap-2">
+      <header class="px-4 pb-2.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-2xl bg-zinc-950 dark:bg-zinc-900 border border-emerald-500/50 text-emerald-500 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/15">
             <span class="material-symbols-rounded text-[20px]">psychology</span>
@@ -154,58 +151,10 @@
           </button>
         </div>
       </header>
-
-      <!-- Menu d'accueil : Tableau | Courses | Menus | + (Texte) | Sport | Agenda | Filtres -->
-      <nav class="px-1.5 py-2 flex items-center justify-between gap-0.5">
-        <button id="nav-dashboard" type="button"
-          class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95">
-          <span class="material-symbols-rounded text-[19px]">dashboard</span>
-          <span class="text-[9.5px] font-semibold">Tableau</span>
-        </button>
-
-        <button id="nav-shopping" type="button"
-          class="relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-          <span class="material-symbols-rounded text-[19px]">shopping_cart</span>
-          <span class="text-[9.5px] font-semibold">Courses</span>
-          <span id="shopping-nav-badge" class="hidden absolute -top-0.5 right-0 min-w-[15px] h-4 px-1 rounded-full bg-orange-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
-        </button>
-
-        <a id="nav-menus" href="https://www.clicetmiam.fr/mesmenus/5637/6129/2026/09/07" target="_blank" rel="noopener noreferrer"
-          aria-label="Menus" title="Ouvrir Clic & Miam Menus"
-          class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-          <span class="material-symbols-rounded text-[19px]">restaurant_menu</span>
-          <span class="text-[9.5px] font-semibold">Menus</span>
-        </a>
-
-        <button id="btn-add-text" type="button" aria-label="Créer une pensée sans le micro" title="Nouvelle pensée (texte)"
-          class="w-9 h-9 rounded-2xl bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-orange-500 dark:text-orange-400 border border-zinc-200/90 dark:border-zinc-800 shadow-2xs flex items-center justify-center transition-transform active:scale-90 shrink-0">
-          <span class="material-symbols-rounded text-[21px]">add</span>
-        </button>
-
-        <a id="nav-sport" href="https://bmj44.github.io/garmin-lieu/" target="_blank" rel="noopener noreferrer"
-          aria-label="Sport" title="Ouvrir le suivi Sport"
-          class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-          <span class="material-symbols-rounded text-[19px]">directions_run</span>
-          <span class="text-[9.5px] font-semibold">Sport</span>
-        </a>
-
-        <button id="nav-calendar" type="button"
-          class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-          <span class="material-symbols-rounded text-[19px]">calendar_month</span>
-          <span class="text-[9.5px] font-semibold">Agenda</span>
-        </button>
-
-        <button id="nav-filters" type="button"
-          class="relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
-          <span class="material-symbols-rounded text-[19px]">tune</span>
-          <span class="text-[9.5px] font-semibold">Filtres</span>
-          <span id="filter-active-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500"></span>
-        </button>
-      </nav>
     </div>
 
-    <!-- Zone de contenu principal scrollable -->
-    <main class="flex-1 overflow-y-auto px-4 pt-3.5 safe-bottom space-y-4">
+    <!-- Zone de contenu principal scrollable (compatible swipe gauche / droite) -->
+    <main id="main-swipe-area" class="flex-1 overflow-y-auto px-4 pt-3.5 pb-6 space-y-4">
 
       <!-- ==================== VUE 1 : TABLEAU DE BORD ==================== -->
       <section id="view-dashboard" class="space-y-4">
@@ -302,7 +251,7 @@
 
           <form id="shopping-add-form" class="space-y-2.5">
             <div class="flex gap-2">
-              <input id="shopping-item-input" type="text" placeholder="Ex: Lait, pommes, pain..." autocomplete="off"
+              <input id="shopping-item-input" type="text" placeholder="Ex: Lessive, café, pommes, saumon..." autocomplete="off"
                 class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500" />
               <button type="submit" aria-label="Ajouter à la liste"
                 class="px-4 py-2.5 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold flex items-center justify-center gap-1 shrink-0 shadow-sm transition active:scale-95">
@@ -315,21 +264,12 @@
               <select id="shopping-aisle-select"
                 class="flex-1 px-3 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
                 <option value="auto">✨ Détection automatique</option>
-                <option value="Fruits & Légumes">🥬 Fruits & Légumes</option>
-                <option value="Frais & Crèmerie">🧀 Frais & Crèmerie</option>
-                <option value="Boucherie & Poisson">🥩 Boucherie & Poisson</option>
-                <option value="Boulangerie">🥖 Boulangerie</option>
-                <option value="Épicerie">🍝 Épicerie</option>
-                <option value="Boissons">🥤 Boissons</option>
-                <option value="Surgelés">❄️ Surgelés</option>
-                <option value="Hygiène & Maison">🧼 Hygiène & Maison</option>
-                <option value="Autre">📦 Autre</option>
               </select>
             </div>
           </form>
         </div>
 
-        <!-- Articles restants à acheter (groupés par rayon) -->
+        <!-- Articles restants à acheter (groupés par rayon dans votre ordre) -->
         <div id="shopping-pending-list" class="space-y-3"></div>
 
         <!-- Section articles cochés ("Dans le panier") -->
@@ -407,6 +347,54 @@
       </section>
 
     </main>
+
+    <!-- ==================== MENU DE NAVIGATION EN BAS (POUR LE POUCE) ==================== -->
+    <nav aria-label="Navigation principale" class="sticky bottom-0 z-20 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-md border-t border-zinc-200/80 dark:border-zinc-800/90 px-1.5 pt-1.5 safe-bottom-nav flex items-center justify-between gap-0.5">
+      <button id="nav-dashboard" type="button"
+        class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95">
+        <span class="material-symbols-rounded text-[20px]">dashboard</span>
+        <span class="text-[9.5px] font-semibold">Tableau</span>
+      </button>
+
+      <button id="nav-shopping" type="button"
+        class="relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+        <span class="material-symbols-rounded text-[20px]">shopping_cart</span>
+        <span class="text-[9.5px] font-semibold">Courses</span>
+        <span id="shopping-nav-badge" class="hidden absolute -top-0.5 right-0 min-w-[15px] h-4 px-1 rounded-full bg-orange-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+      </button>
+
+      <a id="nav-menus" href="https://www.clicetmiam.fr/mesmenus/5637/6129/2026/09/07" target="_blank" rel="noopener noreferrer"
+        aria-label="Menus" title="Ouvrir Clic & Miam Menus"
+        class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+        <span class="material-symbols-rounded text-[20px]">restaurant_menu</span>
+        <span class="text-[9.5px] font-semibold">Menus</span>
+      </a>
+
+      <button id="btn-add-text" type="button" aria-label="Créer une pensée sans le micro" title="Nouvelle pensée (texte)"
+        class="w-11 h-11 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white shadow-md shadow-orange-600/25 flex items-center justify-center transition-transform active:scale-90 shrink-0">
+        <span class="material-symbols-rounded text-[24px]">add</span>
+      </button>
+
+      <a id="nav-sport" href="https://bmj44.github.io/garmin-lieu/" target="_blank" rel="noopener noreferrer"
+        aria-label="Sport" title="Ouvrir le suivi Sport"
+        class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+        <span class="material-symbols-rounded text-[20px]">directions_run</span>
+        <span class="text-[9.5px] font-semibold">Sport</span>
+      </a>
+
+      <button id="nav-calendar" type="button"
+        class="flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+        <span class="material-symbols-rounded text-[20px]">calendar_month</span>
+        <span class="text-[9.5px] font-semibold">Agenda</span>
+      </button>
+
+      <button id="nav-filters" type="button"
+        class="relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95">
+        <span class="material-symbols-rounded text-[20px]">tune</span>
+        <span class="text-[9.5px] font-semibold">Filtres</span>
+        <span id="filter-active-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500"></span>
+      </button>
+    </nav>
 
     <!-- ==================== BOTTOM SHEET : GESTION DES ANNIVERSAIRES ==================== -->
     <div id="birthdays-modal-backdrop" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
@@ -672,7 +660,7 @@
     </div>
 
     <!-- Snackbar / Toast Android -->
-    <div id="toast" class="pointer-events-none opacity-0 translate-y-4 fixed bottom-14 left-1/2 -translate-x-1/2 z-50 bg-zinc-900 dark:bg-zinc-800 text-white border border-emerald-500/40 px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-xl transition-all duration-300 whitespace-nowrap">
+    <div id="toast" class="pointer-events-none opacity-0 translate-y-4 fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-zinc-900 dark:bg-zinc-800 text-white border border-emerald-500/40 px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-xl transition-all duration-300 whitespace-nowrap">
       Notification
     </div>
 
@@ -713,20 +701,51 @@
       99: { label: 'Orage violent', icon: 'thunderstorm' }
     };
 
+    // Ordre exact des rayons dans le magasin
     const SHOPPING_AISLES = [
-      { id: 'Fruits & Légumes', icon: '🥬', keywords: ['pomme', 'banane', 'orange', 'citron', 'tomate', 'carotte', 'salade', 'courgette', 'oignon', 'ail', 'pomme de terre', 'patate', 'poire', 'fraise', 'raisin', 'avocat', 'concombre', 'poivron', 'champignon', 'haricot', 'brocoli', 'légume', 'fruit'] },
-      { id: 'Frais & Crèmerie', icon: '🧀', keywords: ['lait', 'beurre', 'crème', 'yaourt', 'fromage', 'oeuf', 'œuf', 'jambon', 'lardon', 'râpé', 'mozzarella', 'camembert', 'comté', 'emmental', 'dessert', 'compote'] },
-      { id: 'Boucherie & Poisson', icon: '🥩', keywords: ['poulet', 'steak', 'viande', 'bœuf', 'porc', 'saucisse', 'merguez', 'escalope', 'poisson', 'saumon', 'cabillaud', 'crevette', 'thon', 'dinde', 'rôti'] },
-      { id: 'Boulangerie', icon: '🥖', keywords: ['pain', 'baguette', 'croissant', 'brioche', 'pain de mie', 'galette', 'gâteau', 'tarte'] },
-      { id: 'Épicerie', icon: '🍝', keywords: ['pâte', 'riz', 'farine', 'sucre', 'sel', 'poivre', 'huile', 'vinaigre', 'café', 'thé', 'chocolat', 'biscuit', 'céréale', 'confiture', 'miel', 'sauce', 'ketchup', 'mayonnaise', 'moutarde', 'conserve', 'lentille', 'pois', 'chips', 'noix', 'amande'] },
-      { id: 'Boissons', icon: '🥤', keywords: ['eau', 'jus', 'coca', 'soda', 'sirop', 'bière', 'vin', 'cidre', 'limonade', 'lait d'] },
-      { id: 'Surgelés', icon: '❄️', keywords: ['surgelé', 'glace', 'frite', 'pizza', 'sorbet', 'petit pois surgelé'] },
-      { id: 'Hygiène & Maison', icon: '🧼', keywords: ['papier toilette', 'pq', 'sopalin', 'essuie-tout', 'lessive', 'savon', 'gel douche', 'shampoing', 'dentifrice', 'brosse', 'éponge', 'liquide vaisselle', 'tablette lave-vaisselle', 'sac poubelle', 'mouchoir', 'déodorant', 'coton', 'javel', 'nettoyant'] },
+      { id: 'Entretien & Beauté', icon: '🧴', keywords: ['savon', 'gel douche', 'shampoing', 'shampooing', 'dentifrice', 'brosse', 'éponge', 'liquide vaisselle', 'tablette lave-vaisselle', 'lave-vaisselle', 'sac poubelle', 'déodorant', 'coton', 'javel', 'nettoyant', 'papier toilette', 'pq', 'sopalin', 'essuie-tout', 'crème hydratante', 'rasoir', 'entretien', 'beauté', 'hygiène', 'désodorisant', 'lingette'] },
+      { id: 'Mouchoirs', icon: '🤧', keywords: ['mouchoir', 'kleenex'] },
+      { id: 'Lessive', icon: '🧺', keywords: ['lessive', 'adoucissant', 'assouplissant', 'détachant', 'ariel', 'skip', 'persil', 'soupline'] },
+      { id: 'Chips', icon: '🥔', keywords: ['chips', 'tuiles', 'pringles', 'cacahuète', 'pistache', 'biscuit apéro', 'apéritif', 'bretzel', 'pop-corn'] },
+      { id: 'Café', icon: '☕', keywords: ['café', 'dosette', 'capsule', 'nespresso', 'senseo', 'expresso', 'décaféiné', 'filtre à café'] },
+      { id: 'Compotes', icon: '🍎', keywords: ['compote', 'pom\'potes', 'pompote', 'purée de fruit'] },
+      { id: 'Pain de mie', icon: '🍞', keywords: ['pain de mie', 'pain mie', 'pain complet', 'pain brioché', 'harry\'s', 'harrys', 'biscotte', 'pain grillé', 'wrap', 'tortilla'] },
+      { id: 'Petits déjeuners', icon: '🥣', keywords: ['céréale', 'muesli', 'flocon d\'avoine', 'confiture', 'miel', 'nutella', 'pâte à tartiner', 'brioche', 'chocolat en poudre', 'nesquik', 'banania', 'thé', 'infusion', 'tisane', 'biscuit', 'madeleine', 'gâteau', 'petit déjeuner', 'petit-déjeuner', 'croissant', 'pain au chocolat'] },
+      { id: 'Conserves', icon: '🥫', keywords: ['conserve', 'boîte', 'haricot vert', 'petit pois', 'maïs', 'lentille', 'pois chiche', 'flageolet', 'ravioli', 'cassoulet', 'thon en boîte', 'sardine', 'maquereau', 'tomate pelée', 'concentré de tomate', 'coulis de tomate', 'champignon en boîte', 'cornichon', 'olive'] },
+      { id: 'Soupes', icon: '🍲', keywords: ['soupe', 'velouté', 'potage', 'bouillon', 'bouillon cube', 'knorr', 'liebig'] },
+      { id: 'Pâtes', icon: '🍝', keywords: ['pâte', 'spaghetti', 'penne', 'coquillette', 'tagliatelle', 'fusilli', 'macaroni', 'lasagne', 'gnocchi', 'nouille', 'farfalle'] },
+      { id: 'Riz', icon: '🍚', keywords: ['riz', 'basmati', 'thaï', 'risotto', 'semoule', 'boulgour', 'quinoa', 'blé', 'ebly'] },
+      { id: 'Sauces', icon: '🥫', keywords: ['sauce', 'ketchup', 'mayonnaise', 'moutarde', 'pesto', 'bolognaise', 'carbonara', 'vinaigrette', 'huile', 'vinaigre', 'sel', 'poivre', 'épice', 'herbe', 'sauce tomate', 'béchamel'] },
+      { id: 'Produits exotiques', icon: '🍜', keywords: ['exotique', 'sauce soja', 'soja', 'lait de coco', 'curry', 'colombo', 'nems', 'samoussa', 'nouille chinoise', 'wasabi', 'gingembre', 'épice du monde', 'mexicain', 'asiatique', 'tacos', 'fajitas', 'guacamole', 'houmous'] },
+      { id: 'Fruits', icon: '🍓', keywords: ['pomme', 'banane', 'orange', 'citron', 'poire', 'fraise', 'framboise', 'myrtille', 'raisin', 'clémentine', 'mandarine', 'kiwi', 'mangue', 'ananas', 'melon', 'pastèque', 'pêche', 'nectarine', 'abricot', 'prune', 'cerise', 'fruit'] },
+      { id: 'Légumes', icon: '🥕', keywords: ['tomate', 'carotte', 'salade', 'laitue', 'courgette', 'oignon', 'ail', 'échalote', 'pomme de terre', 'patate', 'avocat', 'concombre', 'poivron', 'champignon', 'haricot', 'brocoli', 'chou', 'chou-fleur', 'poireau', 'navet', 'radis', 'épinard', 'aubergine', 'courge', 'potimarron', 'céleri', 'légume'] },
+      { id: 'Eau', icon: '💧', keywords: ['eau', 'cristaline', 'evian', 'vittel', 'volvic', 'hépar', 'badoit', 'perrier', 'san pellegrino', 'eau gazeuse', 'eau pétillante', 'pack d\'eau'] },
+      { id: 'Viandes', icon: '🥩', keywords: ['poulet', 'steak', 'viande', 'bœuf', 'boeuf', 'porc', 'saucisse', 'merguez', 'chipolata', 'escalope', 'dinde', 'rôti', 'jambon', 'lardon', 'canard', 'veau', 'agneau', 'côtelette', 'haché', 'cordon bleu', 'nuggets'] },
+      { id: 'Poissons', icon: '🐟', keywords: ['poisson', 'saumon', 'cabillaud', 'crevette', 'colin', 'lieu', 'truite', 'bar', 'dorade', 'daurade', 'moules', 'huître', 'coquille saint-jacques', 'surimi', 'saumon fumé', 'pavé de saumon'] },
+      { id: 'Fromage', icon: '🧀', keywords: ['fromage', 'râpé', 'gruyère', 'emmental', 'comté', 'camembert', 'brie', 'chèvre', 'mozzarella', 'parmesan', 'roquefort', 'raclette', 'reblochon', 'cantal', 'feta', 'kiri', 'vache qui rit', 'babybel', 'boursin', 'saint-moret', 'beurre', 'crème fraîche', 'lait', 'oeuf', 'œuf'] },
+      { id: 'Dessert', icon: '🍮', keywords: ['dessert', 'yaourt', 'danette', 'flan', 'mousse au chocolat', 'crème dessert', 'riz au lait', 'semoule au lait', 'tiramisu', 'île flottante', 'petit suisse', 'fromage blanc', 'actimel', 'liégeois', 'panna cotta', 'tarte'] },
+      { id: 'Surgelés', icon: '❄️', keywords: ['surgelé', 'glace', 'frite', 'pizza', 'sorbet', 'bâtonnet', 'cône', 'magnum', 'haricot vert surgelé', 'poêlée', 'poisson pané'] },
       { id: 'Autre', icon: '📦', keywords: [] }
     ];
 
+    const LEGACY_AISLE_MAP = {
+      'Fruits & Légumes': 'Légumes',
+      'Frais & Crèmerie': 'Fromage',
+      'Boucherie & Poisson': 'Viandes',
+      'Boulangerie': 'Pain de mie',
+      'Épicerie': 'Pâtes',
+      'Boissons': 'Eau',
+      'Hygiène & Maison': 'Entretien & Beauté'
+    };
+
+    function normalizeAisle(aisle) {
+      if (!aisle) return 'Autre';
+      if (SHOPPING_AISLES.some(a => a.id === aisle)) return aisle;
+      return LEGACY_AISLE_MAP[aisle] || 'Autre';
+    }
+
     function detectShoppingAisle(itemName) {
-      const lower = itemName.toLowerCase();
+      const lower = itemName.toLowerCase().trim();
       for (const aisle of SHOPPING_AISLES) {
         if (aisle.id === 'Autre') continue;
         if (aisle.keywords.some(kw => lower.includes(kw))) {
@@ -734,6 +753,13 @@
         }
       }
       return 'Autre';
+    }
+
+    function populateShoppingAisleSelect() {
+      const sel = document.getElementById('shopping-aisle-select');
+      if (!sel) return;
+      sel.innerHTML = `<option value="auto">✨ Détection automatique</option>` +
+        SHOPPING_AISLES.map(a => `<option value="${a.id}">${a.icon} ${a.id}</option>`).join('');
     }
 
     const EPHEMERIDE_FR = {
@@ -1376,7 +1402,9 @@
 
       state.notes = Array.isArray(loadedNotes) ? loadedNotes : [];
       state.customCategories = Array.isArray(loadedCats) ? loadedCats : [];
-      state.shoppingItems = Array.isArray(loadedShopping) ? loadedShopping : [];
+      state.shoppingItems = Array.isArray(loadedShopping)
+        ? loadedShopping.map(it => ({ ...it, aisle: normalizeAisle(it.aisle) }))
+        : [];
 
       if (Array.isArray(loadedBdays)) {
         state.birthdays = loadedBdays;
@@ -1436,7 +1464,7 @@
             addedCount++;
           }
         } else {
-          const aisle = chosenAisle === 'auto' ? detectShoppingAisle(formatted) : chosenAisle;
+          const aisle = chosenAisle === 'auto' ? detectShoppingAisle(formatted) : normalizeAisle(chosenAisle);
           state.shoppingItems.unshift({
             id: 'shop-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             name: formatted,
@@ -1786,7 +1814,7 @@
             await persistBirthdays();
           }
           if (Array.isArray(data.shoppingItems)) {
-            state.shoppingItems = data.shoppingItems;
+            state.shoppingItems = data.shoppingItems.map(it => ({ ...it, aisle: normalizeAisle(it.aisle) }));
             await persistShopping();
           }
           await persistNotes();
@@ -2003,7 +2031,7 @@
           </div>`;
       } else {
         const groupedHtml = SHOPPING_AISLES.map(aisleObj => {
-          const itemsInAisle = pending.filter(it => (it.aisle || 'Autre') === aisleObj.id);
+          const itemsInAisle = pending.filter(it => normalizeAisle(it.aisle) === aisleObj.id);
           if (itemsInAisle.length === 0) return '';
 
           const rows = itemsInAisle.map(it => `
@@ -2314,7 +2342,7 @@
           <div class="text-center py-10 px-4 bg-white dark:bg-zinc-900/70 rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-800">
             <span class="material-symbols-rounded text-4xl text-zinc-300 dark:text-zinc-600">edit_note</span>
             <p class="text-sm font-semibold text-zinc-600 dark:text-zinc-300 mt-2">Aucune pensée enregistrée</p>
-            <p class="text-xs text-zinc-400 mt-1">Appuyez sur + ci-dessus pour ajouter une note.</p>
+            <p class="text-xs text-zinc-400 mt-1">Appuyez sur + en bas pour ajouter une note.</p>
           </div>`;
         return;
       }
@@ -2609,6 +2637,8 @@
       document.getElementById('delete-modal').classList.add('hidden');
     }
 
+    const SWIPEABLE_VIEWS = ['dashboard', 'shopping', 'calendar'];
+
     function switchView(view) {
       state.currentView = view;
       const dash = document.getElementById('view-dashboard');
@@ -2642,6 +2672,43 @@
         navCal.className = activeCls;
         renderCalendar();
       }
+    }
+
+    function initHorizontalSwipe() {
+      const swipeArea = document.getElementById('main-swipe-area');
+      if (!swipeArea) return;
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let isTracking = false;
+
+      swipeArea.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        const tag = e.target.tagName;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isTracking = true;
+      }, { passive: true });
+
+      swipeArea.addEventListener('touchend', (e) => {
+        if (!isTracking || e.changedTouches.length !== 1) return;
+        isTracking = false;
+
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+
+        const currentIndex = SWIPEABLE_VIEWS.indexOf(state.currentView);
+        if (currentIndex === -1) return;
+
+        if (dx < 0 && currentIndex < SWIPEABLE_VIEWS.length - 1) {
+          switchView(SWIPEABLE_VIEWS[currentIndex + 1]);
+        } else if (dx > 0 && currentIndex > 0) {
+          switchView(SWIPEABLE_VIEWS[currentIndex - 1]);
+        }
+      }, { passive: true });
     }
 
     function bindEvents() {
@@ -2829,7 +2896,9 @@
       initTheme();
       updateHeaderDate();
       populateFormSelects();
+      populateShoppingAisleSelect();
       bindEvents();
+      initHorizontalSwipe();
       await initLocalStorage();
       fetchJoueWeather(false);
 
