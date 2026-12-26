@@ -649,6 +649,12 @@
         </p>
 
         <div class="space-y-2.5">
+          <button id="btn-export-timestamped" type="button"
+            class="w-full py-3 px-4 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+            <span class="material-symbols-rounded text-[18px]">save_as</span>
+            Sauvegarde horodatée (mespensees)
+          </button>
+
           <button id="btn-export-json" type="button"
             class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
             <span class="material-symbols-rounded text-[18px]">download</span>
@@ -698,6 +704,7 @@
     const STORAGE_BDAYS_KEY = 'mes_pensees_birthdays_v1';
     const STORAGE_SHOPPING_KEY = 'mes_pensees_shopping_v1';
     const STORAGE_WEATHER_KEY = 'mon_app_weather_joue_44440_v1';
+    const DIR_HANDLE_KEY = 'mon_app_backup_dir_handle_v1';
     const IDB_NAME = 'MesPenseesDB';
     const IDB_STORE = 'stateStore';
 
@@ -884,372 +891,78 @@
     }
 
     const EPHEMERIDE_FR = {
-      '01-01': "Jour de l'an • Sainte Marie",
-      '01-02': 'Saint Basile',
-      '01-03': 'Sainte Geneviève',
-      '01-04': 'Saint Odilon',
-      '01-05': 'Saint Édouard',
-      '01-06': 'Épiphanie • Sainte Mélaine',
-      '01-07': 'Saint Raymond',
-      '01-08': 'Saint Lucien',
-      '01-09': 'Sainte Alix',
-      '01-10': 'Saint Guillaume',
-      '01-11': 'Saint Paulin',
-      '01-12': 'Sainte Tatiana',
-      '01-13': 'Sainte Yvette',
-      '01-14': 'Sainte Nina',
-      '01-15': 'Saint Rémi',
-      '01-16': 'Saint Marcel',
-      '01-17': 'Sainte Roseline',
-      '01-18': 'Sainte Prisca',
-      '01-19': 'Saint Marius',
-      '01-20': 'Saint Sébastien',
-      '01-21': 'Sainte Agnès',
-      '01-22': 'Saint Vincent',
-      '01-23': 'Saint Barnard',
-      '01-24': 'Saint François de Sales',
-      '01-25': 'Conversion de Saint Paul',
-      '01-26': 'Sainte Paule',
-      '01-27': 'Sainte Angèle',
-      '01-28': "Saint Thomas d'Aquin",
-      '01-29': 'Saint Gildas',
-      '01-30': 'Sainte Martine',
-      '01-31': 'Sainte Marcelle',
-      '02-01': 'Sainte Ella',
-      '02-02': 'Présentation • Chandeleur',
-      '02-03': 'Saint Blaise',
-      '02-04': 'Sainte Véronique',
-      '02-05': 'Sainte Agathe',
-      '02-06': 'Saint Gaston',
-      '02-07': 'Sainte Eugénie',
-      '02-08': 'Sainte Jacqueline',
-      '02-09': 'Sainte Apolline',
-      '02-10': 'Saint Arnaud',
-      '02-11': 'Notre-Dame de Lourdes',
-      '02-12': 'Saint Félix',
-      '02-13': 'Sainte Béatrice',
-      '02-14': 'Saint Valentin',
-      '02-15': 'Saint Claude',
-      '02-16': 'Sainte Julienne',
-      '02-17': 'Saint Alexis',
-      '02-18': 'Sainte Bernadette',
-      '02-19': 'Saint Gabin',
-      '02-20': 'Sainte Aimée',
-      '02-21': 'Saint Damien',
-      '02-22': 'Sainte Isabelle',
-      '02-23': 'Saint Lazare',
-      '02-24': 'Saint Modeste',
-      '02-25': 'Saint Roméo',
-      '02-26': 'Saint Nestor',
-      '02-27': 'Sainte Honorine',
-      '02-28': 'Saint Romain',
-      '02-29': 'Saint Auguste',
-      '03-01': 'Saint Aubin',
-      '03-02': 'Saint Charles le Bon',
-      '03-03': 'Saint Guénolé',
-      '03-04': 'Saint Casimir',
-      '03-05': 'Sainte Olive',
-      '03-06': 'Sainte Colette',
-      '03-07': 'Sainte Félicité',
-      '03-08': 'Saint Jean de Dieu',
-      '03-09': 'Sainte Françoise',
-      '03-10': 'Saint Vivien',
-      '03-11': 'Sainte Rosine',
-      '03-12': 'Sainte Justine',
-      '03-13': 'Saint Rodrigue',
-      '03-14': 'Sainte Mathilde',
-      '03-15': 'Sainte Louise',
-      '03-16': 'Sainte Bénédicte',
-      '03-17': 'Saint Patrice',
-      '03-18': 'Saint Cyrille',
-      '03-19': 'Saint Joseph',
-      '03-20': 'Saint Herbert • Printemps',
-      '03-21': 'Sainte Clémence',
-      '03-22': 'Sainte Léa',
-      '03-23': 'Saint Victorien',
-      '03-24': 'Sainte Catherine de Suède',
-      '03-25': 'Annonciation • Saint Humbert',
-      '03-26': 'Sainte Larissa',
-      '03-27': 'Saint Habib',
-      '03-28': 'Saint Gontran',
-      '03-29': 'Sainte Gwladys',
-      '03-30': 'Saint Amédée',
-      '03-31': 'Saint Benjamin',
-      '04-01': 'Saint Hugues',
-      '04-02': 'Sainte Sandrine',
-      '04-03': 'Saint Richard',
-      '04-04': 'Saint Isidore',
-      '04-05': 'Sainte Irène',
-      '04-06': 'Saint Marcellin',
-      '04-07': 'Saint Jean-Baptiste de la Salle',
-      '04-08': 'Sainte Julie',
-      '04-09': 'Saint Gautier',
-      '04-10': 'Saint Fulbert',
-      '04-11': 'Saint Stanislas',
-      '04-12': 'Saint Jules',
-      '04-13': 'Sainte Ida',
-      '04-14': 'Saint Maxime',
-      '04-15': 'Saint Paterne',
-      '04-16': 'Saint Benoît-Joseph',
-      '04-17': 'Saint Anicet',
-      '04-18': 'Saint Parfait',
-      '04-19': 'Sainte Emma',
-      '04-20': 'Sainte Odette',
-      '04-21': 'Saint Anselme',
-      '04-22': 'Saint Alexandre',
-      '04-23': 'Saint Georges',
-      '04-24': 'Saint Fidèle',
-      '04-25': 'Saint Marc',
-      '04-26': 'Sainte Alida',
-      '04-27': 'Sainte Zita',
-      '04-28': 'Sainte Valérie',
-      '04-29': 'Sainte Catherine de Sienne',
-      '04-30': 'Saint Robert',
-      '05-01': 'Fête du Travail • Saint Jérémie',
-      '05-02': 'Saint Boris',
-      '05-03': 'Saints Philippe et Jacques',
-      '05-04': 'Saint Sylvain',
-      '05-05': 'Sainte Judith',
-      '05-06': 'Sainte Prudence',
-      '05-07': 'Sainte Gisèle',
-      '05-08': 'Victoire 1945 • Saint Désiré',
-      '05-09': 'Sainte Pacôme',
-      '05-10': 'Sainte Solange',
-      '05-11': 'Sainte Estelle',
-      '05-12': 'Saint Achille',
-      '05-13': 'Sainte Rolande',
-      '05-14': 'Saint Matthias',
-      '05-15': 'Sainte Denise',
-      '05-16': 'Saint Honoré',
-      '05-17': 'Saint Pascal',
-      '05-18': 'Saint Éric',
-      '05-19': 'Saint Yves',
-      '05-20': 'Saint Bernardin',
-      '05-21': 'Saint Constantin',
-      '05-22': 'Saint Émile',
-      '05-23': 'Saint Didier',
-      '05-24': 'Saint Donatien',
-      '05-25': 'Sainte Sophie',
-      '05-26': 'Saint Bérenger',
-      '05-27': 'Saint Augustin',
-      '05-28': 'Saint Germain',
-      '05-29': 'Saint Aymar',
-      '05-30': 'Saint Ferdinand',
-      '05-31': 'Visitation • Sainte Perrine',
-      '06-01': 'Saint Justin',
-      '06-02': 'Sainte Blandine',
-      '06-03': 'Saint Kévin',
-      '06-04': 'Sainte Clotilde',
-      '06-05': 'Saint Igor',
-      '06-06': 'Saint Norbert',
-      '06-07': 'Saint Gilbert',
-      '06-08': 'Saint Médard',
-      '06-09': 'Sainte Diane',
-      '06-10': 'Saint Landry',
-      '06-11': 'Saint Barnabé',
-      '06-12': 'Saint Guy',
-      '06-13': 'Saint Antoine de Padoue',
-      '06-14': 'Saint Élisée',
-      '06-15': 'Sainte Germaine',
-      '06-16': 'Saint Jean-François Régis',
-      '06-17': 'Saint Hervé',
-      '06-18': 'Saint Léonce',
-      '06-19': 'Saint Romuald',
-      '06-20': 'Saint Silvère',
-      '06-21': 'Saint Rodolphe • Été',
-      '06-22': 'Saint Alban',
-      '06-23': 'Sainte Audrey',
-      '06-24': 'Saint Jean-Baptiste',
-      '06-25': 'Saint Prosper',
-      '06-26': 'Saint Anthelme',
-      '06-27': 'Saint Fernand',
-      '06-28': 'Saint Irénée',
-      '06-29': 'Saints Pierre et Paul',
-      '06-30': 'Saint Martial',
-      '07-01': 'Saint Thierry',
-      '07-02': 'Saint Martinien',
-      '07-03': 'Saint Thomas',
-      '07-04': 'Saint Florent',
-      '07-05': 'Saint Antoine',
-      '07-06': 'Sainte Mariette',
-      '07-07': 'Saint Raoul',
-      '07-08': 'Saint Thibault',
-      '07-09': 'Sainte Amandine',
-      '07-10': 'Saint Ulrich',
-      '07-11': 'Saint Benoît',
-      '07-12': 'Saint Olivier',
-      '07-13': 'Saints Henri et Joël',
-      '07-14': 'Fête Nationale • Saint Camille',
-      '07-15': 'Saint Donald',
-      '07-16': 'Notre-Dame du Mont-Carmel',
-      '07-17': 'Sainte Charlotte',
-      '07-18': 'Saint Frédéric',
-      '07-19': 'Saint Arsène',
-      '07-20': 'Sainte Marina',
-      '07-21': 'Saint Victor',
-      '07-22': 'Sainte Marie-Madeleine',
-      '07-23': 'Sainte Brigitte',
-      '07-24': 'Sainte Christine',
-      '07-25': 'Saint Jacques',
-      '07-26': 'Sainte Anne • Saint Joachim',
-      '07-27': 'Sainte Nathalie',
-      '07-28': 'Saint Samson',
-      '07-29': 'Sainte Marthe',
-      '07-30': 'Sainte Juliette',
-      '07-31': 'Saint Ignace de Loyola',
-      '08-01': 'Saint Alphonse',
-      '08-02': 'Saint Julien Eymard',
-      '08-03': 'Sainte Lydie',
-      '08-04': 'Saint Jean-Marie Vianney',
-      '08-05': 'Saint Abel',
-      '08-06': 'Transfiguration • Saint Octavien',
-      '08-07': 'Saint Gaétan',
-      '08-08': 'Saint Dominique',
-      '08-09': 'Saint Amour',
-      '08-10': 'Saint Laurent',
-      '08-11': 'Sainte Claire',
-      '08-12': 'Sainte Clarisse',
-      '08-13': 'Saint Hippolyte',
-      '08-14': 'Saint Évrard',
-      '08-15': 'Assomption • Sainte Marie',
-      '08-16': 'Saint Armel',
-      '08-17': 'Saint Hyacinthe',
-      '08-18': 'Sainte Hélène',
-      '08-19': 'Saint Jean Eudes',
-      '08-20': 'Saint Bernard',
-      '08-21': 'Saint Christophe',
-      '08-22': 'Saint Fabrice',
-      '08-23': 'Sainte Rose de Lima',
-      '08-24': 'Saint Barthélemy',
-      '08-25': 'Saint Louis',
-      '08-26': 'Sainte Natacha',
-      '08-27': 'Sainte Monique',
-      '08-28': 'Saint Augustin',
-      '08-29': 'Sainte Sabine',
-      '08-30': 'Saint Fiacre',
-      '08-31': 'Saint Aristide',
-      '09-01': 'Saint Gilles',
-      '09-02': 'Sainte Ingrid',
-      '09-03': 'Saint Grégoire',
-      '09-04': 'Sainte Rosalie',
-      '09-05': 'Sainte Raïssa',
-      '09-06': 'Saint Bertrand',
-      '09-07': 'Sainte Reine',
-      '09-08': 'Nativité • Saint Adrien',
-      '09-09': 'Saint Alain',
-      '09-10': 'Sainte Inès',
-      '09-11': 'Saint Adelphe',
-      '09-12': 'Saint Apollinaire',
-      '09-13': 'Saint Aimé',
-      '09-14': 'La Sainte-Croix',
-      '09-15': 'Saint Roland',
-      '09-16': 'Sainte Édith',
-      '09-17': 'Saint Renaud',
-      '09-18': 'Sainte Nadège',
-      '09-19': 'Sainte Émilie',
-      '09-20': 'Saint Davy',
-      '09-21': 'Saint Matthieu',
-      '09-22': 'Saint Maurice • Automne',
-      '09-23': 'Saint Constant',
-      '09-24': 'Sainte Thècle',
-      '09-25': 'Saint Hermann',
-      '09-26': 'Saints Côme et Damien',
-      '09-27': 'Saint Vincent de Paul',
-      '09-28': 'Saint Venceslas',
-      '09-29': 'Saints Michel, Gabriel et Raphaël',
-      '09-30': 'Saint Jérôme',
-      '10-01': 'Sainte Thérèse de l’Enfant-Jésus',
-      '10-02': 'Saint Léger',
-      '10-03': 'Saint Gérard',
-      '10-04': "Saint François d'Assise",
-      '10-05': 'Sainte Fleur',
-      '10-06': 'Saint Bruno',
-      '10-07': 'Saint Serge',
-      '10-08': 'Sainte Pélagie',
-      '10-09': 'Saint Denis',
-      '10-10': 'Saint Ghislain',
-      '10-11': 'Saint Firmin',
-      '10-12': 'Saint Wilfried',
-      '10-13': 'Saint Géraud',
-      '10-14': 'Saint Juste',
-      '10-15': 'Sainte Thérèse d’Avila',
-      '10-16': 'Sainte Edwige',
-      '10-17': 'Saint Baudouin',
-      '10-18': 'Saint Luc',
-      '10-19': 'Saint René',
-      '10-20': 'Sainte Adeline',
-      '10-21': 'Sainte Céline',
-      '10-22': 'Sainte Élodie',
-      '10-23': 'Saint Jean de Capistran',
-      '10-24': 'Saint Florentin',
-      '10-25': 'Saint Crépin',
-      '10-26': 'Saint Dimitri',
-      '10-27': 'Sainte Émeline',
-      '10-28': 'Saints Simon et Jude',
-      '10-29': 'Saint Narcisse',
-      '10-30': 'Sainte Bienvenue',
-      '10-31': 'Saint Quentin',
-      '11-01': 'Toussaint',
-      '11-02': 'Défunts',
-      '11-03': 'Saint Hubert',
-      '11-04': 'Saint Charles',
-      '11-05': 'Sainte Sylvie',
-      '11-06': 'Sainte Bertille',
-      '11-07': 'Sainte Carine',
-      '11-08': 'Saint Geoffroy',
-      '11-09': 'Saint Théodore',
-      '11-10': 'Saint Léon',
-      '11-11': 'Armistice 1918 • Saint Martin',
-      '11-12': 'Saint Christian',
-      '11-13': 'Saint Brice',
-      '11-14': 'Saint Sidoine',
-      '11-15': 'Saint Albert',
-      '11-16': 'Sainte Marguerite',
-      '11-17': 'Sainte Élisabeth',
-      '11-18': 'Sainte Aude',
-      '11-19': 'Saint Tanguy',
-      '11-20': 'Saint Edmond',
-      '11-21': 'Présentation de Marie',
-      '11-22': 'Sainte Cécile',
-      '11-23': 'Saint Clément',
-      '11-24': 'Sainte Flora',
-      '11-25': 'Sainte Catherine',
-      '11-26': 'Sainte Delphine',
-      '11-27': 'Saint Séverin',
-      '11-28': 'Saint Jacques de la Marche',
-      '11-29': 'Saint Saturnin',
-      '11-30': 'Saint André',
-      '12-01': 'Sainte Florence',
-      '12-02': 'Sainte Viviane',
-      '12-03': 'Saint François-Xavier',
-      '12-04': 'Sainte Barbara',
-      '12-05': 'Saint Gérald',
-      '12-06': 'Saint Nicolas',
-      '12-07': 'Saint Ambroise',
-      '12-08': 'Immaculée Conception',
-      '12-09': 'Saint Pierre Fourier',
-      '12-10': 'Saint Romaric',
-      '12-11': 'Saint Daniel',
-      '12-12': 'Sainte Jeanne-Françoise de Chantal',
-      '12-13': 'Sainte Lucie',
-      '12-14': 'Sainte Odile',
-      '12-15': 'Sainte Ninon',
-      '12-16': 'Sainte Alice',
-      '12-17': 'Saint Gaël',
-      '12-18': 'Saint Gatien',
-      '12-19': 'Saint Urbain',
-      '12-20': 'Saint Théophile',
-      '12-21': 'Saint Pierre Canisius • Hiver',
-      '12-22': 'Sainte Françoise-Xavière',
-      '12-23': 'Saint Armand',
-      '12-24': 'Sainte Adèle',
-      '12-25': 'Noël',
-      '12-26': 'Saint Étienne',
-      '12-27': 'Saint Jean',
-      '12-28': 'Saints Innocents',
-      '12-29': 'Saint David',
-      '12-30': 'Saint Roger',
-      '12-31': 'Saint Sylvestre'
+      '01-01': "Jour de l'an • Sainte Marie", '01-02': 'Saint Basile', '01-03': 'Sainte Geneviève', '01-04': 'Saint Odilon', '01-05': 'Saint Édouard',
+      '01-06': 'Épiphanie • Sainte Mélaine', '01-07': 'Saint Raymond', '01-08': 'Saint Lucien', '01-09': 'Sainte Alix', '01-10': 'Saint Guillaume',
+      '01-11': 'Saint Paulin', '01-12': 'Sainte Tatiana', '01-13': 'Sainte Yvette', '01-14': 'Sainte Nina', '01-15': 'Saint Rémi',
+      '01-16': 'Saint Marcel', '01-17': 'Sainte Roseline', '01-18': 'Sainte Prisca', '01-19': 'Saint Marius', '01-20': 'Saint Sébastien',
+      '01-21': 'Sainte Agnès', '01-22': 'Saint Vincent', '01-23': 'Saint Barnard', '01-24': 'Saint François de Sales', '01-25': 'Conversion de Saint Paul',
+      '01-26': 'Sainte Paule', '01-27': 'Sainte Angèle', '01-28': "Saint Thomas d'Aquin", '01-29': 'Saint Gildas', '01-30': 'Sainte Martine', '01-31': 'Sainte Marcelle',
+      '02-01': 'Sainte Ella', '02-02': 'Présentation • Chandeleur', '02-03': 'Saint Blaise', '02-04': 'Sainte Véronique', '02-05': 'Sainte Agathe',
+      '02-06': 'Saint Gaston', '02-07': 'Sainte Eugénie', '02-08': 'Sainte Jacqueline', '02-09': 'Sainte Apolline', '02-10': 'Saint Arnaud',
+      '02-11': 'Notre-Dame de Lourdes', '02-12': 'Saint Félix', '02-13': 'Sainte Béatrice', '02-14': 'Saint Valentin', '02-15': 'Saint Claude',
+      '02-16': 'Sainte Julienne', '02-17': 'Saint Alexis', '02-18': 'Sainte Bernadette', '02-19': 'Saint Gabin', '02-20': 'Sainte Aimée',
+      '02-21': 'Saint Damien', '02-22': 'Sainte Isabelle', '02-23': 'Saint Lazare', '02-24': 'Saint Modeste', '02-25': 'Saint Roméo',
+      '02-26': 'Saint Nestor', '02-27': 'Sainte Honorine', '02-28': 'Saint Romain', '02-29': 'Saint Auguste',
+      '03-01': 'Saint Aubin', '03-02': 'Saint Charles le Bon', '03-03': 'Saint Guénolé', '03-04': 'Saint Casimir', '03-05': 'Sainte Olive',
+      '03-06': 'Sainte Colette', '03-07': 'Sainte Félicité', '03-08': 'Saint Jean de Dieu', '03-09': 'Sainte Françoise', '03-10': 'Saint Vivien',
+      '03-11': 'Sainte Rosine', '03-12': 'Sainte Justine', '03-13': 'Saint Rodrigue', '03-14': 'Sainte Mathilde', '03-15': 'Sainte Louise',
+      '03-16': 'Sainte Bénédicte', '03-17': 'Saint Patrice', '03-18': 'Saint Cyrille', '03-19': 'Saint Joseph', '03-20': 'Saint Herbert • Printemps',
+      '03-21': 'Sainte Clémence', '03-22': 'Sainte Léa', '03-23': 'Saint Victorien', '03-24': 'Sainte Catherine de Suède', '03-25': 'Annonciation • Saint Humbert',
+      '03-26': 'Sainte Larissa', '03-27': 'Saint Habib', '03-28': 'Saint Gontran', '03-29': 'Sainte Gwladys', '03-30': 'Saint Amédée', '03-31': 'Saint Benjamin',
+      '04-01': 'Saint Hugues', '04-02': 'Sainte Sandrine', '04-03': 'Saint Richard', '04-04': 'Saint Isidore', '04-05': 'Sainte Irène',
+      '04-06': 'Saint Marcellin', '04-07': 'Saint Jean-Baptiste de la Salle', '04-08': 'Sainte Julie', '04-09': 'Saint Gautier', '04-10': 'Saint Fulbert',
+      '04-11': 'Saint Stanislas', '04-12': 'Saint Jules', '04-13': 'Sainte Ida', '04-14': 'Saint Maxime', '04-15': 'Saint Paterne',
+      '04-16': 'Saint Benoît-Joseph', '04-17': 'Saint Anicet', '04-18': 'Saint Parfait', '04-19': 'Sainte Emma', '04-20': 'Sainte Odette',
+      '04-21': 'Saint Anselme', '04-22': 'Saint Alexandre', '04-23': 'Saint Georges', '04-24': 'Saint Fidèle', '04-25': 'Saint Marc',
+      '04-26': 'Sainte Alida', '04-27': 'Sainte Zita', '04-28': 'Sainte Valérie', '04-29': 'Sainte Catherine de Sienne', '04-30': 'Saint Robert',
+      '05-01': 'Fête du Travail • Saint Jérémie', '05-02': 'Saint Boris', '05-03': 'Saints Philippe et Jacques', '05-04': 'Saint Sylvain', '05-05': 'Sainte Judith',
+      '05-06': 'Sainte Prudence', '05-07': 'Sainte Gisèle', '05-08': 'Victoire 1945 • Saint Désiré', '05-09': 'Sainte Pacôme', '05-10': 'Sainte Solange',
+      '05-11': 'Sainte Estelle', '05-12': 'Saint Achille', '05-13': 'Sainte Rolande', '05-14': 'Saint Matthias', '05-15': 'Sainte Denise',
+      '05-16': 'Saint Honoré', '05-17': 'Saint Pascal', '05-18': 'Saint Éric', '05-19': 'Saint Yves', '05-20': 'Saint Bernardin',
+      '05-21': 'Saint Constantin', '05-22': 'Saint Émile', '05-23': 'Saint Didier', '05-24': 'Saint Donatien', '05-25': 'Sainte Sophie',
+      '05-26': 'Saint Bérenger', '05-27': 'Saint Augustin', '05-28': 'Saint Germain', '05-29': 'Saint Aymar', '05-30': 'Saint Ferdinand', '05-31': 'Visitation • Sainte Perrine',
+      '06-01': 'Saint Justin', '06-02': 'Sainte Blandine', '06-03': 'Saint Kévin', '06-04': 'Sainte Clotilde', '06-05': 'Saint Igor',
+      '06-06': 'Saint Norbert', '06-07': 'Saint Gilbert', '06-08': 'Saint Médard', '06-09': 'Sainte Diane', '06-10': 'Saint Landry',
+      '06-11': 'Saint Barnabé', '06-12': 'Saint Guy', '06-13': 'Saint Antoine de Padoue', '06-14': 'Saint Élisée', '06-15': 'Sainte Germaine',
+      '06-16': 'Saint Jean-François Régis', '06-17': 'Saint Hervé', '06-18': 'Saint Léonce', '06-19': 'Saint Romuald', '06-20': 'Saint Silvère',
+      '06-21': 'Saint Rodolphe • Été', '06-22': 'Saint Alban', '06-23': 'Sainte Audrey', '06-24': 'Saint Jean-Baptiste', '06-25': 'Saint Prosper',
+      '06-26': 'Saint Anthelme', '06-27': 'Saint Fernand', '06-28': 'Saint Irénée', '06-29': 'Saints Pierre et Paul', '06-30': 'Saint Martial',
+      '07-01': 'Saint Thierry', '07-02': 'Saint Martinien', '07-03': 'Saint Thomas', '07-04': 'Saint Florent', '07-05': 'Saint Antoine',
+      '07-06': 'Sainte Mariette', '07-07': 'Saint Raoul', '07-08': 'Saint Thibault', '07-09': 'Sainte Amandine', '07-10': 'Saint Ulrich',
+      '07-11': 'Saint Benoît', '07-12': 'Saint Olivier', '07-13': 'Saints Henri et Joël', '07-14': 'Fête Nationale • Saint Camille', '07-15': 'Saint Donald',
+      '07-16': 'Notre-Dame du Mont-Carmel', '07-17': 'Sainte Charlotte', '07-18': 'Saint Frédéric', '07-19': 'Saint Arsène', '07-20': 'Sainte Marina',
+      '07-21': 'Saint Victor', '07-22': 'Sainte Marie-Madeleine', '07-23': 'Sainte Brigitte', '07-24': 'Sainte Christine', '07-25': 'Saint Jacques',
+      '07-26': 'Sainte Anne • Saint Joachim', '07-27': 'Sainte Nathalie', '07-28': 'Saint Samson', '07-29': 'Sainte Marthe', '07-30': 'Sainte Juliette', '07-31': 'Saint Ignace de Loyola',
+      '08-01': 'Saint Alphonse', '08-02': 'Saint Julien Eymard', '08-03': 'Sainte Lydie', '08-04': 'Saint Jean-Marie Vianney', '08-05': 'Saint Abel',
+      '08-06': 'Transfiguration • Saint Octavien', '08-07': 'Saint Gaétan', '08-08': 'Saint Dominique', '08-09': 'Saint Amour', '08-10': 'Saint Laurent',
+      '08-11': 'Sainte Claire', '08-12': 'Sainte Clarisse', '08-13': 'Saint Hippolyte', '08-14': 'Saint Évrard', '08-15': 'Assomption • Sainte Marie',
+      '08-16': 'Saint Armel', '08-17': 'Saint Hyacinthe', '08-18': 'Sainte Hélène', '08-19': 'Saint Jean Eudes', '08-20': 'Saint Bernard',
+      '08-21': 'Saint Christophe', '08-22': 'Saint Fabrice', '08-23': 'Sainte Rose de Lima', '08-24': 'Saint Barthélemy', '08-25': 'Saint Louis',
+      '08-26': 'Sainte Natacha', '08-27': 'Sainte Monique', '08-28': 'Saint Augustin', '08-29': 'Sainte Sabine', '08-30': 'Saint Fiacre', '08-31': 'Saint Aristide',
+      '09-01': 'Saint Gilles', '09-02': 'Sainte Ingrid', '09-03': 'Saint Grégoire', '09-04': 'Sainte Rosalie', '09-05': 'Sainte Raïssa',
+      '09-06': 'Saint Bertrand', '09-07': 'Sainte Reine', '09-08': 'Nativité • Saint Adrien', '09-09': 'Saint Alain', '09-10': 'Sainte Inès',
+      '09-11': 'Saint Adelphe', '09-12': 'Saint Apollinaire', '09-13': 'Saint Aimé', '09-14': 'La Sainte-Croix', '09-15': 'Saint Roland',
+      '09-16': 'Sainte Édith', '09-17': 'Saint Renaud', '09-18': 'Sainte Nadège', '09-19': 'Sainte Émilie', '09-20': 'Saint Davy',
+      '09-21': 'Saint Matthieu', '09-22': 'Saint Maurice • Automne', '09-23': 'Saint Constant', '09-24': 'Sainte Thècle', '09-25': 'Saint Hermann',
+      '09-26': 'Saints Côme et Damien', '09-27': 'Saint Vincent de Paul', '09-28': 'Saint Venceslas', '09-29': 'Saints Michel, Gabriel et Raphaël', '09-30': 'Saint Jérôme',
+      '10-01': 'Sainte Thérèse de l’Enfant-Jésus', '10-02': 'Saint Léger', '10-03': 'Saint Gérard', '10-04': "Saint François d'Assise", '10-05': 'Sainte Fleur',
+      '10-06': 'Saint Bruno', '10-07': 'Saint Serge', '10-08': 'Sainte Pélagie', '10-09': 'Saint Denis', '10-10': 'Saint Ghislain',
+      '10-11': 'Saint Firmin', '10-12': 'Saint Wilfried', '10-13': 'Saint Géraud', '10-14': 'Saint Juste', '10-15': 'Sainte Thérèse d’Avila',
+      '10-16': 'Sainte Edwige', '10-17': 'Saint Baudouin', '10-18': 'Saint Luc', '10-19': 'Saint René', '10-20': 'Sainte Adeline',
+      '10-21': 'Sainte Céline', '10-22': 'Sainte Élodie', '10-23': 'Saint Jean de Capistran', '10-24': 'Saint Florentin', '10-25': 'Saint Crépin',
+      '10-26': 'Saint Dimitri', '10-27': 'Sainte Émeline', '10-28': 'Saints Simon et Jude', '10-29': 'Saint Narcisse', '10-30': 'Sainte Bienvenue', '10-31': 'Saint Quentin',
+      '11-01': 'Toussaint', '11-02': 'Défunts', '11-03': 'Saint Hubert', '11-04': 'Saint Charles', '11-05': 'Sainte Sylvie',
+      '11-06': 'Sainte Bertille', '11-07': 'Sainte Carine', '11-08': 'Saint Geoffroy', '11-09': 'Saint Théodore', '11-10': 'Saint Léon',
+      '11-11': 'Armistice 1918 • Saint Martin', '11-12': 'Saint Christian', '11-13': 'Saint Brice', '11-14': 'Saint Sidoine', '11-15': 'Saint Albert',
+      '11-16': 'Sainte Marguerite', '11-17': 'Sainte Élisabeth', '11-18': 'Sainte Aude', '11-19': 'Saint Tanguy', '11-20': 'Saint Edmond',
+      '11-21': 'Présentation de Marie', '11-22': 'Sainte Cécile', '11-23': 'Saint Clément', '11-24': 'Sainte Flora', '11-25': 'Sainte Catherine',
+      '11-26': 'Sainte Delphine', '11-27': 'Saint Séverin', '11-28': 'Saint Jacques de la Marche', '11-29': 'Saint Saturnin', '11-30': 'Saint André',
+      '12-01': 'Sainte Florence', '12-02': 'Sainte Viviane', '12-03': 'Saint François-Xavier', '12-04': 'Sainte Barbara', '12-05': 'Saint Gérald',
+      '12-06': 'Saint Nicolas', '12-07': 'Saint Ambroise', '12-08': 'Immaculée Conception', '12-09': 'Saint Pierre Fourier', '12-10': 'Saint Romaric',
+      '12-11': 'Saint Daniel', '12-12': 'Sainte Jeanne-Françoise de Chantal', '12-13': 'Sainte Lucie', '12-14': 'Sainte Odile', '12-15': 'Sainte Ninon',
+      '12-16': 'Sainte Alice', '12-17': 'Saint Gaël', '12-18': 'Saint Gatien', '12-19': 'Saint Urbain', '12-20': 'Saint Théophile',
+      '12-21': 'Saint Pierre Canisius • Hiver', '12-22': 'Sainte Françoise-Xavière', '12-23': 'Saint Armand', '12-24': 'Sainte Adèle', '12-25': 'Noël',
+      '12-26': 'Saint Étienne', '12-27': 'Saint Jean', '12-28': 'Saints Innocents', '12-29': 'Saint David', '12-30': 'Saint Roger', '12-31': 'Saint Sylvestre'
     };
 
     const INITIAL_BIRTHDAYS = [
@@ -1317,11 +1030,7 @@
       }
     };
 
-    const modalCloseTimers = {
-      birthdays: null,
-      filter: null,
-      note: null
-    };
+    const modalCloseTimers = { birthdays: null, filter: null, note: null };
 
     function toDateKey(date) {
       const y = date.getFullYear();
@@ -1331,26 +1040,12 @@
     }
 
     const state = {
-      notes: [],
-      customCategories: [],
-      birthdays: [],
-      shoppingItems: [],
-      weather: null,
-      themeMode: 'auto',
-      currentView: 'dashboard',
-      searchQuery: '',
-      filterNature: '',
-      filterCategory: '',
-      filterTodayOnly: false,
-      calendarDate: new Date(),
-      selectedDateStr: toDateKey(new Date()),
-      editingNoteId: null,
-      targetDateForNewNote: null,
-      pendingDeleteId: null,
-      isRecording: false,
-      isShoppingRecording: false,
-      recognition: null,
-      shoppingRecognition: null
+      notes: [], customCategories: [], birthdays: [], shoppingItems: [], weather: null,
+      themeMode: 'auto', currentView: 'dashboard', searchQuery: '', filterNature: '',
+      filterCategory: '', filterTodayOnly: false, calendarDate: new Date(),
+      selectedDateStr: toDateKey(new Date()), editingNoteId: null,
+      targetDateForNewNote: null, pendingDeleteId: null, isRecording: false,
+      isShoppingRecording: false, recognition: null, shoppingRecognition: null
     };
 
     function renderWeatherBanner() {
@@ -1374,9 +1069,7 @@
       const details = [];
       if (w.apparent != null) details.push(`Ressenti ${Math.round(w.apparent * 10) / 10}°C`);
       if (w.wind != null) details.push(`Vent ${Math.round(w.wind)} km/h`);
-      if (w.maxTemp != null && w.minTemp != null) {
-        details.push(`Min ${Math.round(w.minTemp)}° / Max ${Math.round(w.maxTemp)}°`);
-      }
+      if (w.maxTemp != null && w.minTemp != null) details.push(`Min ${Math.round(w.minTemp)}° / Max ${Math.round(w.maxTemp)}°`);
       subEl.textContent = details.join(' • ') || 'Joué-sur-Erdre (44440)';
     }
 
@@ -1413,21 +1106,13 @@
         const daily = json.daily || {};
 
         const data = {
-          temp: cur.temperature_2m,
-          apparent: cur.apparent_temperature,
-          code: cur.weather_code,
-          wind: cur.wind_speed_10m,
+          temp: cur.temperature_2m, apparent: cur.apparent_temperature, code: cur.weather_code, wind: cur.wind_speed_10m,
           maxTemp: Array.isArray(daily.temperature_2m_max) ? daily.temperature_2m_max[0] : null,
           minTemp: Array.isArray(daily.temperature_2m_min) ? daily.temperature_2m_min[0] : null
         };
 
         state.weather = data;
-        try {
-          localStorage.setItem(STORAGE_WEATHER_KEY, JSON.stringify({
-            fetchedAt: Date.now(),
-            data
-          }));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_WEATHER_KEY, JSON.stringify({ fetchedAt: Date.now(), data })); } catch (e) {}
         renderWeatherBanner();
         if (force) showToast('Météo de Joué-sur-Erdre actualisée');
       } catch (e) {
@@ -1444,9 +1129,7 @@
         const req = indexedDB.open(IDB_NAME, 1);
         req.onupgradeneeded = () => {
           const db = req.result;
-          if (!db.objectStoreNames.contains(IDB_STORE)) {
-            db.createObjectStore(IDB_STORE);
-          }
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
@@ -1462,9 +1145,7 @@
           tx.oncomplete = () => resolve(true);
           tx.onerror = () => reject(tx.error);
         });
-      } catch (e) {
-        return false;
-      }
+      } catch (e) { return false; }
     }
 
     async function readIDB(key) {
@@ -1476,72 +1157,31 @@
           req.onsuccess = () => resolve(req.result ?? null);
           req.onerror = () => resolve(null);
         });
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     async function initLocalStorage() {
-      let loadedNotes = null;
-      let loadedCats = null;
-      let loadedBdays = null;
-      let loadedShopping = null;
-
+      let loadedNotes = null, loadedCats = null, loadedBdays = null, loadedShopping = null;
       try {
-        const rawNotes = localStorage.getItem(STORAGE_NOTES_KEY);
-        if (rawNotes !== null) loadedNotes = JSON.parse(rawNotes);
-        const rawCats = localStorage.getItem(STORAGE_CATS_KEY);
-        if (rawCats !== null) loadedCats = JSON.parse(rawCats);
-        const rawBdays = localStorage.getItem(STORAGE_BDAYS_KEY);
-        if (rawBdays !== null) loadedBdays = JSON.parse(rawBdays);
-        const rawShopping = localStorage.getItem(STORAGE_SHOPPING_KEY);
-        if (rawShopping !== null) loadedShopping = JSON.parse(rawShopping);
+        const rawNotes = localStorage.getItem(STORAGE_NOTES_KEY); if (rawNotes !== null) loadedNotes = JSON.parse(rawNotes);
+        const rawCats = localStorage.getItem(STORAGE_CATS_KEY); if (rawCats !== null) loadedCats = JSON.parse(rawCats);
+        const rawBdays = localStorage.getItem(STORAGE_BDAYS_KEY); if (rawBdays !== null) loadedBdays = JSON.parse(rawBdays);
+        const rawShopping = localStorage.getItem(STORAGE_SHOPPING_KEY); if (rawShopping !== null) loadedShopping = JSON.parse(rawShopping);
       } catch (e) {}
 
-      if (loadedNotes === null) {
-        const idbNotes = await readIDB(STORAGE_NOTES_KEY);
-        if (Array.isArray(idbNotes)) {
-          loadedNotes = idbNotes;
-          try { localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(idbNotes)); } catch (e) {}
-        }
-      }
-      if (loadedCats === null) {
-        const idbCats = await readIDB(STORAGE_CATS_KEY);
-        if (Array.isArray(idbCats)) {
-          loadedCats = idbCats;
-          try { localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(idbCats)); } catch (e) {}
-        }
-      }
-      if (loadedBdays === null) {
-        const idbBdays = await readIDB(STORAGE_BDAYS_KEY);
-        if (Array.isArray(idbBdays)) {
-          loadedBdays = idbBdays;
-          try { localStorage.setItem(STORAGE_BDAYS_KEY, JSON.stringify(idbBdays)); } catch (e) {}
-        }
-      }
-      if (loadedShopping === null) {
-        const idbShopping = await readIDB(STORAGE_SHOPPING_KEY);
-        if (Array.isArray(idbShopping)) {
-          loadedShopping = idbShopping;
-          try { localStorage.setItem(STORAGE_SHOPPING_KEY, JSON.stringify(idbShopping)); } catch (e) {}
-        }
-      }
+      if (loadedNotes === null) { const idb = await readIDB(STORAGE_NOTES_KEY); if (Array.isArray(idb)) { loadedNotes = idb; try { localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(idb)); } catch (e) {} } }
+      if (loadedCats === null) { const idb = await readIDB(STORAGE_CATS_KEY); if (Array.isArray(idb)) { loadedCats = idb; try { localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(idb)); } catch (e) {} } }
+      if (loadedBdays === null) { const idb = await readIDB(STORAGE_BDAYS_KEY); if (Array.isArray(idb)) { loadedBdays = idb; try { localStorage.setItem(STORAGE_BDAYS_KEY, JSON.stringify(idb)); } catch (e) {} } }
+      if (loadedShopping === null) { const idb = await readIDB(STORAGE_SHOPPING_KEY); if (Array.isArray(idb)) { loadedShopping = idb; try { localStorage.setItem(STORAGE_SHOPPING_KEY, JSON.stringify(idb)); } catch (e) {} } }
 
       state.notes = Array.isArray(loadedNotes) ? loadedNotes : [];
       state.customCategories = Array.isArray(loadedCats) ? loadedCats : [];
-      state.shoppingItems = Array.isArray(loadedShopping)
-        ? loadedShopping.map(it => ({ ...it, aisle: normalizeAisle(it.aisle) }))
-        : [];
+      state.shoppingItems = Array.isArray(loadedShopping) ? loadedShopping.map(it => ({ ...it, aisle: normalizeAisle(it.aisle) })) : [];
 
-      if (Array.isArray(loadedBdays)) {
-        state.birthdays = loadedBdays;
-      } else {
-        state.birthdays = [...INITIAL_BIRTHDAYS];
-        await persistBirthdays();
-      }
+      if (Array.isArray(loadedBdays)) state.birthdays = loadedBdays;
+      else { state.birthdays = [...INITIAL_BIRTHDAYS]; await persistBirthdays(); }
 
       state.notes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-
       renderAll();
     }
 
@@ -1554,61 +1194,32 @@
       } catch (err) {}
     }
 
-    async function persistNotes() {
-      flushLocalStorageSync();
-      await writeIDB(STORAGE_NOTES_KEY, state.notes);
-    }
-
-    async function persistBirthdays() {
-      state.birthdays.sort((a, b) => a.md.localeCompare(b.md) || a.name.localeCompare(b.name, 'fr'));
-      flushLocalStorageSync();
-      await writeIDB(STORAGE_BDAYS_KEY, state.birthdays);
-    }
-
-    async function persistShopping() {
-      flushLocalStorageSync();
-      await writeIDB(STORAGE_SHOPPING_KEY, state.shoppingItems);
-    }
+    async function persistNotes() { flushLocalStorageSync(); await writeIDB(STORAGE_NOTES_KEY, state.notes); }
+    async function persistBirthdays() { state.birthdays.sort((a, b) => a.md.localeCompare(b.md) || a.name.localeCompare(b.name, 'fr')); flushLocalStorageSync(); await writeIDB(STORAGE_BDAYS_KEY, state.birthdays); }
+    async function persistShopping() { flushLocalStorageSync(); await writeIDB(STORAGE_SHOPPING_KEY, state.shoppingItems); }
 
     async function addShoppingItemsFromText(rawText, chosenAisle = 'auto', silent = false) {
-      const parts = rawText
-        .split(/[,;\n]+/)
-        .map(s => s.trim())
-        .filter(Boolean);
-
+      const parts = rawText.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
       if (parts.length === 0) return 0;
-
       let addedCount = 0;
       parts.forEach(part => {
         const formatted = part.charAt(0).toUpperCase() + part.slice(1);
-        const existing = state.shoppingItems.find(
-          it => it.name.toLowerCase() === formatted.toLowerCase()
-        );
+        const existing = state.shoppingItems.find(it => it.name.toLowerCase() === formatted.toLowerCase());
         if (existing) {
-          if (existing.checked) {
-            existing.checked = false;
-            existing.createdAt = new Date().toISOString();
-            addedCount++;
-          }
+          if (existing.checked) { existing.checked = false; existing.createdAt = new Date().toISOString(); addedCount++; }
         } else {
           const classified = classifyShoppingItem(formatted);
           const aisle = chosenAisle === 'auto' ? classified.aisle : normalizeAisle(chosenAisle);
           state.shoppingItems.unshift({
             id: 'shop-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-            name: formatted,
-            aisle,
-            subOrder: classified.subOrder,
-            subLabel: classified.subLabel,
-            checked: false,
-            createdAt: new Date().toISOString()
+            name: formatted, aisle, subOrder: classified.subOrder, subLabel: classified.subLabel,
+            checked: false, createdAt: new Date().toISOString()
           });
           addedCount++;
         }
       });
-
       await persistShopping();
       renderShopping();
-
       if (!silent) {
         if (addedCount > 1) showToast(`${addedCount} articles ajoutés aux courses`);
         else if (addedCount === 1) showToast(`« ${parts[0]} » ajouté aux courses`);
@@ -1634,29 +1245,16 @@
     async function clearCheckedShoppingItems() {
       const before = state.shoppingItems.length;
       state.shoppingItems = state.shoppingItems.filter(it => !it.checked);
-      if (state.shoppingItems.length !== before) {
-        await persistShopping();
-        renderShopping();
-        showToast('Panier vidé');
-      }
+      if (state.shoppingItems.length !== before) { await persistShopping(); renderShopping(); showToast('Panier vidé'); }
     }
 
     function startShoppingVoice() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        showToast('Utilisez le micro du clavier');
-        return;
-      }
-
-      if (state.isShoppingRecording && state.shoppingRecognition) {
-        try { state.shoppingRecognition.stop(); } catch (e) {}
-        return;
-      }
+      if (!SpeechRecognition) { showToast('Utilisez le micro du clavier'); return; }
+      if (state.isShoppingRecording && state.shoppingRecognition) { try { state.shoppingRecognition.stop(); } catch (e) {} return; }
 
       const rec = new SpeechRecognition();
-      rec.lang = 'fr-FR';
-      rec.continuous = false;
-      rec.interimResults = false;
+      rec.lang = 'fr-FR'; rec.continuous = false; rec.interimResults = false;
       state.shoppingRecognition = rec;
 
       const btn = document.getElementById('btn-shopping-voice');
@@ -1667,10 +1265,8 @@
         state.isShoppingRecording = true;
         btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
         btn.classList.add('bg-orange-600', 'animate-pulse');
-        icon.textContent = 'stop';
-        label.textContent = 'Écoute...';
+        icon.textContent = 'stop'; label.textContent = 'Écoute...';
       };
-
       rec.onresult = async (event) => {
         const transcript = event.results[0]?.[0]?.transcript || '';
         if (transcript.trim()) {
@@ -1678,48 +1274,30 @@
           await addShoppingItemsFromText(transcript, aisle);
         }
       };
-
-      rec.onerror = () => {
-        showToast('Dictée interrompue');
-      };
-
+      rec.onerror = () => showToast('Dictée interrompue');
       rec.onend = () => {
         state.isShoppingRecording = false;
         btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
         btn.classList.remove('bg-orange-600', 'animate-pulse');
-        icon.textContent = 'mic';
-        label.textContent = 'Dicter';
+        icon.textContent = 'mic'; label.textContent = 'Dicter';
       };
-
       try { rec.start(); } catch (e) {}
     }
 
     async function addBirthday(name, dateStr) {
       const cleanName = name.trim();
       if (!cleanName || !dateStr || dateStr.length < 10) return false;
-      const md = dateStr.slice(5, 10);
-      const newEntry = {
-        id: 'bday-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-        md,
-        name: cleanName
-      };
-      state.birthdays.push(newEntry);
-      await persistBirthdays();
-      renderAll();
-      if (!document.getElementById('birthdays-modal-backdrop').classList.contains('hidden')) {
-        renderBirthdaysManageList();
-      }
+      state.birthdays.push({ id: 'bday-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), md: dateStr.slice(5, 10), name: cleanName });
+      await persistBirthdays(); renderAll();
+      if (!document.getElementById('birthdays-modal-backdrop').classList.contains('hidden')) renderBirthdaysManageList();
       showToast(`Anniversaire de ${cleanName} ajouté`);
       return true;
     }
 
     async function removeBirthday(id) {
       state.birthdays = state.birthdays.filter(b => b.id !== id);
-      await persistBirthdays();
-      renderAll();
-      if (!document.getElementById('birthdays-modal-backdrop').classList.contains('hidden')) {
-        renderBirthdaysManageList();
-      }
+      await persistBirthdays(); renderAll();
+      if (!document.getElementById('birthdays-modal-backdrop').classList.contains('hidden')) renderBirthdaysManageList();
       showToast('Anniversaire supprimé');
     }
 
@@ -1731,31 +1309,23 @@
         state.notes.unshift({ id: 'local-' + Date.now(), ...noteData });
       }
       state.notes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-      await persistNotes();
-      renderAll();
+      await persistNotes(); renderAll();
     }
 
     async function deleteNoteFromStore(id) {
       state.notes = state.notes.filter(n => n.id !== id);
-      await persistNotes();
-      renderAll();
+      await persistNotes(); renderAll();
     }
 
     async function addCustomCategory(catName, silent = false) {
       const clean = catName.trim();
       if (!clean) return false;
       const existing = getAllCategories().find(c => c.toLowerCase() === clean.toLowerCase());
-      if (existing) {
-        populateFormSelects(existing);
-        if (!silent) showToast('Cette catégorie existe déjà');
-        return existing;
-      }
+      if (existing) { populateFormSelects(existing); if (!silent) showToast('Cette catégorie existe déjà'); return existing; }
       const formatted = clean.charAt(0).toUpperCase() + clean.slice(1);
       state.customCategories = [...state.customCategories, formatted];
-      flushLocalStorageSync();
-      await writeIDB(STORAGE_CATS_KEY, state.customCategories);
-      populateFormSelects(formatted);
-      renderFilters();
+      flushLocalStorageSync(); await writeIDB(STORAGE_CATS_KEY, state.customCategories);
+      populateFormSelects(formatted); renderFilters();
       if (!silent) showToast(`Catégorie « ${formatted} » ajoutée`);
       return formatted;
     }
@@ -1765,14 +1335,10 @@
     function applyTheme(mode, notify = false) {
       state.themeMode = mode;
       try { localStorage.setItem(STORAGE_THEME_KEY, mode); } catch (e) {}
-
-      const html = document.documentElement;
       const isDark = mode === 'dark' || (mode === 'auto' && systemDarkQuery.matches);
-      html.classList.toggle('dark', isDark);
-
+      document.documentElement.classList.toggle('dark', isDark);
       const metaTheme = document.getElementById('meta-theme-color');
       if (metaTheme) metaTheme.setAttribute('content', isDark ? '#09090B' : '#FAFAFA');
-
       const icon = document.getElementById('theme-icon');
       const labels = {
         auto: { icon: 'brightness_auto', toast: 'Thème : Automatique (système)' },
@@ -1791,73 +1357,43 @@
 
     function initTheme() {
       let savedMode = 'auto';
-      try {
-        const stored = localStorage.getItem(STORAGE_THEME_KEY);
-        if (['auto', 'light', 'dark'].includes(stored)) savedMode = stored;
-      } catch (e) {}
+      try { const stored = localStorage.getItem(STORAGE_THEME_KEY); if (['auto', 'light', 'dark'].includes(stored)) savedMode = stored; } catch (e) {}
       applyTheme(savedMode, false);
-      systemDarkQuery.addEventListener?.('change', () => {
-        if (state.themeMode === 'auto') applyTheme('auto', false);
-      });
+      systemDarkQuery.addEventListener?.('change', () => { if (state.themeMode === 'auto') applyTheme('auto', false); });
     }
 
-    function lockPortraitOrientation() {
-      screen.orientation?.lock?.('portrait').catch(() => {});
-    }
+    function lockPortraitOrientation() { screen.orientation?.lock?.('portrait').catch(() => {}); }
 
     function toMonthDayKey(dateOrDateKey) {
-      if (typeof dateOrDateKey === 'string') {
-        return dateOrDateKey.slice(5, 10);
-      }
-      const m = String(dateOrDateKey.getMonth() + 1).padStart(2, '0');
-      const d = String(dateOrDateKey.getDate()).padStart(2, '0');
-      return `${m}-${d}`;
+      if (typeof dateOrDateKey === 'string') return dateOrDateKey.slice(5, 10);
+      return `${String(dateOrDateKey.getMonth() + 1).padStart(2, '0')}-${String(dateOrDateKey.getDate()).padStart(2, '0')}`;
     }
 
-    function getEphemerideForKey(dateOrDateKey) {
-      const md = toMonthDayKey(dateOrDateKey);
-      return EPHEMERIDE_FR[md] || 'Bonne journée';
-    }
-
-    function getBirthdaysForMonthDay(md) {
-      return state.birthdays.filter(b => b.md === md);
-    }
+    function getEphemerideForKey(dateOrDateKey) { return EPHEMERIDE_FR[toMonthDayKey(dateOrDateKey)] || 'Bonne journée'; }
+    function getBirthdaysForMonthDay(md) { return state.birthdays.filter(b => b.md === md); }
 
     function getUpcomingBirthdays(daysAhead = 15) {
       const now = new Date();
       const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const results = [];
-
       state.birthdays.forEach(b => {
         const [m, d] = b.md.split('-').map(Number);
         let candidate = new Date(startOfToday.getFullYear(), m - 1, d);
-        if (candidate < startOfToday) {
-          candidate = new Date(startOfToday.getFullYear() + 1, m - 1, d);
-        }
+        if (candidate < startOfToday) candidate = new Date(startOfToday.getFullYear() + 1, m - 1, d);
         const diffDays = Math.round((candidate - startOfToday) / (1000 * 60 * 60 * 24));
         if (diffDays >= 0 && diffDays <= daysAhead) {
-          results.push({
-            ...b,
-            diffDays,
-            formattedDay: `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`,
-            targetDateKey: toDateKey(candidate)
-          });
+          results.push({ ...b, diffDays, formattedDay: `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`, targetDateKey: toDateKey(candidate) });
         }
       });
-
-      results.sort((a, b) => a.diffDays - b.diffDays || a.name.localeCompare(b.name, 'fr'));
-      return results;
+      return results.sort((a, b) => a.diffDays - b.diffDays || a.name.localeCompare(b.name, 'fr'));
     }
 
     function formatMonthDayFr(md) {
       const [m, d] = md.split('-').map(Number);
-      const fakeDate = new Date(2024, m - 1, d);
-      return fakeDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+      return new Date(2024, m - 1, d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
     }
 
-    function toTimeInputString(date) {
-      return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
-    }
+    function toTimeInputString(date) { return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`; }
 
     function buildDateFromInputs(dateStr, timeStr) {
       const [y, m, d] = dateStr.split('-').map(Number);
@@ -1868,9 +1404,7 @@
     function updateHeaderDate() {
       const el = document.getElementById('header-today-date');
       if (!el) return;
-      const formatted = new Date().toLocaleDateString('fr-FR', {
-        weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
-      });
+      const formatted = new Date().toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
       el.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
     }
 
@@ -1887,13 +1421,8 @@
       return str.charAt(0).toUpperCase() + str.slice(1);
     }
 
-    function getAllCategories() {
-      return [...DEFAULT_CATEGORIES, ...state.customCategories];
-    }
-
-    function getNatureStyle(natureId) {
-      return NATURES.find(n => n.id === natureId) || NATURES[0];
-    }
+    function getAllCategories() { return [...DEFAULT_CATEGORIES, ...state.customCategories]; }
+    function getNatureStyle(natureId) { return NATURES.find(n => n.id === natureId) || NATURES[0]; }
 
     let toastTimer = null;
     function showToast(msg) {
@@ -1908,25 +1437,80 @@
       }, 2800);
     }
 
-    function exportDataJSON() {
-      const payload = {
+    function buildTimestampedFilename() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const datePart = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const timePart = `${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`;
+      return `mon-app-${datePart}_${timePart}.json`;
+    }
+
+    function buildBackupPayloadJSON() {
+      return JSON.stringify({
         app: 'MonApp',
         exportedAt: new Date().toISOString(),
         notes: state.notes,
         customCategories: state.customCategories,
         birthdays: state.birthdays,
         shoppingItems: state.shoppingItems
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      }, null, 2);
+    }
+
+    function triggerDownloadJSON(filename, jsonString) {
+      const blob = new Blob([jsonString], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `mon-app-${toDateKey(new Date())}.json`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+    }
+
+    function exportDataJSON() {
+      const filename = `mon-app-${toDateKey(new Date())}.json`;
+      triggerDownloadJSON(filename, buildBackupPayloadJSON());
       showToast('Sauvegarde téléchargée');
+    }
+
+    async function exportTimestampedToFolder() {
+      const filename = buildTimestampedFilename();
+      const jsonString = buildBackupPayloadJSON();
+
+      if (!('showDirectoryPicker' in window)) {
+        triggerDownloadJSON(filename, jsonString);
+        showToast(`Sauvegarde téléchargée : ${filename}`);
+        return;
+      }
+
+      try {
+        let dirHandle = await readIDB(DIR_HANDLE_KEY);
+
+        if (dirHandle) {
+          const perm = await dirHandle.queryPermission({ mode: 'readwrite' });
+          if (perm !== 'granted') {
+            const req = await dirHandle.requestPermission({ mode: 'readwrite' });
+            if (req !== 'granted') dirHandle = null;
+          }
+        }
+
+        if (!dirHandle) {
+          dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+          await writeIDB(DIR_HANDLE_KEY, dirHandle);
+        }
+
+        const fileHandle = await dirHandle.getFileHandle(filename, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(jsonString);
+        await writable.close();
+
+        showToast(`Enregistré dans ${dirHandle.name} : ${filename}`);
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        triggerDownloadJSON(filename, jsonString);
+        showToast(`Repli téléchargement : ${filename}`);
+      }
     }
 
     function importDataJSON(file) {
@@ -1936,26 +1520,13 @@
           const data = JSON.parse(e.target.result);
           if (!Array.isArray(data.notes)) throw new Error('Format invalide');
           state.notes = data.notes;
-          if (Array.isArray(data.customCategories)) {
-            state.customCategories = data.customCategories;
-            flushLocalStorageSync();
-            await writeIDB(STORAGE_CATS_KEY, state.customCategories);
-          }
-          if (Array.isArray(data.birthdays)) {
-            state.birthdays = data.birthdays;
-            await persistBirthdays();
-          }
-          if (Array.isArray(data.shoppingItems)) {
-            state.shoppingItems = data.shoppingItems.map(it => ({ ...it, aisle: normalizeAisle(it.aisle) }));
-            await persistShopping();
-          }
-          await persistNotes();
-          renderAll();
+          if (Array.isArray(data.customCategories)) { state.customCategories = data.customCategories; flushLocalStorageSync(); await writeIDB(STORAGE_CATS_KEY, state.customCategories); }
+          if (Array.isArray(data.birthdays)) { state.birthdays = data.birthdays; await persistBirthdays(); }
+          if (Array.isArray(data.shoppingItems)) { state.shoppingItems = data.shoppingItems.map(it => ({ ...it, aisle: normalizeAisle(it.aisle) })); await persistShopping(); }
+          await persistNotes(); renderAll();
           document.getElementById('backup-modal').classList.add('hidden');
           showToast(`${state.notes.length} pensée(s) restaurée(s)`);
-        } catch (err) {
-          showToast('Fichier de sauvegarde invalide');
-        }
+        } catch (err) { showToast('Fichier de sauvegarde invalide'); }
       };
       reader.readAsText(file);
     }
@@ -1971,16 +1542,9 @@
       if (catMatch) {
         const spokenCat = catMatch[1].trim();
         const existing = getAllCategories().find(c => c.toLowerCase() === spokenCat.toLowerCase());
-        if (existing) {
-          detectedCategory = existing;
-          catSel.value = existing;
-        } else if (isFinal) {
-          const created = await addCustomCategory(spokenCat, true);
-          if (created) detectedCategory = created;
-        }
-        if (isFinal) {
-          cleanedText = cleanedText.slice(0, catMatch.index).trim();
-        }
+        if (existing) { detectedCategory = existing; catSel.value = existing; }
+        else if (isFinal) { const created = await addCustomCategory(spokenCat, true); if (created) detectedCategory = created; }
+        if (isFinal) cleanedText = cleanedText.slice(0, catMatch.index).trim();
       }
 
       const natMatch = cleanedText.match(/(?:,|\s|^)nature\s+([a-zàâäéèêëîïôöùûüç\s-]{2,20})(?=\s+cat[ée]gorie|$)/i);
@@ -1988,66 +1552,42 @@
         const spokenNat = natMatch[1].trim();
         const matchedNat = NATURES.find(n => n.id.toLowerCase() === spokenNat.toLowerCase());
         if (matchedNat) {
-          detectedNature = matchedNat.id;
-          natureSel.value = matchedNat.id;
-          natureSel.dataset.userPicked = 'true';
-          if (isFinal) {
-            cleanedText = cleanedText.replace(natMatch[0], '').trim();
-          }
+          detectedNature = matchedNat.id; natureSel.value = matchedNat.id; natureSel.dataset.userPicked = 'true';
+          if (isFinal) cleanedText = cleanedText.replace(natMatch[0], '').trim();
         }
       }
 
       if (!detectedNature && natureSel.dataset.userPicked !== 'true') {
         const lower = cleanedText.toLowerCase();
         for (const [nature, words] of Object.entries(KEYWORD_RULES.nature)) {
-          if (words.some(w => lower.includes(w))) {
-            detectedNature = nature;
-            natureSel.value = nature;
-            break;
-          }
+          if (words.some(w => lower.includes(w))) { detectedNature = nature; natureSel.value = nature; break; }
         }
       }
 
       if (detectedNature || detectedCategory) {
-        const badge = document.getElementById('auto-detect-badge');
-        const txt = document.getElementById('auto-detect-text');
         const parts = [];
         if (detectedNature) parts.push(`Nature : ${detectedNature}`);
         if (detectedCategory) parts.push(`Catégorie : ${detectedCategory}`);
-        txt.textContent = `Nature & catégorie : ${parts.join(' • ')}`;
-        badge.classList.remove('hidden');
+        document.getElementById('auto-detect-text').textContent = `Nature & catégorie : ${parts.join(' • ')}`;
+        document.getElementById('auto-detect-badge').classList.remove('hidden');
       }
-
       return cleanedText;
     }
 
     function initSpeechRecognition() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) return null;
-
       const rec = new SpeechRecognition();
-      rec.lang = 'fr-FR';
-      rec.continuous = false;
-      rec.interimResults = true;
-
+      rec.lang = 'fr-FR'; rec.continuous = false; rec.interimResults = true;
       let baseText = '';
 
-      rec.onstart = () => {
-        state.isRecording = true;
-        baseText = document.getElementById('input-detail').value.trim();
-        updateVoiceUI(true);
-      };
-
+      rec.onstart = () => { state.isRecording = true; baseText = document.getElementById('input-detail').value.trim(); updateVoiceUI(true); };
       rec.onresult = async (event) => {
-        let finalTranscript = '';
-        let interimTranscript = '';
+        let finalTranscript = '', interimTranscript = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
           const transcript = event.results[i][0].transcript;
-          if (event.results[i].isFinal) {
-            finalTranscript += transcript;
-          } else {
-            interimTranscript += transcript;
-          }
+          if (event.results[i].isFinal) finalTranscript += transcript;
+          else interimTranscript += transcript;
         }
         const combined = [baseText, finalTranscript, interimTranscript].filter(Boolean).join(' ').trim();
         const isFinal = Boolean(finalTranscript);
@@ -2055,45 +1595,27 @@
         if (isFinal) baseText = processed;
         document.getElementById('input-detail').value = processed;
       };
-
       rec.onerror = (event) => {
         stopRecording();
-        const hint = document.getElementById('voice-hint-text');
-        if (event.error === 'not-allowed') {
-          hint.textContent = 'Appuyez sur le micro ci-contre pour parler';
-        } else {
-          hint.textContent = 'Dictée prête — appuyez sur le micro';
-        }
+        document.getElementById('voice-hint-text').textContent = event.error === 'not-allowed' ? 'Appuyez sur le micro ci-contre pour parler' : 'Dictée prête — appuyez sur le micro';
       };
-
-      rec.onend = () => {
-        state.isRecording = false;
-        updateVoiceUI(false);
-      };
-
+      rec.onend = () => { state.isRecording = false; updateVoiceUI(false); };
       return rec;
     }
 
     function startRecording() {
-      if (!state.recognition) {
-        state.recognition = initSpeechRecognition();
-      }
+      if (!state.recognition) state.recognition = initSpeechRecognition();
       if (!state.recognition) {
         document.getElementById('voice-status-text').textContent = 'Dictée non supportée';
         document.getElementById('voice-hint-text').textContent = 'Utilisez le micro du clavier';
         return;
       }
-      try {
-        state.recognition.start();
-      } catch (e) {}
+      try { state.recognition.start(); } catch (e) {}
     }
 
     function stopRecording() {
-      if (state.recognition && state.isRecording) {
-        try { state.recognition.stop(); } catch (e) {}
-      }
-      state.isRecording = false;
-      updateVoiceUI(false);
+      if (state.recognition && state.isRecording) { try { state.recognition.stop(); } catch (e) {} }
+      state.isRecording = false; updateVoiceUI(false);
     }
 
     function updateVoiceUI(active) {
@@ -2102,23 +1624,14 @@
       const status = document.getElementById('voice-status-text');
       const hint = document.getElementById('voice-hint-text');
       const waves = document.getElementById('voice-waves');
-
       if (active) {
-        btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
-        btn.classList.add('bg-orange-600', 'hover:bg-orange-500', 'animate-pulse');
-        icon.textContent = 'stop';
-        status.textContent = 'Écoute en cours...';
-        hint.textContent = 'Dictez votre pensée + « catégorie ... »';
-        waves.classList.remove('hidden');
-        waves.classList.add('flex');
+        btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500'); btn.classList.add('bg-orange-600', 'hover:bg-orange-500', 'animate-pulse');
+        icon.textContent = 'stop'; status.textContent = 'Écoute en cours...'; hint.textContent = 'Dictez votre pensée + « catégorie ... »';
+        waves.classList.remove('hidden'); waves.classList.add('flex');
       } else {
-        btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
-        btn.classList.remove('bg-orange-600', 'hover:bg-orange-500', 'animate-pulse');
-        icon.textContent = 'mic';
-        status.textContent = 'Dictée vocale prête';
-        hint.textContent = 'Appuyez sur le micro pour parler';
-        waves.classList.add('hidden');
-        waves.classList.remove('flex');
+        btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500'); btn.classList.remove('bg-orange-600', 'hover:bg-orange-500', 'animate-pulse');
+        icon.textContent = 'mic'; status.textContent = 'Dictée vocale prête'; hint.textContent = 'Appuyez sur le micro pour parler';
+        waves.classList.add('hidden'); waves.classList.remove('flex');
       }
     }
 
@@ -2139,151 +1652,104 @@
       const checkedTitleEl = document.getElementById('shopping-checked-title');
       const subtitleEl = document.getElementById('shopping-subtitle');
       const navBadgeEl = document.getElementById('shopping-nav-badge');
-
       if (!pendingListEl) return;
 
       const pending = state.shoppingItems.filter(it => !it.checked);
       const checked = state.shoppingItems.filter(it => it.checked);
-
       subtitleEl.textContent = `${pending.length} article${pending.length > 1 ? 's' : ''} à acheter • trié par sens de visite`;
 
-      if (pending.length > 0) {
-        navBadgeEl.textContent = pending.length > 99 ? '99+' : String(pending.length);
-        navBadgeEl.classList.remove('hidden');
-      } else {
-        navBadgeEl.classList.add('hidden');
-      }
+      if (pending.length > 0) { navBadgeEl.textContent = pending.length > 99 ? '99+' : String(pending.length); navBadgeEl.classList.remove('hidden'); }
+      else navBadgeEl.classList.add('hidden');
 
       if (pending.length === 0) {
-        pendingListEl.innerHTML = `
-          <div class="text-center py-9 px-4 bg-white dark:bg-zinc-900/70 rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-800">
-            <span class="material-symbols-rounded text-4xl text-zinc-300 dark:text-zinc-600">shopping_bag</span>
-            <p class="text-sm font-semibold text-zinc-600 dark:text-zinc-300 mt-2">Liste de courses vide</p>
-            <p class="text-xs text-zinc-400 mt-1">Ajoutez vos articles ci-dessus ou dictez-les à voix haute.</p>
-          </div>`;
+        pendingListEl.innerHTML = `<div class="text-center py-9 px-4 bg-white dark:bg-zinc-900/70 rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-800">
+          <span class="material-symbols-rounded text-4xl text-zinc-300 dark:text-zinc-600">shopping_bag</span>
+          <p class="text-sm font-semibold text-zinc-600 dark:text-zinc-300 mt-2">Liste de courses vide</p>
+          <p class="text-xs text-zinc-400 mt-1">Ajoutez vos articles ci-dessus ou dictez-les à voix haute.</p>
+        </div>`;
       } else {
-        const groupedHtml = SHOPPING_AISLES.map(themeObj => {
+        pendingListEl.innerHTML = SHOPPING_AISLES.map(themeObj => {
           const itemsInTheme = pending
             .filter(it => normalizeAisle(it.aisle) === themeObj.id)
             .map(it => ({ item: it, pos: getItemVisitPosition(it) }))
             .sort((a, b) => a.pos.subOrder - b.pos.subOrder || a.item.name.localeCompare(b.item.name, 'fr'));
-
           if (itemsInTheme.length === 0) return '';
-
           const rows = itemsInTheme.map(({ item: it, pos }) => {
-            const subBadge = pos.subLabel
-              ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">${escapeHTML(pos.subLabel)}</span>`
-              : '';
-            return `
-              <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-2xs transition">
-                <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left py-0.5 active:scale-[0.99]">
-                  <span class="w-5 h-5 rounded-lg border-2 border-emerald-500/70 flex items-center justify-center shrink-0"></span>
-                  <span class="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">${escapeHTML(it.name)}</span>
+            const subBadge = pos.subLabel ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">${escapeHTML(pos.subLabel)}</span>` : '';
+            return `<div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-2xs transition">
+              <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left py-0.5 active:scale-[0.99]">
+                <span class="w-5 h-5 rounded-lg border-2 border-emerald-500/70 flex items-center justify-center shrink-0"></span>
+                <span class="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">${escapeHTML(it.name)}</span>
+              </button>
+              <div class="flex items-center gap-1.5 shrink-0">${subBadge}
+                <button type="button" data-del-shop="${it.id}" aria-label="Supprimer l'article" class="p-1.5 rounded-lg text-zinc-400 hover:text-orange-600 hover:bg-orange-500/10 transition shrink-0">
+                  <span class="material-symbols-rounded text-[17px]">close</span>
                 </button>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  ${subBadge}
-                  <button type="button" data-del-shop="${it.id}" aria-label="Supprimer l'article"
-                    class="p-1.5 rounded-lg text-zinc-400 hover:text-orange-600 hover:bg-orange-500/10 transition shrink-0">
-                    <span class="material-symbols-rounded text-[17px]">close</span>
-                  </button>
-                </div>
               </div>
-            `;
+            </div>`;
           }).join('');
-
-          return `
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between px-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300">
-                  ${themeObj.icon} ${themeObj.id}
-                </span>
-                <span class="text-[10px] font-semibold text-zinc-400">${itemsInTheme.length}</span>
-              </div>
-              <div class="space-y-1.5">${rows}</div>
+          return `<div class="space-y-1.5">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300">${themeObj.icon} ${themeObj.id}</span>
+              <span class="text-[10px] font-semibold text-zinc-400">${itemsInTheme.length}</span>
             </div>
-          `;
+            <div class="space-y-1.5">${rows}</div>
+          </div>`;
         }).join('');
-
-        pendingListEl.innerHTML = groupedHtml;
       }
 
       if (checked.length > 0) {
         checkedWrapperEl.classList.remove('hidden');
         checkedTitleEl.textContent = `Dans le panier (${checked.length})`;
-        checkedListEl.innerHTML = checked.map(it => `
-          <div class="flex items-center justify-between gap-2.5 px-3.5 py-2 rounded-2xl bg-zinc-100/80 dark:bg-zinc-900/50 border border-zinc-200/60 dark:border-zinc-800/60 opacity-75">
-            <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left py-0.5">
-              <span class="w-5 h-5 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                <span class="material-symbols-rounded text-[15px]">check</span>
-              </span>
-              <span class="text-sm text-zinc-500 dark:text-zinc-400 line-through truncate">${escapeHTML(it.name)}</span>
-            </button>
-            <button type="button" data-del-shop="${it.id}" aria-label="Supprimer l'article"
-              class="p-1 rounded-lg text-zinc-400 hover:text-orange-600 transition shrink-0">
-              <span class="material-symbols-rounded text-[16px]">close</span>
-            </button>
-          </div>
-        `).join('');
-      } else {
-        checkedWrapperEl.classList.add('hidden');
-        checkedListEl.innerHTML = '';
-      }
+        checkedListEl.innerHTML = checked.map(it => `<div class="flex items-center justify-between gap-2.5 px-3.5 py-2 rounded-2xl bg-zinc-100/80 dark:bg-zinc-900/50 border border-zinc-200/60 dark:border-zinc-800/60 opacity-75">
+          <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left py-0.5">
+            <span class="w-5 h-5 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[15px]">check</span>
+            </span>
+            <span class="text-sm text-zinc-500 dark:text-zinc-400 line-through truncate">${escapeHTML(it.name)}</span>
+          </button>
+          <button type="button" data-del-shop="${it.id}" aria-label="Supprimer l'article" class="p-1 rounded-lg text-zinc-400 hover:text-orange-600 transition shrink-0">
+            <span class="material-symbols-rounded text-[16px]">close</span>
+          </button>
+        </div>`).join('');
+      } else { checkedWrapperEl.classList.add('hidden'); checkedListEl.innerHTML = ''; }
     }
 
     function renderDashboardEphemerideAndBirthdays() {
-      const today = new Date();
       const ephEl = document.getElementById('dashboard-ephemeride');
       const bdayBox = document.getElementById('dashboard-birthdays-box');
       if (!ephEl || !bdayBox) return;
-
-      ephEl.textContent = getEphemerideForKey(today);
-
+      ephEl.textContent = getEphemerideForKey(new Date());
       const upcoming = getUpcomingBirthdays(15);
       const todayBdays = upcoming.filter(b => b.diffDays === 0);
       const nextBdays = upcoming.filter(b => b.diffDays > 0);
-
       let html = '';
 
       if (todayBdays.length > 0) {
-        html += `
-          <div class="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-orange-500/15 border border-orange-500/30">
-            <span class="material-symbols-rounded text-orange-500 text-[18px] shrink-0">cake</span>
-            <div class="min-w-0 flex-1">
-              <p class="text-[11px] font-bold text-orange-700 dark:text-orange-300">
-                Joyeux anniversaire aujourd'hui !
-              </p>
-              <p class="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">
-                ${todayBdays.map(b => escapeHTML(b.name)).join(' • ')}
-              </p>
-            </div>
-          </div>`;
+        html += `<div class="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-orange-500/15 border border-orange-500/30">
+          <span class="material-symbols-rounded text-orange-500 text-[18px] shrink-0">cake</span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-bold text-orange-700 dark:text-orange-300">Joyeux anniversaire aujourd'hui !</p>
+            <p class="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">${todayBdays.map(b => escapeHTML(b.name)).join(' • ')}</p>
+          </div>
+        </div>`;
       }
-
       if (nextBdays.length > 0) {
         const chips = nextBdays.slice(0, 4).map(b => {
           const whenLabel = b.diffDays === 1 ? 'Demain' : `dans ${b.diffDays}j • ${b.formattedDay}`;
-          return `
-            <button type="button" data-jump-date="${b.targetDateKey}"
-              class="bday-jump-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-orange-500/15 text-[11px] text-zinc-700 dark:text-zinc-200 transition active:scale-95">
-              <span class="material-symbols-rounded text-[13px] text-orange-500">cake</span>
-              <span class="font-semibold">${escapeHTML(b.name)}</span>
-              <span class="text-zinc-400 dark:text-zinc-400 text-[10px]">(${whenLabel})</span>
-            </button>`;
+          return `<button type="button" data-jump-date="${b.targetDateKey}" class="bday-jump-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-orange-500/15 text-[11px] text-zinc-700 dark:text-zinc-200 transition active:scale-95">
+            <span class="material-symbols-rounded text-[13px] text-orange-500">cake</span>
+            <span class="font-semibold">${escapeHTML(b.name)}</span>
+            <span class="text-zinc-400 dark:text-zinc-400 text-[10px]">(${whenLabel})</span>
+          </button>`;
         }).join('');
-
-        html += `
-          <div class="space-y-1">
-            <p class="text-[10px] font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Prochains anniversaires</p>
-            <div class="flex flex-wrap gap-1.5">${chips}</div>
-          </div>`;
+        html += `<div class="space-y-1"><p class="text-[10px] font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Prochains anniversaires</p><div class="flex flex-wrap gap-1.5">${chips}</div></div>`;
       } else if (todayBdays.length === 0) {
-        html += `
-          <p class="text-[11px] text-zinc-400 dark:text-zinc-500 flex items-center gap-1.5">
-            <span class="material-symbols-rounded text-[14px] text-orange-500">cake</span>
-            <span>Aucun anniversaire dans les 15 prochains jours (${state.birthdays.length} dans l'agenda)</span>
-          </p>`;
+        html += `<p class="text-[11px] text-zinc-400 dark:text-zinc-500 flex items-center gap-1.5">
+          <span class="material-symbols-rounded text-[14px] text-orange-500">cake</span>
+          <span>Aucun anniversaire dans les 15 prochains jours (${state.birthdays.length} dans l'agenda)</span>
+        </p>`;
       }
-
       bdayBox.innerHTML = html;
     }
 
@@ -2293,100 +1759,54 @@
       if (state.searchQuery.trim()) parts.push(`« ${state.searchQuery.trim()} »`);
       if (state.filterNature) parts.push(state.filterNature);
       if (state.filterCategory) parts.push(`#${state.filterCategory}`);
-
       const hasFilter = parts.length > 0;
       document.getElementById('filter-active-dot').classList.toggle('hidden', !hasFilter);
-
       const banner = document.getElementById('active-filter-banner');
       if (hasFilter) {
-        banner.classList.remove('hidden');
-        banner.classList.add('flex');
+        banner.classList.remove('hidden'); banner.classList.add('flex');
         document.getElementById('active-filter-summary').textContent = `Filtre : ${parts.join(' • ')}`;
-      } else {
-        banner.classList.add('hidden');
-        banner.classList.remove('flex');
-      }
+      } else { banner.classList.add('hidden'); banner.classList.remove('flex'); }
     }
 
     function renderFilters() {
-      const natureContainer = document.getElementById('filter-natures');
-      const catContainer = document.getElementById('filter-categories');
-
-      natureContainer.innerHTML = NATURES.map(n => {
+      document.getElementById('filter-natures').innerHTML = NATURES.map(n => {
         const active = state.filterNature === n.id;
-        return `
-          <button type="button" data-nature="${n.id}"
-            class="chip-nature px-3 py-1.5 rounded-xl text-xs font-semibold border transition active:scale-95 ${
-              active
-                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800'
-            }">
-            ${n.id}
-          </button>`;
+        return `<button type="button" data-nature="${n.id}" class="chip-nature px-3 py-1.5 rounded-xl text-xs font-semibold border transition active:scale-95 ${active ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800'}">${n.id}</button>`;
       }).join('');
-
-      catContainer.innerHTML = getAllCategories().map(cat => {
+      document.getElementById('filter-categories').innerHTML = getAllCategories().map(cat => {
         const active = state.filterCategory === cat;
-        return `
-          <button type="button" data-category="${cat}"
-            class="chip-category px-3 py-1.5 rounded-xl text-xs font-medium border transition active:scale-95 ${
-              active
-                ? 'bg-orange-600 text-white border-orange-600 shadow-sm'
-                : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800'
-            }">
-            #${cat}
-          </button>`;
+        return `<button type="button" data-category="${cat}" class="chip-category px-3 py-1.5 rounded-xl text-xs font-medium border transition active:scale-95 ${active ? 'bg-orange-600 text-white border-orange-600 shadow-sm' : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800'}">#${cat}</button>`;
       }).join('');
     }
 
     function resetAllFilters() {
-      state.filterNature = '';
-      state.filterCategory = '';
-      state.searchQuery = '';
-      state.filterTodayOnly = false;
+      state.filterNature = ''; state.filterCategory = ''; state.searchQuery = ''; state.filterTodayOnly = false;
       const searchInput = document.getElementById('search-input');
       if (searchInput) searchInput.value = '';
       document.getElementById('btn-clear-search').classList.add('hidden');
-      renderFilters();
-      renderFilterIndicator();
-      renderDashboardNotes();
+      renderFilters(); renderFilterIndicator(); renderDashboardNotes();
     }
 
     function createNoteCardHTML(note) {
       const style = getNatureStyle(note.nature);
-      return `
-        <article data-card-edit="${note.id}" title="Cliquer pour modifier cette pensée"
-          class="note-card cursor-pointer bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-zinc-200/80 dark:border-zinc-800 hover:border-emerald-500/50 shadow-sm hover:shadow-md transition space-y-2.5 active:scale-[0.99]">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${style.color}">${escapeHTML(note.nature)}</span>
-              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">#${escapeHTML(note.category)}</span>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-to-shop="${note.id}" aria-label="Ajouter aux courses" title="Envoyer dans la liste de courses"
-                class="btn-to-shop p-1.5 rounded-lg text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-500/10 transition">
-                <span class="material-symbols-rounded text-[18px]">add_shopping_cart</span>
-              </button>
-              <button type="button" data-edit="${note.id}" aria-label="Modifier"
-                class="btn-edit-note p-1.5 rounded-lg text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-500/10 transition">
-                <span class="material-symbols-rounded text-[18px]">edit</span>
-              </button>
-              <button type="button" data-delete="${note.id}" aria-label="Supprimer"
-                class="btn-delete-note p-1.5 rounded-lg text-zinc-400 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-500/10 transition">
-                <span class="material-symbols-rounded text-[18px]">delete</span>
-              </button>
-            </div>
+      return `<article data-card-edit="${note.id}" title="Cliquer pour modifier cette pensée" class="note-card cursor-pointer bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-zinc-200/80 dark:border-zinc-800 hover:border-emerald-500/50 shadow-sm hover:shadow-md transition space-y-2.5 active:scale-[0.99]">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${style.color}">${escapeHTML(note.nature)}</span>
+            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">#${escapeHTML(note.category)}</span>
           </div>
-
-          <div>
-            <p class="text-sm font-medium text-zinc-900 dark:text-zinc-100 leading-relaxed whitespace-pre-line">${escapeHTML(note.detail)}</p>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-to-shop="${note.id}" aria-label="Ajouter aux courses" title="Envoyer dans la liste de courses" class="btn-to-shop p-1.5 rounded-lg text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-500/10 transition"><span class="material-symbols-rounded text-[18px]">add_shopping_cart</span></button>
+            <button type="button" data-edit="${note.id}" aria-label="Modifier" class="btn-edit-note p-1.5 rounded-lg text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-500/10 transition"><span class="material-symbols-rounded text-[18px]">edit</span></button>
+            <button type="button" data-delete="${note.id}" aria-label="Supprimer" class="btn-delete-note p-1.5 rounded-lg text-zinc-400 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-500/10 transition"><span class="material-symbols-rounded text-[18px]">delete</span></button>
           </div>
-
-          <div class="pt-1 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center gap-1.5 text-[11px] text-zinc-400 dark:text-zinc-500">
-            <span class="material-symbols-rounded text-[14px] text-orange-500/80">schedule</span>
-            <span>${formatFullTimestamp(note.createdAt)}</span>
-          </div>
-        </article>`;
+        </div>
+        <div><p class="text-sm font-medium text-zinc-900 dark:text-zinc-100 leading-relaxed whitespace-pre-line">${escapeHTML(note.detail)}</p></div>
+        <div class="pt-1 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center gap-1.5 text-[11px] text-zinc-400 dark:text-zinc-500">
+          <span class="material-symbols-rounded text-[14px] text-orange-500/80">schedule</span>
+          <span>${formatFullTimestamp(note.createdAt)}</span>
+        </div>
+      </article>`;
     }
 
     function escapeHTML(str = '') {
@@ -2398,57 +1818,40 @@
       const countEl = document.getElementById('results-count');
       const q = state.searchQuery.trim().toLowerCase();
       const todayKey = toDateKey(new Date());
-
       const filtered = state.notes.filter(n => {
         if (state.filterTodayOnly && n.dateKey !== todayKey) return false;
         if (state.filterNature && n.nature !== state.filterNature) return false;
         if (state.filterCategory && n.category !== state.filterCategory) return false;
-        if (q) {
-          const hay = `${n.label || ''} ${n.detail} ${n.nature} ${n.category}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (q && !`${n.label || ''} ${n.detail} ${n.nature} ${n.category}`.toLowerCase().includes(q)) return false;
         return true;
       });
-
       countEl.textContent = `${filtered.length} note${filtered.length > 1 ? 's' : ''}`;
-
       if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-10 px-4 bg-white dark:bg-zinc-900/70 rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-800">
-            <span class="material-symbols-rounded text-4xl text-zinc-300 dark:text-zinc-600">edit_note</span>
-            <p class="text-sm font-semibold text-zinc-600 dark:text-zinc-300 mt-2">Aucune pensée enregistrée</p>
-            <p class="text-xs text-zinc-400 mt-1">Appuyez sur + en bas pour ajouter une note.</p>
-          </div>`;
+        container.innerHTML = `<div class="text-center py-10 px-4 bg-white dark:bg-zinc-900/70 rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-800">
+          <span class="material-symbols-rounded text-4xl text-zinc-300 dark:text-zinc-600">edit_note</span>
+          <p class="text-sm font-semibold text-zinc-600 dark:text-zinc-300 mt-2">Aucune pensée enregistrée</p>
+          <p class="text-xs text-zinc-400 mt-1">Appuyez sur + en bas pour ajouter une note.</p>
+        </div>`;
         return;
       }
-
       container.innerHTML = filtered.map(createNoteCardHTML).join('');
     }
 
     function renderCalendar() {
       const grid = document.getElementById('calendar-grid');
       const monthLabel = document.getElementById('calendar-month-label');
-
       const year = state.calendarDate.getFullYear();
       const month = state.calendarDate.getMonth();
-
       monthLabel.textContent = new Date(year, month, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
-
       const notesByDay = {};
-      state.notes.forEach(n => {
-        if (!notesByDay[n.dateKey]) notesByDay[n.dateKey] = [];
-        notesByDay[n.dateKey].push(n);
-      });
-
+      state.notes.forEach(n => { if (!notesByDay[n.dateKey]) notesByDay[n.dateKey] = []; notesByDay[n.dateKey].push(n); });
       const firstDay = new Date(year, month, 1);
       const lastDay = new Date(year, month + 1, 0);
       const startOffset = (firstDay.getDay() + 6) % 7;
       const totalDays = lastDay.getDate();
       const todayKey = toDateKey(new Date());
-
       let html = '';
       for (let i = 0; i < startOffset; i++) html += `<div class="h-12"></div>`;
-
       for (let day = 1; day <= totalDays; day++) {
         const md = `${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         const key = `${year}-${md}`;
@@ -2456,30 +1859,10 @@
         const dayBdays = getBirthdaysForMonthDay(md);
         const isSelected = key === state.selectedDateStr;
         const isToday = key === todayKey;
-
-        const dots = dayNotes.slice(0, 3).map(n => {
-          const st = getNatureStyle(n.nature);
-          return `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : st.dot}"></span>`;
-        }).join('');
-
-        const bdayBadge = dayBdays.length > 0
-          ? `<span class="material-symbols-rounded text-[11px] leading-none ${isSelected ? 'text-orange-200' : 'text-orange-500'}">cake</span>`
-          : '';
-
-        html += `
-          <button type="button" data-date="${key}"
-            class="cal-day relative h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition active:scale-95 ${
-              isSelected
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
-                : isToday
-                  ? 'bg-orange-500/15 text-orange-600 dark:text-orange-400 ring-1 ring-orange-500/50'
-                  : 'hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200'
-            }">
-            <span class="leading-none">${day}</span>
-            <div class="flex items-center gap-0.5 h-2.5">${bdayBadge}${dots}</div>
-          </button>`;
+        const dots = dayNotes.slice(0, 3).map(n => `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : getNatureStyle(n.nature).dot}"></span>`).join('');
+        const bdayBadge = dayBdays.length > 0 ? `<span class="material-symbols-rounded text-[11px] leading-none ${isSelected ? 'text-orange-200' : 'text-orange-500'}">cake</span>` : '';
+        html += `<button type="button" data-date="${key}" class="cal-day relative h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition active:scale-95 ${isSelected ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30' : isToday ? 'bg-orange-500/15 text-orange-600 dark:text-orange-400 ring-1 ring-orange-500/50' : 'hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200'}"><span class="leading-none">${day}</span><div class="flex items-center gap-0.5 h-2.5">${bdayBadge}${dots}</div></button>`;
       }
-
       grid.innerHTML = html;
       renderSelectedDayNotes(notesByDay[state.selectedDateStr] || []);
     }
@@ -2487,45 +1870,25 @@
     function renderSelectedDayNotes(dayNotes) {
       document.getElementById('selected-day-title').textContent = formatDayHeader(state.selectedDateStr);
       document.getElementById('selected-day-ephemeride-text').textContent = getEphemerideForKey(state.selectedDateStr);
-
-      const md = toMonthDayKey(state.selectedDateStr);
-      const dayBdays = getBirthdaysForMonthDay(md);
-
+      const dayBdays = getBirthdaysForMonthDay(toMonthDayKey(state.selectedDateStr));
       const totalItems = dayNotes.length + dayBdays.length;
       document.getElementById('selected-day-count').textContent = `${totalItems} élément${totalItems > 1 ? 's' : ''}`;
-
       const bdayContainer = document.getElementById('calendar-day-birthdays');
-      if (dayBdays.length > 0) {
-        bdayContainer.innerHTML = dayBdays.map(b => `
-          <div class="bg-orange-500/10 border border-orange-500/30 rounded-2xl p-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-                <span class="material-symbols-rounded text-[20px]">cake</span>
-              </div>
-              <div class="min-w-0">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">Anniversaire (Agenda)</p>
-                <p class="text-sm font-bold text-zinc-900 dark:text-white truncate">${escapeHTML(b.name)}</p>
-              </div>
-            </div>
-            <button type="button" data-open-bday-manager="1" class="text-[11px] font-semibold text-orange-600 dark:text-orange-400 hover:underline shrink-0">
-              Gérer
-            </button>
-          </div>
-        `).join('');
-      } else {
-        bdayContainer.innerHTML = '';
-      }
-
+      bdayContainer.innerHTML = dayBdays.length > 0 ? dayBdays.map(b => `<div class="bg-orange-500/10 border border-orange-500/30 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0 shadow-xs"><span class="material-symbols-rounded text-[20px]">cake</span></div>
+          <div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">Anniversaire (Agenda)</p><p class="text-sm font-bold text-zinc-900 dark:text-white truncate">${escapeHTML(b.name)}</p></div>
+        </div>
+        <button type="button" data-open-bday-manager="1" class="text-[11px] font-semibold text-orange-600 dark:text-orange-400 hover:underline shrink-0">Gérer</button>
+      </div>`).join('') : '';
       const container = document.getElementById('calendar-day-notes');
       if (dayNotes.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-8 px-4 bg-white dark:bg-zinc-900/70 rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-800">
-            <span class="material-symbols-rounded text-3xl text-zinc-300 dark:text-zinc-600">event_note</span>
-            <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-2">Aucune pensée enregistrée pour cette date.</p>
-          </div>`;
+        container.innerHTML = `<div class="text-center py-8 px-4 bg-white dark:bg-zinc-900/70 rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-800">
+          <span class="material-symbols-rounded text-3xl text-zinc-300 dark:text-zinc-600">event_note</span>
+          <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-2">Aucune pensée enregistrée pour cette date.</p>
+        </div>`;
         return;
       }
-
       container.innerHTML = dayNotes.map(createNoteCardHTML).join('');
     }
 
@@ -2533,86 +1896,45 @@
       const listEl = document.getElementById('birthdays-manage-list');
       const totalEl = document.getElementById('birthdays-total-label');
       if (!listEl) return;
-
       totalEl.textContent = `${state.birthdays.length} anniversaire${state.birthdays.length > 1 ? 's' : ''} enregistré${state.birthdays.length > 1 ? 's' : ''}`;
-
-      if (state.birthdays.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-zinc-400 text-center py-6">Aucun anniversaire enregistré.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = state.birthdays.map(b => `
-        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-8 h-8 rounded-xl bg-orange-500/15 text-orange-500 flex items-center justify-center shrink-0">
-              <span class="material-symbols-rounded text-[18px]">cake</span>
-            </span>
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-zinc-800 dark:text-zinc-100 truncate">${escapeHTML(b.name)}</p>
-              <p class="text-[11px] text-zinc-500 dark:text-zinc-400 capitalize">${formatMonthDayFr(b.md)}</p>
-            </div>
-          </div>
-          <button type="button" data-del-bday="${b.id}" aria-label="Supprimer"
-            class="p-1.5 rounded-lg text-zinc-400 hover:text-orange-600 hover:bg-orange-500/10 transition">
-            <span class="material-symbols-rounded text-[18px]">delete</span>
-          </button>
+      if (state.birthdays.length === 0) { listEl.innerHTML = `<p class="text-xs text-zinc-400 text-center py-6">Aucun anniversaire enregistré.</p>`; return; }
+      listEl.innerHTML = state.birthdays.map(b => `<div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-xl bg-orange-500/15 text-orange-500 flex items-center justify-center shrink-0"><span class="material-symbols-rounded text-[18px]">cake</span></span>
+          <div class="min-w-0"><p class="text-xs font-bold text-zinc-800 dark:text-zinc-100 truncate">${escapeHTML(b.name)}</p><p class="text-[11px] text-zinc-500 dark:text-zinc-400 capitalize">${formatMonthDayFr(b.md)}</p></div>
         </div>
-      `).join('');
+        <button type="button" data-del-bday="${b.id}" aria-label="Supprimer" class="p-1.5 rounded-lg text-zinc-400 hover:text-orange-600 hover:bg-orange-500/10 transition"><span class="material-symbols-rounded text-[18px]">delete</span></button>
+      </div>`).join('');
     }
 
     function openSheet(backdropId, sheetId, timerKey) {
       clearTimeout(modalCloseTimers[timerKey]);
       const backdrop = document.getElementById(backdropId);
       const sheet = document.getElementById(sheetId);
-      backdrop.classList.remove('hidden');
-      sheet.classList.add('sheet-enter');
-      sheet.classList.remove('sheet-open');
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          sheet.classList.remove('sheet-enter');
-          sheet.classList.add('sheet-open');
-        });
-      });
+      backdrop.classList.remove('hidden'); sheet.classList.add('sheet-enter'); sheet.classList.remove('sheet-open');
+      requestAnimationFrame(() => requestAnimationFrame(() => { sheet.classList.remove('sheet-enter'); sheet.classList.add('sheet-open'); }));
     }
 
     function closeSheet(backdropId, sheetId, timerKey) {
       clearTimeout(modalCloseTimers[timerKey]);
       const backdrop = document.getElementById(backdropId);
       const sheet = document.getElementById(sheetId);
-      sheet.classList.remove('sheet-open');
-      sheet.classList.add('sheet-enter');
-      modalCloseTimers[timerKey] = setTimeout(() => {
-        backdrop.classList.add('hidden');
-      }, 250);
+      sheet.classList.remove('sheet-open'); sheet.classList.add('sheet-enter');
+      modalCloseTimers[timerKey] = setTimeout(() => backdrop.classList.add('hidden'), 250);
     }
 
-    function openBirthdaysModal() {
-      renderBirthdaysManageList();
-      openSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays');
-    }
-
-    function closeBirthdaysModal() {
-      closeSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays');
-    }
-
-    function openFilterModal() {
-      renderFilters();
-      openSheet('filter-modal-backdrop', 'filter-modal-sheet', 'filter');
-    }
-
-    function closeFilterModal() {
-      closeSheet('filter-modal-backdrop', 'filter-modal-sheet', 'filter');
-    }
+    function openBirthdaysModal() { renderBirthdaysManageList(); openSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays'); }
+    function closeBirthdaysModal() { closeSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays'); }
+    function openFilterModal() { renderFilters(); openSheet('filter-modal-backdrop', 'filter-modal-sheet', 'filter'); }
+    function closeFilterModal() { closeSheet('filter-modal-backdrop', 'filter-modal-sheet', 'filter'); }
 
     function populateFormSelects(selectedCategory = null) {
       const natureSel = document.getElementById('input-nature');
       const catSel = document.getElementById('input-category');
       const prevNature = natureSel.value || 'Pensée';
       const prevCat = selectedCategory || catSel.value || 'Personnel';
-
       natureSel.innerHTML = NATURES.map(n => `<option value="${n.id}">${n.id}</option>`).join('');
       catSel.innerHTML = getAllCategories().map(c => `<option value="${c}">${c}</option>`).join('');
-
       natureSel.value = NATURES.some(n => n.id === prevNature) ? prevNature : 'Pensée';
       catSel.value = getAllCategories().includes(prevCat) ? prevCat : 'Personnel';
     }
@@ -2620,253 +1942,124 @@
     function updateModalTimestampPreview() {
       const dateVal = document.getElementById('input-date').value;
       const timeVal = document.getElementById('input-time').value;
-      if (dateVal) {
-        const d = buildDateFromInputs(dateVal, timeVal);
-        document.getElementById('modal-timestamp').textContent = formatFullTimestamp(d.toISOString());
-      }
+      if (dateVal) document.getElementById('modal-timestamp').textContent = formatFullTimestamp(buildDateFromInputs(dateVal, timeVal).toISOString());
     }
 
     function openNoteModal({ autoVoice = false, editId = null, targetDateKey = null } = {}) {
-      lockPortraitOrientation();
-      populateFormSelects();
-      state.editingNoteId = editId;
-      state.targetDateForNewNote = targetDateKey;
-
+      lockPortraitOrientation(); populateFormSelects();
+      state.editingNoteId = editId; state.targetDateForNewNote = targetDateKey;
       const modalTitle = document.getElementById('modal-title');
       const inputDetail = document.getElementById('input-detail');
       const inputNature = document.getElementById('input-nature');
       const inputCategory = document.getElementById('input-category');
       const inputDate = document.getElementById('input-date');
       const inputTime = document.getElementById('input-time');
-
       document.getElementById('auto-detect-badge').classList.add('hidden');
       document.getElementById('input-new-category').value = '';
 
       if (editId) {
-        const note = state.notes.find(n => n.id === editId);
-        if (!note) return;
+        const note = state.notes.find(n => n.id === editId); if (!note) return;
         const noteDate = new Date(note.createdAt);
         modalTitle.textContent = 'Modifier la pensée';
-        inputDate.value = note.dateKey || toDateKey(noteDate);
-        inputTime.value = toTimeInputString(noteDate);
-        inputDetail.value = note.detail;
-        inputNature.value = note.nature;
-        inputNature.dataset.userPicked = 'true';
-        inputCategory.value = note.category;
+        inputDate.value = note.dateKey || toDateKey(noteDate); inputTime.value = toTimeInputString(noteDate);
+        inputDetail.value = note.detail; inputNature.value = note.nature; inputNature.dataset.userPicked = 'true'; inputCategory.value = note.category;
       } else {
         modalTitle.textContent = autoVoice ? 'Dictée vocale' : 'Nouvelle pensée';
         const now = new Date();
-        inputDate.value = targetDateKey || toDateKey(now);
-        inputTime.value = toTimeInputString(now);
-        inputDetail.value = '';
-        inputNature.value = 'Pensée';
-        inputNature.dataset.userPicked = 'false';
-        inputCategory.value = 'Personnel';
+        inputDate.value = targetDateKey || toDateKey(now); inputTime.value = toTimeInputString(now);
+        inputDetail.value = ''; inputNature.value = 'Pensée'; inputNature.dataset.userPicked = 'false'; inputCategory.value = 'Personnel';
       }
-
       updateModalTimestampPreview();
       openSheet('note-modal-backdrop', 'note-modal-sheet', 'note');
-
-      if (autoVoice) {
-        setTimeout(() => startRecording(), 250);
-      } else {
-        setTimeout(() => inputDetail.focus(), 250);
-      }
+      if (autoVoice) setTimeout(() => startRecording(), 250);
+      else setTimeout(() => inputDetail.focus(), 250);
     }
 
-    function closeNoteModal() {
-      stopRecording();
-      closeSheet('note-modal-backdrop', 'note-modal-sheet', 'note');
-    }
-
-    function openDeleteModal(id) {
-      state.pendingDeleteId = id;
-      document.getElementById('delete-modal').classList.remove('hidden');
-    }
-
-    function closeDeleteModal() {
-      state.pendingDeleteId = null;
-      document.getElementById('delete-modal').classList.add('hidden');
-    }
+    function closeNoteModal() { stopRecording(); closeSheet('note-modal-backdrop', 'note-modal-sheet', 'note'); }
+    function openDeleteModal(id) { state.pendingDeleteId = id; document.getElementById('delete-modal').classList.remove('hidden'); }
+    function closeDeleteModal() { state.pendingDeleteId = null; document.getElementById('delete-modal').classList.add('hidden'); }
 
     const SWIPEABLE_VIEWS = ['dashboard', 'shopping', 'calendar'];
-
     function switchView(view) {
       state.currentView = view;
-      const dash = document.getElementById('view-dashboard');
-      const shop = document.getElementById('view-shopping');
-      const cal = document.getElementById('view-calendar');
-
-      const navDash = document.getElementById('nav-dashboard');
-      const navShop = document.getElementById('nav-shopping');
-      const navCal = document.getElementById('nav-calendar');
-
+      const dash = document.getElementById('view-dashboard'), shop = document.getElementById('view-shopping'), cal = document.getElementById('view-calendar');
+      const navDash = document.getElementById('nav-dashboard'), navShop = document.getElementById('nav-shopping'), navCal = document.getElementById('nav-calendar');
       const activeCls = 'relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition active:scale-95';
       const inactiveCls = 'relative flex flex-col items-center gap-0.5 py-1.5 px-1.5 rounded-2xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition active:scale-95';
-
-      dash.classList.add('hidden');
-      shop.classList.add('hidden');
-      cal.classList.add('hidden');
-
-      navDash.className = inactiveCls;
-      navShop.className = inactiveCls;
-      navCal.className = inactiveCls;
-
-      if (view === 'dashboard') {
-        dash.classList.remove('hidden');
-        navDash.className = activeCls;
-      } else if (view === 'shopping') {
-        shop.classList.remove('hidden');
-        navShop.className = activeCls;
-        renderShopping();
-      } else {
-        cal.classList.remove('hidden');
-        navCal.className = activeCls;
-        renderCalendar();
-      }
-
+      dash.classList.add('hidden'); shop.classList.add('hidden'); cal.classList.add('hidden');
+      navDash.className = inactiveCls; navShop.className = inactiveCls; navCal.className = inactiveCls;
+      if (view === 'dashboard') { dash.classList.remove('hidden'); navDash.className = activeCls; }
+      else if (view === 'shopping') { shop.classList.remove('hidden'); navShop.className = activeCls; renderShopping(); }
+      else { cal.classList.remove('hidden'); navCal.className = activeCls; renderCalendar(); }
       document.getElementById('main-swipe-area').scrollTop = 0;
     }
 
     function initHorizontalSwipe() {
-      const swipeArea = document.getElementById('main-swipe-area');
-      if (!swipeArea) return;
-
-      let touchStartX = 0;
-      let touchStartY = 0;
-      let isTracking = false;
-
+      const swipeArea = document.getElementById('main-swipe-area'); if (!swipeArea) return;
+      let touchStartX = 0, touchStartY = 0, isTracking = false;
       swipeArea.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        const tag = e.target.tagName;
-        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-        isTracking = true;
+        if (e.touches.length !== 1 || ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+        touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; isTracking = true;
       }, { passive: true });
-
       swipeArea.addEventListener('touchend', (e) => {
-        if (!isTracking || e.changedTouches.length !== 1) return;
-        isTracking = false;
-
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-
+        if (!isTracking || e.changedTouches.length !== 1) return; isTracking = false;
+        const dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
-
-        const currentIndex = SWIPEABLE_VIEWS.indexOf(state.currentView);
-        if (currentIndex === -1) return;
-
-        if (dx < 0 && currentIndex < SWIPEABLE_VIEWS.length - 1) {
-          switchView(SWIPEABLE_VIEWS[currentIndex + 1]);
-        } else if (dx > 0 && currentIndex > 0) {
-          switchView(SWIPEABLE_VIEWS[currentIndex - 1]);
-        }
+        const idx = SWIPEABLE_VIEWS.indexOf(state.currentView); if (idx === -1) return;
+        if (dx < 0 && idx < SWIPEABLE_VIEWS.length - 1) switchView(SWIPEABLE_VIEWS[idx + 1]);
+        else if (dx > 0 && idx > 0) switchView(SWIPEABLE_VIEWS[idx - 1]);
       }, { passive: true });
     }
 
     function bindDelegatedEvents() {
       document.getElementById('dashboard-birthdays-box').addEventListener('click', (e) => {
-        const chip = e.target.closest('.bday-jump-chip');
-        if (!chip) return;
-        const targetKey = chip.dataset.jumpDate;
-        if (!targetKey) return;
+        const chip = e.target.closest('.bday-jump-chip'); if (!chip) return;
+        const targetKey = chip.dataset.jumpDate; if (!targetKey) return;
         const [y, m] = targetKey.split('-').map(Number);
-        state.calendarDate = new Date(y, m - 1, 1);
-        state.selectedDateStr = targetKey;
-        switchView('calendar');
+        state.calendarDate = new Date(y, m - 1, 1); state.selectedDateStr = targetKey; switchView('calendar');
       });
 
       const handleNoteListClick = async (e) => {
         const shopBtn = e.target.closest('.btn-to-shop');
-        if (shopBtn) {
-          e.stopPropagation();
-          const note = state.notes.find(n => n.id === shopBtn.dataset.toShop);
-          if (note) await addShoppingItemsFromText(note.detail, 'auto');
-          return;
-        }
+        if (shopBtn) { e.stopPropagation(); const note = state.notes.find(n => n.id === shopBtn.dataset.toShop); if (note) await addShoppingItemsFromText(note.detail, 'auto'); return; }
         const editBtn = e.target.closest('.btn-edit-note');
-        if (editBtn) {
-          e.stopPropagation();
-          openNoteModal({ editId: editBtn.dataset.edit });
-          return;
-        }
+        if (editBtn) { e.stopPropagation(); openNoteModal({ editId: editBtn.dataset.edit }); return; }
         const delBtn = e.target.closest('.btn-delete-note');
-        if (delBtn) {
-          e.stopPropagation();
-          openDeleteModal(delBtn.dataset.delete);
-          return;
-        }
+        if (delBtn) { e.stopPropagation(); openDeleteModal(delBtn.dataset.delete); return; }
         const card = e.target.closest('.note-card');
-        if (card) {
-          openNoteModal({ editId: card.dataset.cardEdit });
-        }
+        if (card) openNoteModal({ editId: card.dataset.cardEdit });
       };
-
       document.getElementById('notes-list').addEventListener('click', handleNoteListClick);
       document.getElementById('calendar-day-notes').addEventListener('click', handleNoteListClick);
 
       const handleShoppingClick = async (e) => {
-        const toggleBtn = e.target.closest('[data-toggle-shop]');
-        if (toggleBtn) {
-          await toggleShoppingItem(toggleBtn.dataset.toggleShop);
-          return;
-        }
-        const delBtn = e.target.closest('[data-del-shop]');
-        if (delBtn) {
-          await removeShoppingItem(delBtn.dataset.delShop);
-        }
+        const toggleBtn = e.target.closest('[data-toggle-shop]'); if (toggleBtn) { await toggleShoppingItem(toggleBtn.dataset.toggleShop); return; }
+        const delBtn = e.target.closest('[data-del-shop]'); if (delBtn) await removeShoppingItem(delBtn.dataset.delShop);
       };
-
       document.getElementById('shopping-pending-list').addEventListener('click', handleShoppingClick);
       document.getElementById('shopping-checked-list').addEventListener('click', handleShoppingClick);
 
       document.getElementById('calendar-grid').addEventListener('click', (e) => {
-        const dayBtn = e.target.closest('.cal-day');
-        if (!dayBtn) return;
-        state.selectedDateStr = dayBtn.dataset.date;
-        renderCalendar();
+        const dayBtn = e.target.closest('.cal-day'); if (!dayBtn) return;
+        state.selectedDateStr = dayBtn.dataset.date; renderCalendar();
       });
-
-      document.getElementById('calendar-day-birthdays').addEventListener('click', (e) => {
-        if (e.target.closest('[data-open-bday-manager]')) {
-          openBirthdaysModal();
-        }
-      });
-
-      document.getElementById('birthdays-manage-list').addEventListener('click', async (e) => {
-        const delBtn = e.target.closest('[data-del-bday]');
-        if (delBtn) {
-          await removeBirthday(delBtn.dataset.delBday);
-        }
-      });
+      document.getElementById('calendar-day-birthdays').addEventListener('click', (e) => { if (e.target.closest('[data-open-bday-manager]')) openBirthdaysModal(); });
+      document.getElementById('birthdays-manage-list').addEventListener('click', async (e) => { const delBtn = e.target.closest('[data-del-bday]'); if (delBtn) await removeBirthday(delBtn.dataset.delBday); });
 
       document.getElementById('filter-natures').addEventListener('click', (e) => {
-        const btn = e.target.closest('.chip-nature');
-        if (!btn) return;
-        const val = btn.dataset.nature;
-        state.filterNature = state.filterNature === val ? '' : val;
-        renderFilters();
-        renderFilterIndicator();
-        renderDashboardNotes();
+        const btn = e.target.closest('.chip-nature'); if (!btn) return;
+        state.filterNature = state.filterNature === btn.dataset.nature ? '' : btn.dataset.nature;
+        renderFilters(); renderFilterIndicator(); renderDashboardNotes();
       });
-
       document.getElementById('filter-categories').addEventListener('click', (e) => {
-        const btn = e.target.closest('.chip-category');
-        if (!btn) return;
-        const val = btn.dataset.category;
-        state.filterCategory = state.filterCategory === val ? '' : val;
-        renderFilters();
-        renderFilterIndicator();
-        renderDashboardNotes();
+        const btn = e.target.closest('.chip-category'); if (!btn) return;
+        state.filterCategory = state.filterCategory === btn.dataset.category ? '' : btn.dataset.category;
+        renderFilters(); renderFilterIndicator(); renderDashboardNotes();
       });
     }
 
     function bindEvents() {
-      document.getElementById('btn-reload-app').addEventListener('click', () => {
-        flushLocalStorageSync();
-        window.location.reload();
-      });
+      document.getElementById('btn-reload-app').addEventListener('click', () => { flushLocalStorageSync(); window.location.reload(); });
       document.getElementById('btn-theme-toggle').addEventListener('click', cycleThemeMode);
       document.getElementById('nav-dashboard').addEventListener('click', () => switchView('dashboard'));
       document.getElementById('nav-shopping').addEventListener('click', () => switchView('shopping'));
@@ -2879,189 +2072,93 @@
         e.preventDefault();
         const input = document.getElementById('shopping-item-input');
         const aisle = document.getElementById('shopping-aisle-select').value;
-        if (input.value.trim()) {
-          await addShoppingItemsFromText(input.value, aisle);
-          input.value = '';
-          input.focus();
-        }
+        if (input.value.trim()) { await addShoppingItemsFromText(input.value, aisle); input.value = ''; input.focus(); }
       });
       document.getElementById('btn-shopping-voice').addEventListener('click', startShoppingVoice);
       document.getElementById('btn-clear-checked-shopping').addEventListener('click', clearCheckedShoppingItems);
 
       document.getElementById('btn-manage-birthdays').addEventListener('click', openBirthdaysModal);
       document.getElementById('btn-close-birthdays-modal').addEventListener('click', closeBirthdaysModal);
-      document.getElementById('birthdays-modal-backdrop').addEventListener('click', (e) => {
-        if (e.target.id === 'birthdays-modal-backdrop') closeBirthdaysModal();
-      });
+      document.getElementById('birthdays-modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'birthdays-modal-backdrop') closeBirthdaysModal(); });
       document.getElementById('birthday-add-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const nameInput = document.getElementById('bday-name-input');
-        const dateInput = document.getElementById('bday-date-input');
-        if (await addBirthday(nameInput.value, dateInput.value)) {
-          nameInput.value = '';
-          dateInput.value = '';
-        }
+        const nameInput = document.getElementById('bday-name-input'), dateInput = document.getElementById('bday-date-input');
+        if (await addBirthday(nameInput.value, dateInput.value)) { nameInput.value = ''; dateInput.value = ''; }
       });
 
       document.getElementById('btn-quick-save-note').addEventListener('click', () => {
-        const form = document.getElementById('note-form');
         const detailInput = document.getElementById('input-detail');
-        if (!detailInput.value.trim()) {
-          detailInput.focus();
-          showToast('Saisissez une pensée avant d’enregistrer');
-          return;
-        }
-        form.requestSubmit();
+        if (!detailInput.value.trim()) { detailInput.focus(); showToast('Saisissez une pensée avant d’enregistrer'); return; }
+        document.getElementById('note-form').requestSubmit();
       });
 
-      document.getElementById('input-nature').addEventListener('change', (e) => {
-        e.currentTarget.dataset.userPicked = 'true';
-      });
-
+      document.getElementById('input-nature').addEventListener('change', (e) => { e.currentTarget.dataset.userPicked = 'true'; });
       document.getElementById('btn-close-filter-modal').addEventListener('click', closeFilterModal);
       document.getElementById('btn-apply-filters').addEventListener('click', closeFilterModal);
-      document.getElementById('filter-modal-backdrop').addEventListener('click', (e) => {
-        if (e.target.id === 'filter-modal-backdrop') closeFilterModal();
-      });
+      document.getElementById('filter-modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'filter-modal-backdrop') closeFilterModal(); });
 
-      const searchInput = document.getElementById('search-input');
-      const clearBtn = document.getElementById('btn-clear-search');
-      searchInput.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        clearBtn.classList.toggle('hidden', !state.searchQuery);
-        renderFilterIndicator();
-        renderDashboardNotes();
-      });
-      clearBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        state.searchQuery = '';
-        clearBtn.classList.add('hidden');
-        renderFilterIndicator();
-        renderDashboardNotes();
-      });
-
+      const searchInput = document.getElementById('search-input'), clearBtn = document.getElementById('btn-clear-search');
+      searchInput.addEventListener('input', (e) => { state.searchQuery = e.target.value; clearBtn.classList.toggle('hidden', !state.searchQuery); renderFilterIndicator(); renderDashboardNotes(); });
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; state.searchQuery = ''; clearBtn.classList.add('hidden'); renderFilterIndicator(); renderDashboardNotes(); });
       document.getElementById('btn-reset-filters').addEventListener('click', resetAllFilters);
       document.getElementById('btn-banner-reset').addEventListener('click', resetAllFilters);
 
-      document.getElementById('btn-backup-menu').addEventListener('click', () => {
-        document.getElementById('backup-modal').classList.remove('hidden');
-      });
-      document.getElementById('btn-close-backup').addEventListener('click', () => {
-        document.getElementById('backup-modal').classList.add('hidden');
-      });
+      document.getElementById('btn-backup-menu').addEventListener('click', () => document.getElementById('backup-modal').classList.remove('hidden'));
+      document.getElementById('btn-close-backup').addEventListener('click', () => document.getElementById('backup-modal').classList.add('hidden'));
+      document.getElementById('btn-export-timestamped').addEventListener('click', exportTimestampedToFolder);
       document.getElementById('btn-export-json').addEventListener('click', exportDataJSON);
       document.getElementById('input-import-json').addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-          importDataJSON(e.target.files[0]);
-          e.target.value = '';
-        }
+        if (e.target.files && e.target.files[0]) { importDataJSON(e.target.files[0]); e.target.value = ''; }
       });
 
-      document.getElementById('btn-prev-month').addEventListener('click', () => {
-        state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() - 1, 1);
-        renderCalendar();
-      });
-      document.getElementById('btn-next-month').addEventListener('click', () => {
-        state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() + 1, 1);
-        renderCalendar();
-      });
-      document.getElementById('btn-today').addEventListener('click', () => {
-        const now = new Date();
-        state.calendarDate = new Date(now.getFullYear(), now.getMonth(), 1);
-        state.selectedDateStr = toDateKey(now);
-        renderCalendar();
-      });
-      document.getElementById('btn-add-for-day').addEventListener('click', () => {
-        openNoteModal({ autoVoice: false, targetDateKey: state.selectedDateStr });
-      });
+      document.getElementById('btn-prev-month').addEventListener('click', () => { state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() - 1, 1); renderCalendar(); });
+      document.getElementById('btn-next-month').addEventListener('click', () => { state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() + 1, 1); renderCalendar(); });
+      document.getElementById('btn-today').addEventListener('click', () => { const now = new Date(); state.calendarDate = new Date(now.getFullYear(), now.getMonth(), 1); state.selectedDateStr = toDateKey(now); renderCalendar(); });
+      document.getElementById('btn-add-for-day').addEventListener('click', () => openNoteModal({ autoVoice: false, targetDateKey: state.selectedDateStr }));
 
       document.getElementById('btn-close-modal').addEventListener('click', closeNoteModal);
       document.getElementById('btn-cancel-modal').addEventListener('click', closeNoteModal);
-      document.getElementById('note-modal-backdrop').addEventListener('click', (e) => {
-        if (e.target.id === 'note-modal-backdrop') closeNoteModal();
-      });
-
+      document.getElementById('note-modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'note-modal-backdrop') closeNoteModal(); });
       document.getElementById('input-date').addEventListener('change', updateModalTimestampPreview);
       document.getElementById('input-time').addEventListener('change', updateModalTimestampPreview);
-
-      document.getElementById('btn-toggle-voice').addEventListener('click', () => {
-        if (state.isRecording) stopRecording();
-        else startRecording();
-      });
-
-      document.getElementById('input-detail').addEventListener('input', (e) => {
-        if (!state.editingNoteId) parseVoiceCommands(e.target.value, false);
-      });
-
+      document.getElementById('btn-toggle-voice').addEventListener('click', () => { if (state.isRecording) stopRecording(); else startRecording(); });
+      document.getElementById('input-detail').addEventListener('input', (e) => { if (!state.editingNoteId) parseVoiceCommands(e.target.value, false); });
       document.getElementById('btn-add-category').addEventListener('click', async () => {
         const input = document.getElementById('input-new-category');
-        if (await addCustomCategory(input.value)) {
-          input.value = '';
-        }
+        if (await addCustomCategory(input.value)) input.value = '';
       });
 
       document.getElementById('note-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        stopRecording();
-
-        const rawDetail = document.getElementById('input-detail').value.trim();
-        if (!rawDetail) return;
-
+        e.preventDefault(); stopRecording();
+        const rawDetail = document.getElementById('input-detail').value.trim(); if (!rawDetail) return;
         const detail = await parseVoiceCommands(rawDetail, true);
         const words = detail.split(/\s+/).slice(0, 6).join(' ');
         const label = words.length < detail.length ? `${words}...` : words;
-
         const nature = document.getElementById('input-nature').value;
         const category = document.getElementById('input-category').value;
         const dateVal = document.getElementById('input-date').value || toDateKey(new Date());
         const timeVal = document.getElementById('input-time').value || toTimeInputString(new Date());
-        const chosenDate = buildDateFromInputs(dateVal, timeVal);
-
-        const payload = {
-          label,
-          detail,
-          nature,
-          category,
-          createdAt: chosenDate.toISOString(),
-          dateKey: dateVal
-        };
-
-        if (state.editingNoteId) {
-          await saveNoteToStore(payload, state.editingNoteId);
-          showToast('Pensée mise à jour');
-        } else {
-          await saveNoteToStore(payload);
-          showToast('Pensée enregistrée');
-        }
+        const payload = { label, detail, nature, category, createdAt: buildDateFromInputs(dateVal, timeVal).toISOString(), dateKey: dateVal };
+        if (state.editingNoteId) { await saveNoteToStore(payload, state.editingNoteId); showToast('Pensée mise à jour'); }
+        else { await saveNoteToStore(payload); showToast('Pensée enregistrée'); }
         closeNoteModal();
       });
 
       document.getElementById('btn-cancel-delete').addEventListener('click', closeDeleteModal);
       document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
-        if (state.pendingDeleteId) {
-          await deleteNoteFromStore(state.pendingDeleteId);
-          showToast('Note supprimée');
-        }
+        if (state.pendingDeleteId) { await deleteNoteFromStore(state.pendingDeleteId); showToast('Note supprimée'); }
         closeDeleteModal();
       });
 
       window.addEventListener('pagehide', flushLocalStorageSync);
       window.addEventListener('beforeunload', flushLocalStorageSync);
-
       bindDelegatedEvents();
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      lockPortraitOrientation();
-      initTheme();
-      updateHeaderDate();
-      populateFormSelects();
-      populateShoppingAisleSelect();
-      bindEvents();
-      initHorizontalSwipe();
-      await initLocalStorage();
-      fetchJoueWeather(false);
-
+      lockPortraitOrientation(); initTheme(); updateHeaderDate();
+      populateFormSelects(); populateShoppingAisleSelect();
+      bindEvents(); initHorizontalSwipe(); await initLocalStorage(); fetchJoueWeather(false);
       const params = new URLSearchParams(window.location.search);
       if (params.get('vocal') === '1') {
         window.history.replaceState({}, document.title, window.location.pathname);
