@@ -48,13 +48,7 @@
   </script>
 
   <style>
-    html, body {
-      height: 100%;
-      width: 100%;
-      margin: 0;
-      padding: 0;
-    }
-
+    html, body { height: 100%; width: 100%; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -62,24 +56,10 @@
       overscroll-behavior-y: auto;
       touch-action: pan-y;
     }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
 
-    h1, h2, h3 {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    }
-
-    .gemini-gradient {
-      background: linear-gradient(135deg, #4285F4 0%, #9B72CB 52%, #D96570 100%);
-    }
-
-    .gemini-gradient-soft {
-      background: linear-gradient(135deg, rgba(66,133,244,0.12) 0%, rgba(155,114,203,0.12) 52%, rgba(217,101,112,0.12) 100%);
-    }
-
-    .gemini-text-gradient {
-      background: linear-gradient(90deg, #4285F4 0%, #9B72CB 55%, #D96570 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .gemini-gradient { background: linear-gradient(135deg, #4285F4 0%, #9B72CB 52%, #D96570 100%); }
+    .gemini-gradient-soft { background: linear-gradient(135deg, rgba(66,133,244,0.12) 0%, rgba(155,114,203,0.12) 52%, rgba(217,101,112,0.12) 100%); }
 
     #main-swipe-area {
       overscroll-behavior-x: none;
@@ -87,59 +67,90 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    .safe-top {
-      padding-top: max(0.75rem, env(safe-area-inset-top));
-    }
-    .safe-bottom-nav {
-      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-    }
-    .safe-sheet-bottom {
-      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
-    }
+    .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+    .safe-bottom-nav { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+    .safe-sheet-bottom { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     @keyframes wave {
       0%, 100% { transform: scaleY(0.35); }
       50% { transform: scaleY(1); }
     }
-    .voice-bar {
-      animation: wave 0.9s ease-in-out infinite;
-    }
+    .voice-bar { animation: wave 0.9s ease-in-out infinite; }
     .voice-bar:nth-child(2) { animation-delay: 0.15s; }
     .voice-bar:nth-child(3) { animation-delay: 0.3s; }
     .voice-bar:nth-child(4) { animation-delay: 0.45s; }
     .voice-bar:nth-child(5) { animation-delay: 0.2s; }
 
-    .sheet-enter {
-      transform: translateY(100%);
-    }
-    .sheet-open {
-      transform: translateY(0);
-    }
+    .sheet-enter { transform: translateY(100%); }
+    .sheet-open { transform: translateY(0); }
 
     .material-symbols-rounded {
       font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
       user-select: none;
     }
 
-    #landscape-lock {
-      display: none;
-    }
+    #landscape-lock { display: none; }
     @media screen and (orientation: landscape) and (max-height: 550px) {
-      #landscape-lock {
-        display: flex;
-      }
-      #app-viewport {
-        display: none;
-      }
+      #landscape-lock { display: flex; }
+      #app-viewport { display: none; }
     }
+
+    /* Styles spécifiques vue Suivi (courses) */
+    .suivi-chart-wrap {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      align-items: end;
+      height: 158px;
+      padding-top: 18px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+    }
+    .suivi-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .suivi-bar-val {
+      font-size: 9px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .suivi-bar-track {
+      width: 100%;
+      max-width: 30px;
+      height: 102px;
+      background: rgba(61, 140, 128, 0.14);
+      border-radius: 6px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .suivi-bar-fill {
+      width: 100%;
+      background: #3d8c80;
+      border-radius: 6px;
+      transition: height 0.25s ease, opacity 0.2s ease;
+    }
+    .dark .suivi-bar-fill { background: #4aa899; }
+    .suivi-bar-col.dimmed .suivi-bar-fill { opacity: 0.28; }
+    .suivi-bar-col.selected .suivi-bar-fill { outline: 2px solid currentColor; outline-offset: -2px; }
+    .suivi-bar-label {
+      margin-top: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.75;
+    }
+    .suivi-bar-col.selected .suivi-bar-label { color: #3d8c80; opacity: 1; }
+    .dark .suivi-bar-col.selected .suivi-bar-label { color: #4aa899; }
   </style>
 </head>
 <body class="bg-[#E8EEF7] dark:bg-[#0D0D0E] text-[#1F1F1F] dark:text-[#E3E3E3] transition-colors duration-200">
@@ -171,7 +182,6 @@
             <h1 class="text-base font-bold tracking-tight leading-tight truncate text-[#1F1F1F] dark:text-[#E3E3E3]">Mon app</h1>
           </div>
 
-          <!-- Date du jour centrée en haut -->
           <div class="shrink-0">
             <span id="header-today-date" class="inline-block px-3 py-1 rounded-full bg-[#E9EEF6] dark:bg-[#1E1F20] border border-black/[0.05] dark:border-white/[0.08] text-[11px] font-semibold text-[#0B57D0] dark:text-[#A8C7FA] capitalize">
               Aujourd'hui
@@ -197,7 +207,7 @@
         </div>
       </header>
 
-      <!-- Zone de contenu principal scrollable (compatible swipe gauche / droite) -->
+      <!-- Zone de contenu principal scrollable -->
       <main id="main-swipe-area" class="flex-1 min-h-0 overflow-y-auto px-4 pt-3.5 pb-5 space-y-4 no-scrollbar">
 
         <!-- ==================== VUE 1 : TABLEAU DE BORD ==================== -->
@@ -228,7 +238,7 @@
             </button>
           </div>
 
-          <!-- Encart Éphéméride & Anniversaires (Agenda) -->
+          <!-- Encart Éphéméride & Anniversaires -->
           <div class="bg-white dark:bg-[#1E1F20] rounded-3xl p-4 border border-black/[0.05] dark:border-white/[0.06] shadow-xs space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
@@ -272,8 +282,6 @@
 
         <!-- ==================== VUE 2 : LISTE DE COURSES ==================== -->
         <section id="view-shopping" class="hidden space-y-4">
-
-          <!-- Formulaire d'ajout express (texte + micro) -->
           <div class="bg-white dark:bg-[#1E1F20] rounded-3xl p-4 border border-black/[0.05] dark:border-white/[0.06] shadow-xs space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2.5">
@@ -313,10 +321,8 @@
             </form>
           </div>
 
-          <!-- Articles restants à acheter -->
           <div id="shopping-pending-list" class="space-y-3"></div>
 
-          <!-- Section articles cochés ("Dans le panier") -->
           <div id="shopping-checked-wrapper" class="hidden space-y-2.5 pt-2">
             <div class="flex items-center justify-between px-1">
               <h3 id="shopping-checked-title" class="text-xs font-bold uppercase tracking-wider text-[#5E5E5E] dark:text-[#8E918F]">
@@ -330,12 +336,10 @@
             </div>
             <div id="shopping-checked-list" class="space-y-1.5"></div>
           </div>
-
         </section>
 
         <!-- ==================== VUE 3 : CALENDRIER ==================== -->
         <section id="view-calendar" class="hidden space-y-4">
-
           <div class="bg-white dark:bg-[#1E1F20] rounded-3xl p-4 border border-black/[0.05] dark:border-white/[0.06] shadow-xs">
             <div class="flex items-center justify-between mb-4">
               <button id="btn-prev-month" type="button" class="p-2 rounded-full hover:bg-[#F0F4F9] dark:hover:bg-[#28292A] transition active:scale-95">
@@ -381,11 +385,119 @@
               </button>
             </div>
 
-            <!-- Cartes d'anniversaires du jour sélectionné -->
             <div id="calendar-day-birthdays" class="space-y-2"></div>
-
-            <!-- Notes du jour sélectionné -->
             <div id="calendar-day-notes" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VUE 4 : SUIVI DES COURSES (2021–2027) ==================== -->
+        <section id="view-suivi" class="hidden space-y-3.5">
+
+          <!-- Graphique & métriques -->
+          <div class="bg-white dark:bg-[#1E1F20] rounded-3xl p-4 border border-black/[0.05] dark:border-white/[0.06] shadow-xs space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-[#3d8c80] dark:text-[#4aa899]">Suivi Running &amp; Trail</p>
+                <h2 id="suivi-chart-title" class="text-sm font-bold truncate">Évolution — Kilomètres</h2>
+              </div>
+              <button id="btn-toggle-race-form" type="button"
+                class="px-3 py-1.5 rounded-full bg-[#3d8c80] dark:bg-[#4aa899] text-white dark:text-[#0f1413] text-[11px] font-bold flex items-center gap-1 shrink-0 transition active:scale-95">
+                <span class="material-symbols-rounded text-[15px]">add</span>
+                <span>Course</span>
+              </button>
+            </div>
+
+            <div id="suivi-metric-pills" class="grid grid-cols-4 gap-1 bg-[#F0F4F9] dark:bg-[#28292A] p-1 rounded-xl">
+              <button type="button" data-metric="kms" class="suivi-pill py-1.5 rounded-lg text-[11px] font-bold bg-[#3d8c80] dark:bg-[#4aa899] text-white dark:text-[#0f1413]">Kms</button>
+              <button type="button" data-metric="dplus" class="suivi-pill py-1.5 rounded-lg text-[11px] font-semibold text-[#5E5E5E] dark:text-[#C4C7C5]">D+</button>
+              <button type="button" data-metric="prix" class="suivi-pill py-1.5 rounded-lg text-[11px] font-semibold text-[#5E5E5E] dark:text-[#C4C7C5]">Prix (€)</button>
+              <button type="button" data-metric="allure" class="suivi-pill py-1.5 rounded-lg text-[11px] font-semibold text-[#5E5E5E] dark:text-[#C4C7C5]">Allure</button>
+            </div>
+
+            <div id="suivi-bar-chart" class="suivi-chart-wrap"></div>
+          </div>
+
+          <!-- Formulaire ajout course (repliable) -->
+          <div id="suivi-form-card" class="hidden bg-white dark:bg-[#1E1F20] rounded-3xl p-4 border border-[#3d8c80]/30 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold">Ajouter une course</h3>
+              <button id="btn-close-race-form" type="button" class="p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10">
+                <span class="material-symbols-rounded text-[18px]">close</span>
+              </button>
+            </div>
+            <div id="suivi-save-alert" class="hidden px-3 py-2 rounded-xl bg-[#dcfce7] text-[#166534] text-xs font-semibold">
+              Course ajoutée !
+            </div>
+            <form id="suivi-race-form" class="space-y-2.5">
+              <input id="rf-course" type="text" required placeholder="Nom de la course *"
+                class="w-full px-3.5 py-2 rounded-xl bg-[#F0F4F9] dark:bg-[#28292A] text-sm focus:outline-none focus:ring-2 focus:ring-[#3d8c80]/40" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="rf-date" type="date" required class="px-3 py-2 rounded-xl bg-[#F0F4F9] dark:bg-[#28292A] text-xs" />
+                <input id="rf-prix" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Prix (€)" class="px-3 py-2 rounded-xl bg-[#F0F4F9] dark:bg-[#28292A] text-xs" />
+                <input id="rf-kms" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Kms" class="px-3 py-2 rounded-xl bg-[#F0F4F9] dark:bg-[#28292A] text-xs" />
+                <input id="rf-temps" type="text" placeholder="Temps (H:MM:SS)" class="px-3 py-2 rounded-xl bg-[#F0F4F9] dark:bg-[#28292A] text-xs" />
+                <input id="rf-dplus" type="number" step="1" min="0" inputmode="numeric" placeholder="D+ (m)" class="px-3 py-2 rounded-xl bg-[#F0F4F9] dark:bg-[#28292A] text-xs" />
+                <input id="rf-dossard" type="text" placeholder="N° Dossard" class="px-3 py-2 rounded-xl bg-[#F0F4F9] dark:bg-[#28292A] text-xs" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <select id="rf-statut" class="px-3 py-2 rounded-xl bg-[#F0F4F9] dark:bg-[#28292A] text-xs">
+                  <option value="CLASSÉ">Classé</option>
+                  <option value="NC">NC</option>
+                  <option value="DNS">DNS</option>
+                  <option value="DNF">DNF</option>
+                  <option value="sans chrono">Sans chrono</option>
+                </select>
+                <input id="rf-allure" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Allure (auto)" class="px-3 py-2 rounded-xl bg-[#F0F4F9] dark:bg-[#28292A] text-xs" />
+              </div>
+              <div id="rf-rank-wrap" class="grid grid-cols-2 gap-2">
+                <input id="rf-classement" type="number" step="1" min="1" inputmode="numeric" placeholder="Classement" class="px-3 py-2 rounded-xl bg-[#F0F4F9] dark:bg-[#28292A] text-xs" />
+                <input id="rf-finishers" type="number" step="1" min="1" inputmode="numeric" placeholder="Finishers" class="px-3 py-2 rounded-xl bg-[#F0F4F9] dark:bg-[#28292A] text-xs" />
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-xs text-[#5E5E5E] dark:text-[#8E918F]">Position : <strong id="rf-preview-pos">—</strong></span>
+                <button type="submit" class="px-4 py-2 rounded-full bg-[#3d8c80] dark:bg-[#4aa899] text-white dark:text-[#0f1413] text-xs font-bold">
+                  Enregistrer
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Bilan par année -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#5E5E5E] dark:text-[#8E918F]">Bilan par année</h3>
+              <button id="suivi-reset-year-btn" type="button" class="hidden text-[11px] font-bold text-[#3d8c80] dark:text-[#4aa899] hover:underline">
+                Toutes les années
+              </button>
+            </div>
+            <div id="suivi-years-grid" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- Filtres DNS / DNF + cumul + recherche -->
+          <div class="bg-white dark:bg-[#1E1F20] rounded-3xl p-4 border border-black/[0.05] dark:border-white/[0.06] shadow-xs space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="suivi-list-title" class="text-sm font-bold">Toutes les courses</h3>
+              <div class="flex items-center gap-1.5">
+                <button id="suivi-export-csv-btn" type="button" class="px-2.5 py-1 rounded-full bg-[#F0F4F9] dark:bg-[#28292A] text-[11px] font-semibold">CSV</button>
+                <button id="suivi-reset-data-btn" type="button" class="px-2.5 py-1 rounded-full bg-[#F0F4F9] dark:bg-[#28292A] text-[11px] font-semibold">Reset</button>
+              </div>
+            </div>
+
+            <input id="suivi-search-input" type="search" placeholder="Rechercher une course..."
+              class="w-full px-3.5 py-2 rounded-full bg-[#F0F4F9] dark:bg-[#28292A] text-sm focus:outline-none focus:ring-2 focus:ring-[#3d8c80]/30" />
+
+            <div class="flex flex-wrap gap-1.5" id="suivi-status-filters">
+              <button type="button" data-status="ALL" class="suivi-chip px-3 py-1 rounded-full text-[11px] font-bold bg-[#3d8c80] text-white">Toutes</button>
+              <button type="button" data-status="DNS" id="suivi-dns-chip" class="suivi-chip px-3 py-1 rounded-full text-[11px] font-bold bg-[#F0F4F9] dark:bg-[#28292A] text-[#b91c1c] dark:text-[#fca5a5]">DNS (0)</button>
+              <button type="button" data-status="DNF" id="suivi-dnf-chip" class="suivi-chip px-3 py-1 rounded-full text-[11px] font-bold bg-[#F0F4F9] dark:bg-[#28292A] text-[#5E5E5E] dark:text-[#C4C7C5]">DNF (0)</button>
+            </div>
+
+            <div id="suivi-dns-summary" class="hidden flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-[#fee2e2] dark:bg-[#7f1d1d]/40 text-[#b91c1c] dark:text-[#fca5a5] text-xs font-bold tabular-nums">
+              <span id="suivi-dns-total-label">Montant cumulé DNS : 0,00 €</span>
+              <small id="suivi-dns-sub-label" class="font-semibold opacity-90"></small>
+            </div>
+
+            <div id="suivi-races-cards" class="space-y-2.5"></div>
           </div>
 
         </section>
@@ -432,11 +544,10 @@
           <span class="text-[9.5px] font-semibold">Sport</span>
         </a>
 
-        <button id="nav-filters" type="button"
-          class="relative flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-full text-[#444746] dark:text-[#C4C7C5] hover:bg-black/5 dark:hover:bg-white/5 transition active:scale-95">
-          <span class="material-symbols-rounded text-[20px]">tune</span>
-          <span class="text-[9.5px] font-semibold">Filtres</span>
-          <span id="filter-active-dot" class="hidden absolute top-1 right-1.5 w-2 h-2 rounded-full bg-[#D96570]"></span>
+        <button id="nav-suivi" type="button"
+          class="flex flex-col items-center gap-0.5 py-1.5 px-2 rounded-full text-[#444746] dark:text-[#C4C7C5] hover:bg-black/5 dark:hover:bg-white/5 transition active:scale-95">
+          <span class="material-symbols-rounded text-[20px]">monitoring</span>
+          <span class="text-[9.5px] font-semibold">Suivi</span>
         </button>
       </nav>
 
@@ -448,7 +559,6 @@
         <div class="flex justify-center pt-3 pb-1 sm:hidden">
           <div class="w-10 h-1.5 rounded-full bg-black/15 dark:bg-white/20"></div>
         </div>
-
         <div class="px-5 py-3 border-b border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between">
           <div class="flex items-center gap-2.5">
             <span class="material-symbols-rounded text-[#9B72CB] text-[22px]">cake</span>
@@ -461,7 +571,6 @@
             <span class="material-symbols-rounded text-[20px]">close</span>
           </button>
         </div>
-
         <div class="p-5 safe-sheet-bottom overflow-y-auto space-y-4">
           <form id="birthday-add-form" class="bg-white dark:bg-[#28292A] p-3.5 rounded-3xl border border-black/[0.05] dark:border-white/[0.06] space-y-2.5">
             <p class="text-[11px] font-semibold uppercase tracking-wider text-[#5E5E5E] dark:text-[#8E918F]">Ajouter un anniversaire</p>
@@ -477,60 +586,7 @@
               Enregistrer l'anniversaire
             </button>
           </form>
-
           <div id="birthdays-manage-list" class="space-y-2"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== BOTTOM SHEET : RECHERCHE & FILTRES ==================== -->
-    <div id="filter-modal-backdrop" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
-      <div id="filter-modal-sheet" class="w-full max-w-md bg-[#F8FAFD] dark:bg-[#1E1F20] border-t sm:border border-black/[0.06] dark:border-white/[0.08] rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl max-h-[88dvh] flex flex-col transition-transform duration-300 sheet-enter">
-
-        <div class="flex justify-center pt-3 pb-1 sm:hidden">
-          <div class="w-10 h-1.5 rounded-full bg-black/15 dark:bg-white/20"></div>
-        </div>
-
-        <div class="px-5 py-3 border-b border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-rounded text-[#1A73E8] dark:text-[#A8C7FA] text-[22px]">tune</span>
-            <h2 class="text-base font-bold">Recherche &amp; Filtres</h2>
-          </div>
-          <button id="btn-close-filter-modal" type="button" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-[#5E5E5E] dark:text-[#C4C7C5]">
-            <span class="material-symbols-rounded text-[20px]">close</span>
-          </button>
-        </div>
-
-        <div class="p-5 safe-sheet-bottom overflow-y-auto space-y-4">
-          <div class="relative">
-            <span class="material-symbols-rounded absolute left-4 top-1/2 -translate-y-1/2 text-[#5E5E5E] dark:text-[#8E918F] text-[20px]">search</span>
-            <input id="search-input" type="text" placeholder="Rechercher par détail, nature, catégorie..."
-              class="w-full pl-11 pr-10 py-3 rounded-full bg-white dark:bg-[#28292A] border border-black/[0.06] dark:border-white/[0.08] text-base focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30 focus:border-[#1A73E8] transition" />
-            <button id="btn-clear-search" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#5E5E5E] hover:text-[#1F1F1F] dark:hover:text-white">
-              <span class="material-symbols-rounded text-[18px]">close</span>
-            </button>
-          </div>
-
-          <div class="space-y-2">
-            <span class="block text-xs font-semibold text-[#5E5E5E] dark:text-[#8E918F] uppercase tracking-wider px-1">Nature</span>
-            <div id="filter-natures" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
-          <div class="space-y-2">
-            <span class="block text-xs font-semibold text-[#5E5E5E] dark:text-[#8E918F] uppercase tracking-wider px-1">Catégories</span>
-            <div id="filter-categories" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
-          <div class="pt-2 flex gap-2.5">
-            <button id="btn-reset-filters" type="button"
-              class="flex-1 py-3 rounded-full bg-[#E9EEF6] dark:bg-[#28292A] text-[#1F1F1F] dark:text-[#E3E3E3] text-sm font-semibold hover:opacity-90 transition">
-              Réinitialiser
-            </button>
-            <button id="btn-apply-filters" type="button"
-              class="flex-1 py-3 rounded-full bg-[#1A73E8] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] text-sm font-semibold shadow-sm transition active:scale-[0.98]">
-              Voir les notes
-            </button>
-          </div>
         </div>
       </div>
     </div>
@@ -538,11 +594,9 @@
     <!-- ==================== BOTTOM SHEET : CAPTURE / ÉDITION ==================== -->
     <div id="note-modal-backdrop" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
       <div id="note-modal-sheet" class="w-full max-w-md bg-[#F8FAFD] dark:bg-[#1E1F20] border-t sm:border border-black/[0.06] dark:border-white/[0.08] rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl max-h-[92dvh] flex flex-col transition-transform duration-300 sheet-enter">
-
         <div class="flex justify-center pt-3 pb-1 sm:hidden">
           <div class="w-10 h-1.5 rounded-full bg-black/15 dark:bg-white/20"></div>
         </div>
-
         <div class="px-5 py-3 border-b border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h2 id="modal-title" class="text-base font-bold">Nouvelle pensée</h2>
@@ -559,10 +613,7 @@
             </button>
           </div>
         </div>
-
         <form id="note-form" class="p-5 safe-sheet-bottom overflow-y-auto space-y-4">
-
-          <!-- Zone Dictée Vocale -->
           <div id="voice-box" class="rounded-3xl gemini-gradient-soft border border-[#4285F4]/25 dark:border-[#A8C7FA]/25 p-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <button id="btn-toggle-voice" type="button"
@@ -574,7 +625,6 @@
                 <p id="voice-hint-text" class="text-[11px] text-[#5E5E5E] dark:text-[#C4C7C5] leading-snug">Dites votre pensée puis « catégorie ... »</p>
               </div>
             </div>
-
             <div id="voice-waves" class="hidden items-center gap-1 h-6 pr-1">
               <span class="voice-bar w-1 h-full rounded-full bg-[#4285F4]"></span>
               <span class="voice-bar w-1 h-full rounded-full bg-[#9B72CB]"></span>
@@ -584,7 +634,6 @@
             </div>
           </div>
 
-          <!-- Détail -->
           <div>
             <label for="input-detail" class="block text-xs font-semibold text-[#444746] dark:text-[#C4C7C5] mb-1.5 px-1">Détail de la pensée / note *</label>
             <textarea id="input-detail" rows="3" required placeholder="Dictez ou écrivez votre pensée ici..."
@@ -595,54 +644,37 @@
             </p>
           </div>
 
-          <!-- Date et heure de la pensée -->
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="input-date" class="block text-xs font-semibold text-[#444746] dark:text-[#C4C7C5] mb-1.5 px-1">Date</label>
-              <input id="input-date" type="date" required
-                class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#28292A] border border-black/[0.06] dark:border-white/[0.08] text-sm focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30" />
+              <input id="input-date" type="date" required class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#28292A] border border-black/[0.06] dark:border-white/[0.08] text-sm" />
             </div>
             <div>
               <label for="input-time" class="block text-xs font-semibold text-[#444746] dark:text-[#C4C7C5] mb-1.5 px-1">Heure</label>
-              <input id="input-time" type="time" required
-                class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#28292A] border border-black/[0.06] dark:border-white/[0.08] text-sm focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30" />
+              <input id="input-time" type="time" required class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#28292A] border border-black/[0.06] dark:border-white/[0.08] text-sm" />
             </div>
           </div>
 
-          <!-- Nature & Catégorie -->
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="input-nature" class="block text-xs font-semibold text-[#444746] dark:text-[#C4C7C5] mb-1.5 px-1">Nature</label>
-              <select id="input-nature"
-                class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#28292A] border border-black/[0.06] dark:border-white/[0.08] text-sm focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30">
-              </select>
+              <select id="input-nature" class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#28292A] border border-black/[0.06] dark:border-white/[0.08] text-sm"></select>
             </div>
             <div>
               <label for="input-category" class="block text-xs font-semibold text-[#444746] dark:text-[#C4C7C5] mb-1.5 px-1">Catégorie</label>
-              <select id="input-category"
-                class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#28292A] border border-black/[0.06] dark:border-white/[0.08] text-sm focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30">
-              </select>
+              <select id="input-category" class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#28292A] border border-black/[0.06] dark:border-white/[0.08] text-sm"></select>
             </div>
           </div>
 
-          <!-- Ajout rapide d'une catégorie personnalisée -->
           <div class="flex items-center gap-2">
             <input id="input-new-category" type="text" placeholder="Nouvelle catégorie personnalisée..."
-              class="flex-1 px-4 py-2 rounded-full bg-white dark:bg-[#28292A] border border-black/[0.06] dark:border-white/[0.08] text-sm focus:outline-none focus:ring-2 focus:ring-[#9B72CB]/30" />
-            <button id="btn-add-category" type="button"
-              class="px-4 py-2.5 rounded-full bg-[#F3E8FD] dark:bg-[#3C2B4D] text-[#7627BB] dark:text-[#D7AEFB] text-xs font-semibold transition active:scale-95">
-              + Ajouter
-            </button>
+              class="flex-1 px-4 py-2 rounded-full bg-white dark:bg-[#28292A] border border-black/[0.06] dark:border-white/[0.08] text-sm" />
+            <button id="btn-add-category" type="button" class="px-4 py-2.5 rounded-full bg-[#F3E8FD] dark:bg-[#3C2B4D] text-[#7627BB] dark:text-[#D7AEFB] text-xs font-semibold">+ Ajouter</button>
           </div>
 
-          <!-- Boutons d'action -->
           <div class="pt-2 flex gap-2.5">
-            <button id="btn-cancel-modal" type="button"
-              class="flex-1 py-3.5 rounded-full bg-[#E9EEF6] dark:bg-[#28292A] text-[#1F1F1F] dark:text-[#E3E3E3] text-sm font-semibold transition">
-              Annuler
-            </button>
-            <button id="btn-save-note" type="submit"
-              class="flex-1 py-3.5 rounded-full bg-[#1A73E8] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] text-sm font-semibold shadow-sm transition active:scale-[0.98] flex items-center justify-center gap-1.5">
+            <button id="btn-cancel-modal" type="button" class="flex-1 py-3.5 rounded-full bg-[#E9EEF6] dark:bg-[#28292A] text-sm font-semibold">Annuler</button>
+            <button id="btn-save-note" type="submit" class="flex-1 py-3.5 rounded-full bg-[#1A73E8] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] text-sm font-semibold flex items-center justify-center gap-1.5">
               <span class="material-symbols-rounded text-[18px]">save</span>
               <span>Enregistrer</span>
             </button>
@@ -661,38 +693,32 @@
             </div>
             <h3 class="text-base font-bold">Mes données locales</h3>
           </div>
-          <button id="btn-close-backup" type="button" class="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-[#5E5E5E] dark:text-[#C4C7C5]">
+          <button id="btn-close-backup" type="button" class="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10">
             <span class="material-symbols-rounded text-[18px]">close</span>
           </button>
         </div>
-
         <p class="text-xs text-[#5E5E5E] dark:text-[#C4C7C5] leading-relaxed">
-          Vos pensées, courses et anniversaires sont enregistrés sur votre appareil. Exportez une copie de secours en cas de changement d'appareil.
+          Pensées, courses, anniversaires et suivi des courses sont sauvegardés localement.
         </p>
-
         <div class="space-y-2.5">
-          <button id="btn-export-timestamped" type="button"
-            class="w-full py-3 px-4 rounded-full gemini-gradient text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition active:scale-[0.99]">
+          <button id="btn-export-timestamped" type="button" class="w-full py-3 px-4 rounded-full gemini-gradient text-white text-xs font-semibold flex items-center justify-center gap-2">
             <span class="material-symbols-rounded text-[18px]">save_as</span>
-            Sauvegarde horodatée (mespensees)
+            Sauvegarde horodatée
           </button>
-
-          <button id="btn-export-json" type="button"
-            class="w-full py-3 px-4 rounded-full bg-[#1A73E8] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-[0.99]">
+          <button id="btn-export-json" type="button" class="w-full py-3 px-4 rounded-full bg-[#1A73E8] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] text-xs font-semibold flex items-center justify-center gap-2">
             <span class="material-symbols-rounded text-[18px]">download</span>
-            Exporter mes données (.json)
+            Exporter (.json)
           </button>
-
-          <label class="w-full py-3 px-4 rounded-full bg-[#E9EEF6] dark:bg-[#28292A] hover:opacity-90 text-[#1F1F1F] dark:text-[#E3E3E3] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition">
+          <label class="w-full py-3 px-4 rounded-full bg-[#E9EEF6] dark:bg-[#28292A] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer">
             <span class="material-symbols-rounded text-[18px] text-[#7627BB] dark:text-[#D7AEFB]">upload</span>
-            Importer une sauvegarde (.json)
+            Importer (.json)
             <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
           </label>
         </div>
       </div>
     </div>
 
-    <!-- ==================== MODALE CONFIRMATION SUPPRESSION ==================== -->
+    <!-- ==================== MODALE CONFIRMATION SUPPRESSION NOTE ==================== -->
     <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
       <div class="w-full max-w-xs bg-[#F8FAFD] dark:bg-[#1E1F20] border border-black/[0.06] dark:border-white/[0.08] rounded-[2rem] p-5 shadow-2xl space-y-4">
         <div class="flex items-center gap-3">
@@ -715,10 +741,8 @@
     <div id="toast" class="pointer-events-none opacity-0 translate-y-4 fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-[#1F1F1F] dark:bg-[#E3E3E3] text-[#F8FAFD] dark:text-[#131314] px-4 py-2.5 rounded-full text-xs font-semibold shadow-xl transition-all duration-300 whitespace-nowrap">
       Notification
     </div>
-
   </div>
 
-  <!-- ==================== LOGIQUE APPLICATIVE ==================== -->
   <script>
     const STORAGE_NOTES_KEY = 'mes_pensees_notes_v1';
     const STORAGE_CATS_KEY = 'mes_pensees_categories_v1';
@@ -726,6 +750,7 @@
     const STORAGE_BDAYS_KEY = 'mes_pensees_birthdays_v1';
     const STORAGE_SHOPPING_KEY = 'mes_pensees_shopping_v1';
     const STORAGE_WEATHER_KEY = 'mon_app_weather_joue_44440_v1';
+    const STORAGE_RACES_KEY = 'cap_courses_data_v1';
     const DIR_HANDLE_KEY = 'mon_app_backup_dir_handle_v1';
     const IDB_NAME = 'MesPenseesDB';
     const IDB_STORE = 'stateStore';
@@ -734,300 +759,141 @@
     const JOUE_LNG = -1.4174;
 
     const WMO_FR = {
-      0: { label: 'Ciel dégagé', icon: 'wb_sunny' },
-      1: { label: 'Peu nuageux', icon: 'partly_cloudy_day' },
-      2: { label: 'Partiellement nuageux', icon: 'partly_cloudy_day' },
-      3: { label: 'Couvert', icon: 'cloud' },
-      45: { label: 'Brouillard', icon: 'foggy' },
-      48: { label: 'Brouillard givrant', icon: 'foggy' },
-      51: { label: 'Bruine légère', icon: 'rainy' },
-      53: { label: 'Bruine modérée', icon: 'rainy' },
-      55: { label: 'Bruine dense', icon: 'rainy' },
-      61: { label: 'Pluie faible', icon: 'rainy' },
-      63: { label: 'Pluie modérée', icon: 'rainy' },
-      65: { label: 'Pluie forte', icon: 'rainy' },
-      80: { label: 'Averses faibles', icon: 'rainy' },
-      81: { label: 'Averses modérées', icon: 'rainy' },
-      82: { label: 'Averses violentes', icon: 'thunderstorm' },
-      95: { label: 'Orage', icon: 'thunderstorm' },
-      96: { label: 'Orage et grêle', icon: 'thunderstorm' },
-      99: { label: 'Orage violent', icon: 'thunderstorm' }
+      0: { label: 'Ciel dégagé', icon: 'wb_sunny' }, 1: { label: 'Peu nuageux', icon: 'partly_cloudy_day' },
+      2: { label: 'Partiellement nuageux', icon: 'partly_cloudy_day' }, 3: { label: 'Couvert', icon: 'cloud' },
+      45: { label: 'Brouillard', icon: 'foggy' }, 48: { label: 'Brouillard givrant', icon: 'foggy' },
+      51: { label: 'Bruine légère', icon: 'rainy' }, 53: { label: 'Bruine modérée', icon: 'rainy' },
+      55: { label: 'Bruine dense', icon: 'rainy' }, 61: { label: 'Pluie faible', icon: 'rainy' },
+      63: { label: 'Pluie modérée', icon: 'rainy' }, 65: { label: 'Pluie forte', icon: 'rainy' },
+      80: { label: 'Averses faibles', icon: 'rainy' }, 81: { label: 'Averses modérées', icon: 'rainy' },
+      82: { label: 'Averses violentes', icon: 'thunderstorm' }, 95: { label: 'Orage', icon: 'thunderstorm' },
+      96: { label: 'Orage et grêle', icon: 'thunderstorm' }, 99: { label: 'Orage violent', icon: 'thunderstorm' }
     };
 
     const SHOPPING_AISLES = [
-      {
-        id: '1. Entretien, Beauté & Lessive',
-        icon: '🧴',
-        subSteps: [
-          { label: 'Entretien & beauté', keywords: ['savon', 'gel douche', 'shampoing', 'shampooing', 'dentifrice', 'brosse', 'éponge', 'liquide vaisselle', 'tablette lave-vaisselle', 'lave-vaisselle', 'sac poubelle', 'déodorant', 'coton', 'javel', 'nettoyant', 'papier toilette', 'pq', 'sopalin', 'essuie-tout', 'crème hydratante', 'rasoir', 'entretien', 'beauté', 'hygiène', 'désodorisant', 'lingette'] },
-          { label: 'Mouchoirs', keywords: ['mouchoir', 'kleenex'] },
-          { label: 'Lessive', keywords: ['lessive', 'adoucissant', 'assouplissant', 'détachant', 'ariel', 'skip', 'persil', 'soupline'] }
-        ]
-      },
-      {
-        id: '2. Apéritif & Petit-déjeuner',
-        icon: '☕',
-        subSteps: [
-          { label: 'Chips', keywords: ['chips', 'tuiles', 'pringles', 'cacahuète', 'pistache', 'biscuit apéro', 'apéritif', 'bretzel', 'pop-corn'] },
-          { label: 'Café', keywords: ['café', 'dosette', 'capsule', 'nespresso', 'senseo', 'expresso', 'décaféiné', 'filtre à café'] },
-          { label: 'Compotes', keywords: ['compote', 'pom\'potes', 'pompote', 'purée de fruit'] },
-          { label: 'Pain de mie', keywords: ['pain de mie', 'pain mie', 'pain complet', 'pain brioché', 'harry\'s', 'harrys', 'biscotte', 'pain grillé', 'wrap', 'tortilla'] },
-          { label: 'Petits déjeuners', keywords: ['céréale', 'muesli', 'flocon d\'avoine', 'confiture', 'miel', 'nutella', 'pâte à tartiner', 'brioche', 'chocolat en poudre', 'nesquik', 'banania', 'thé', 'infusion', 'tisane', 'biscuit', 'madeleine', 'gâteau', 'petit déjeuner', 'petit-déjeuner', 'croissant', 'pain au chocolat', 'pain', 'baguette'] }
-        ]
-      },
-      {
-        id: '3. Épicerie salée & Monde',
-        icon: '🍝',
-        subSteps: [
-          { label: 'Conserves', keywords: ['conserve', 'boîte', 'haricot vert', 'petit pois', 'maïs', 'lentille', 'pois chiche', 'flageolet', 'ravioli', 'cassoulet', 'thon en boîte', 'sardine', 'maquereau', 'tomate pelée', 'concentré de tomate', 'coulis de tomate', 'champignon en boîte', 'cornichon', 'olive'] },
-          { label: 'Soupes', keywords: ['soupe', 'velouté', 'potage', 'bouillon', 'bouillon cube', 'knorr', 'liebig'] },
-          { label: 'Pâtes', keywords: ['pâte', 'spaghetti', 'penne', 'coquillette', 'tagliatelle', 'fusilli', 'macaroni', 'lasagne', 'gnocchi', 'nouille', 'farfalle'] },
-          { label: 'Riz', keywords: ['riz', 'basmati', 'thaï', 'risotto', 'semoule', 'boulgour', 'quinoa', 'blé', 'ebly'] },
-          { label: 'Sauces', keywords: ['sauce', 'ketchup', 'mayonnaise', 'moutarde', 'pesto', 'bolognaise', 'carbonara', 'vinaigrette', 'huile', 'vinaigre', 'sel', 'poivre', 'épice', 'herbe', 'sauce tomate', 'béchamel'] },
-          { label: 'Produits exotiques', keywords: ['exotique', 'sauce soja', 'soja', 'lait de coco', 'curry', 'colombo', 'nems', 'samoussa', 'nouille chinoise', 'wasabi', 'gingembre', 'épice du monde', 'mexicain', 'asiatique', 'tacos', 'fajitas', 'guacamole', 'houmous'] }
-        ]
-      },
-      {
-        id: '4. Fruits & Légumes',
-        icon: '🥬',
-        subSteps: [
-          { label: 'Fruits', keywords: ['pomme', 'banane', 'orange', 'citron', 'poire', 'fraise', 'framboise', 'myrtille', 'raisin', 'clémentine', 'mandarine', 'kiwi', 'mangue', 'ananas', 'melon', 'pastèque', 'pêche', 'nectarine', 'abricot', 'prune', 'cerise', 'fruit'] },
-          { label: 'Légumes', keywords: ['tomate', 'carotte', 'salade', 'laitue', 'courgette', 'oignon', 'ail', 'échalote', 'pomme de terre', 'patate', 'avocat', 'concombre', 'poivron', 'champignon', 'haricot', 'brocoli', 'chou', 'chou-fleur', 'poireau', 'navet', 'radis', 'épinard', 'aubergine', 'courge', 'potimarron', 'céleri', 'légume'] }
-        ]
-      },
-      {
-        id: '5. Boissons & Eau',
-        icon: '💧',
-        subSteps: [
-          { label: 'Eau', keywords: ['eau', 'cristaline', 'evian', 'vittel', 'volvic', 'hépar', 'badoit', 'perrier', 'san pellegrino', 'eau gazeuse', 'eau pétillante', 'pack d\'eau'] },
-          { label: 'Boissons', keywords: ['jus', 'coca', 'soda', 'sirop', 'bière', 'vin', 'cidre', 'limonade', 'oasis', 'ice tea'] }
-        ]
-      },
-      {
-        id: '6. Boucherie & Poissonnerie',
-        icon: '🥩',
-        subSteps: [
-          { label: 'Viandes', keywords: ['poulet', 'steak', 'viande', 'bœuf', 'boeuf', 'porc', 'saucisse', 'merguez', 'chipolata', 'escalope', 'dinde', 'rôti', 'jambon', 'lardon', 'canard', 'veau', 'agneau', 'côtelette', 'haché', 'cordon bleu', 'nuggets'] },
-          { label: 'Poissons', keywords: ['poisson', 'saumon', 'cabillaud', 'crevette', 'colin', 'lieu', 'truite', 'bar', 'dorade', 'daurade', 'moules', 'huître', 'coquille saint-jacques', 'surimi', 'saumon fumé', 'pavé de saumon', 'thon'] }
-        ]
-      },
-      {
-        id: '7. Frais, Fromages & Desserts',
-        icon: '🧀',
-        subSteps: [
-          { label: 'Fromage', keywords: ['fromage', 'râpé', 'gruyère', 'emmental', 'comté', 'camembert', 'brie', 'chèvre', 'mozzarella', 'parmesan', 'roquefort', 'raclette', 'reblochon', 'cantal', 'feta', 'kiri', 'vache qui rit', 'babybel', 'boursin', 'saint-moret', 'beurre', 'crème fraîche', 'lait', 'oeuf', 'œuf'] },
-          { label: 'Dessert', keywords: ['dessert', 'yaourt', 'danette', 'flan', 'mousse au chocolat', 'crème dessert', 'riz au lait', 'semoule au lait', 'tiramisu', 'île flottante', 'petit suisse', 'fromage blanc', 'actimel', 'liégeois', 'panna cotta', 'tarte'] }
-        ]
-      },
-      {
-        id: '8. Surgelés',
-        icon: '❄️',
-        subSteps: [
-          { label: 'Surgelés', keywords: ['surgelé', 'glace', 'frite', 'pizza', 'sorbet', 'bâtonnet', 'cône', 'magnum', 'haricot vert surgelé', 'poêlée', 'poisson pané'] }
-        ]
-      },
-      {
-        id: '9. Autre',
-        icon: '📦',
-        subSteps: []
-      }
+      { id: '1. Entretien, Beauté & Lessive', icon: '🧴', subSteps: [
+        { label: 'Entretien & beauté', keywords: ['savon', 'gel douche', 'shampoing', 'dentifrice', 'éponge', 'liquide vaisselle', 'lave-vaisselle', 'sac poubelle', 'déodorant', 'javel', 'papier toilette', 'sopalin'] },
+        { label: 'Mouchoirs', keywords: ['mouchoir', 'kleenex'] },
+        { label: 'Lessive', keywords: ['lessive', 'adoucissant', 'assouplissant', 'détachant'] }
+      ]},
+      { id: '2. Apéritif & Petit-déjeuner', icon: '☕', subSteps: [
+        { label: 'Chips', keywords: ['chips', 'cacahuète', 'biscuit apéro', 'apéritif'] },
+        { label: 'Café', keywords: ['café', 'dosette', 'capsule', 'nespresso'] },
+        { label: 'Compotes', keywords: ['compote'] },
+        { label: 'Pain de mie', keywords: ['pain de mie', 'biscotte', 'wrap'] },
+        { label: 'Petits déjeuners', keywords: ['céréale', 'confiture', 'miel', 'nutella', 'brioche', 'thé', 'biscuit', 'pain', 'baguette'] }
+      ]},
+      { id: '3. Épicerie salée & Monde', icon: '🍝', subSteps: [
+        { label: 'Conserves', keywords: ['conserve', 'haricot vert', 'maïs', 'lentille', 'thon en boîte', 'tomate pelée'] },
+        { label: 'Soupes', keywords: ['soupe', 'velouté', 'bouillon'] },
+        { label: 'Pâtes', keywords: ['pâte', 'spaghetti', 'penne', 'coquillette', 'tagliatelle'] },
+        { label: 'Riz', keywords: ['riz', 'semoule', 'quinoa'] },
+        { label: 'Sauces', keywords: ['sauce', 'ketchup', 'mayonnaise', 'moutarde', 'huile', 'vinaigre', 'sel', 'poivre'] },
+        { label: 'Produits exotiques', keywords: ['soja', 'lait de coco', 'curry', 'nems'] }
+      ]},
+      { id: '4. Fruits & Légumes', icon: '🥬', subSteps: [
+        { label: 'Fruits', keywords: ['pomme', 'banane', 'orange', 'citron', 'poire', 'fraise', 'raisin', 'kiwi'] },
+        { label: 'Légumes', keywords: ['tomate', 'carotte', 'salade', 'courgette', 'oignon', 'ail', 'pomme de terre', 'avocat', 'concombre'] }
+      ]},
+      { id: '5. Boissons & Eau', icon: '💧', subSteps: [
+        { label: 'Eau', keywords: ['eau', 'cristaline', 'evian', 'vittel', 'volvic', 'badoit'] },
+        { label: 'Boissons', keywords: ['jus', 'coca', 'soda', 'sirop', 'bière', 'vin'] }
+      ]},
+      { id: '6. Boucherie & Poissonnerie', icon: '🥩', subSteps: [
+        { label: 'Viandes', keywords: ['poulet', 'steak', 'viande', 'bœuf', 'porc', 'saucisse', 'jambon', 'lardon', 'dinde'] },
+        { label: 'Poissons', keywords: ['poisson', 'saumon', 'cabillaud', 'crevette', 'thon'] }
+      ]},
+      { id: '7. Frais, Fromages & Desserts', icon: '🧀', subSteps: [
+        { label: 'Fromage', keywords: ['fromage', 'gruyère', 'emmental', 'comté', 'camembert', 'beurre', 'crème fraîche', 'lait', 'oeuf'] },
+        { label: 'Dessert', keywords: ['dessert', 'yaourt', 'danette', 'flan', 'fromage blanc', 'tarte'] }
+      ]},
+      { id: '8. Surgelés', icon: '❄️', subSteps: [
+        { label: 'Surgelés', keywords: ['surgelé', 'glace', 'frite', 'pizza', 'sorbet'] }
+      ]},
+      { id: '9. Autre', icon: '📦', subSteps: [] }
     ];
 
-    const LEGACY_AISLE_MAP = {
-      'Entretien & Beauté': '1. Entretien, Beauté & Lessive',
-      'Mouchoirs': '1. Entretien, Beauté & Lessive',
-      'Lessive': '1. Entretien, Beauté & Lessive',
-      'Hygiène & Maison': '1. Entretien, Beauté & Lessive',
-      'Chips': '2. Apéritif & Petit-déjeuner',
-      'Café': '2. Apéritif & Petit-déjeuner',
-      'Compotes': '2. Apéritif & Petit-déjeuner',
-      'Pain de mie': '2. Apéritif & Petit-déjeuner',
-      'Petits déjeuners': '2. Apéritif & Petit-déjeuner',
-      'Boulangerie': '2. Apéritif & Petit-déjeuner',
-      'Conserves': '3. Épicerie salée & Monde',
-      'Soupes': '3. Épicerie salée & Monde',
-      'Pâtes': '3. Épicerie salée & Monde',
-      'Riz': '3. Épicerie salée & Monde',
-      'Sauces': '3. Épicerie salée & Monde',
-      'Produits exotiques': '3. Épicerie salée & Monde',
-      'Épicerie': '3. Épicerie salée & Monde',
-      'Fruits': '4. Fruits & Légumes',
-      'Légumes': '4. Fruits & Légumes',
-      'Fruits & Légumes': '4. Fruits & Légumes',
-      'Eau': '5. Boissons & Eau',
-      'Boissons': '5. Boissons & Eau',
-      'Viandes': '6. Boucherie & Poissonnerie',
-      'Poissons': '6. Boucherie & Poissonnerie',
-      'Boucherie & Poisson': '6. Boucherie & Poissonnerie',
-      'Fromage': '7. Frais, Fromages & Desserts',
-      'Dessert': '7. Frais, Fromages & Desserts',
-      'Frais & Crèmerie': '7. Frais, Fromages & Desserts',
-      'Surgelés': '8. Surgelés',
-      'Autre': '9. Autre'
-    };
-
-    function normalizeAisle(aisle) {
-      if (!aisle) return '9. Autre';
-      if (SHOPPING_AISLES.some(a => a.id === aisle)) return aisle;
-      return LEGACY_AISLE_MAP[aisle] || '9. Autre';
-    }
-
-    function classifyShoppingItem(itemName) {
-      const lower = itemName.toLowerCase().trim();
-      for (const theme of SHOPPING_AISLES) {
-        if (!theme.subSteps || theme.subSteps.length === 0) continue;
-        for (let stepIdx = 0; stepIdx < theme.subSteps.length; stepIdx++) {
-          const step = theme.subSteps[stepIdx];
-          if (step.keywords.some(kw => lower.includes(kw))) {
-            return { aisle: theme.id, subOrder: stepIdx, subLabel: step.label };
-          }
-        }
-      }
-      return { aisle: '9. Autre', subOrder: 99, subLabel: '' };
-    }
-
-    function getItemVisitPosition(item) {
-      const normalizedAisle = normalizeAisle(item.aisle);
-      const theme = SHOPPING_AISLES.find(a => a.id === normalizedAisle);
-      if (!theme || !theme.subSteps || theme.subSteps.length === 0) {
-        return { subOrder: 99, subLabel: '' };
-      }
-      const lower = (item.name || '').toLowerCase().trim();
-      for (let stepIdx = 0; stepIdx < theme.subSteps.length; stepIdx++) {
-        const step = theme.subSteps[stepIdx];
-        if (step.keywords.some(kw => lower.includes(kw))) {
-          return { subOrder: stepIdx, subLabel: step.label };
-        }
-      }
-      return {
-        subOrder: typeof item.subOrder === 'number' ? item.subOrder : 98,
-        subLabel: item.subLabel || ''
-      };
-    }
-
-    function populateShoppingAisleSelect() {
-      const sel = document.getElementById('shopping-aisle-select');
-      if (!sel) return;
-      sel.innerHTML = `<option value="auto">✨ Détection automatique (ordre visite)</option>` +
-        SHOPPING_AISLES.map(a => `<option value="${a.id}">${a.icon} ${a.id}</option>`).join('');
-    }
+    const INITIAL_RACES = [
+      { year: "2021", course: "BeeRun", date: "2021-10-09", prix: null, kms: 15.56, temps: "1:46:29", dplus: 128, dossard: "1168", allure: 6.51, classement: "NC", finishers: null },
+      { year: "2021", course: "TNT", date: "2021-11-27", prix: null, kms: 12.46, temps: "1:12:59", dplus: 100, dossard: "1295", allure: 5.51, classement: 276, finishers: 466 },
+      { year: "2021", course: "5KMS connecté ATHLE", date: "2021-12-19", prix: null, kms: 5.03, temps: "0:26:34", dplus: 40, dossard: "-", allure: 5.17, classement: "NC", finishers: "NC" },
+      { year: "2022", course: "Trail'R Run", date: "2022-01-23", prix: null, kms: 13.18, temps: "1:29:04", dplus: 228, dossard: "432", allure: 6.45, classement: 154, finishers: 375 },
+      { year: "2022", course: "Semi Marathon Paris", date: "2022-03-06", prix: null, kms: 21.27, temps: "2:01:52", dplus: 89, dossard: "38678", allure: 5.44, classement: 26790, finishers: 41351 },
+      { year: "2022", course: "Semi Marathon Brière", date: "2022-03-20", prix: null, kms: 21.00, temps: "2:07:04", dplus: 72, dossard: "996", allure: 6.03, classement: 1511, finishers: 1834 },
+      { year: "2022", course: "Trail St Michel Le Cloucq", date: "2022-03-26", prix: null, kms: 11.30, temps: "1:06:59", dplus: 257, dossard: "8", allure: 5.56, classement: 22, finishers: 74 },
+      { year: "2022", course: "Duathlon Les Touches", date: "2022-04-09", prix: 15.99, kms: 6.63, temps: "0:33:10", dplus: 34, dossard: "161", allure: 5.00, classement: "NC", finishers: "NC" },
+      { year: "2022", course: "Duathlon Les Touches", date: "2022-04-09", prix: null, kms: 6.49, temps: "0:42:23", dplus: 35, dossard: "161", allure: 6.31, classement: "NC", finishers: "NC" },
+      { year: "2022", course: "Semi Marathon Royan", date: "2022-05-21", prix: null, kms: 21.24, temps: "2:11:20", dplus: 89, dossard: "2775", allure: 6.11, classement: 951, finishers: 1452 },
+      { year: "2022", course: "Trail Coteau de la Logne", date: "2022-06-26", prix: null, kms: 19.83, temps: "2:04:35", dplus: 280, dossard: "362", allure: 6.17, classement: 114, finishers: 180 },
+      { year: "2022", course: "15KMS connecté Paris", date: "2022-08-26", prix: null, kms: 15.00, temps: "1:23:38", dplus: 5, dossard: "1287", allure: 5.35, classement: 228, finishers: 980 },
+      { year: "2022", course: "Rando Marsienne Trail 24kms", date: "2022-09-04", prix: null, kms: 24.68, temps: "2:49:57", dplus: 204, dossard: "1130", allure: 6.53, classement: "NC", finishers: "NC" },
+      { year: "2022", course: "BeeRun", date: "2022-10-08", prix: null, kms: 15.82, temps: "1:29:55", dplus: 127, dossard: "1005", allure: 5.41, classement: "NC", finishers: "NC" },
+      { year: "2022", course: "Trail Mauves Course U nature 18kms", date: "2022-11-02", prix: null, kms: 19.77, temps: "2:03:04", dplus: 325, dossard: "3046", allure: 6.14, classement: 267, finishers: 592 },
+      { year: "2022", course: "TNT", date: "2022-11-26", prix: null, kms: 12.20, temps: "0:58:38", dplus: 131, dossard: "1", allure: 4.45, classement: 68, finishers: 585 },
+      { year: "2023", course: "Trail'R'Run 25K", date: "2023-01-22", prix: 18.00, kms: 25.40, temps: "2:38:27", dplus: 485, dossard: "598", allure: 6.14, classement: 226, finishers: 341 },
+      { year: "2023", course: "Semi Marathon Brière", date: "2023-03-19", prix: null, kms: 21.30, temps: "1:51:27", dplus: 78, dossard: "1577", allure: 5.14, classement: 977, finishers: 1722 },
+      { year: "2023", course: "Trail St Michel Le Cloucq", date: "2023-04-01", prix: null, kms: 11.50, temps: "1:04:50", dplus: 293, dossard: "9", allure: 5.38, classement: 13, finishers: 80 },
+      { year: "2023", course: "5K connecté paris", date: "2023-04-15", prix: null, kms: 5.05, temps: "0:26:42", dplus: 24, dossard: "340", allure: 5.20, classement: 345, finishers: 991 },
+      { year: "2023", course: "Marathon Nantes", date: "2023-04-22", prix: 51.46, kms: 42.195, temps: "4:37:24", dplus: 346, dossard: "961", allure: 6.35, classement: 2422, finishers: 2843 },
+      { year: "2023", course: "Foulées Teillé", date: "2023-05-01", prix: null, kms: 13.00, temps: "1:04:46", dplus: 114, dossard: "78", allure: 4.59, classement: 58, finishers: 126 },
+      { year: "2023", course: "Go'Trail saint gereon", date: "2023-05-14", prix: null, kms: 16.32, temps: "1:35:08", dplus: 219, dossard: "42", allure: 5.50, classement: "sans chrono", finishers: 58 },
+      { year: "2023", course: "Les Foulées d'Aberlard", date: "2023-06-10", prix: null, kms: 16.59, temps: "1:34:05", dplus: 211, dossard: "143", allure: 5.40, classement: 18, finishers: 75 },
+      { year: "2023", course: "10KMS connecté Paris", date: "2023-06-12", prix: null, kms: 10.00, temps: "0:56:14", dplus: null, dossard: "336", allure: 5.37, classement: 289, finishers: 894 },
+      { year: "2023", course: "Ultra-Marin 56K", date: "2023-07-01", prix: 61.00, kms: 59.40, temps: "10:08:00", dplus: 653, dossard: "5512", allure: 10.12, classement: 1766, finishers: 1828 },
+      { year: "2023", course: "15KMS connecté Paris", date: "2023-08-27", prix: null, kms: 15.09, temps: "1:28:05", dplus: 116, dossard: "334", allure: 5.52, classement: 285, finishers: 807 },
+      { year: "2023", course: "Trail Glières", date: "2023-10-01", prix: 36.35, kms: 21.51, temps: "3:26:47", dplus: 1461, dossard: "2001", allure: 9.50, classement: 112, finishers: 220 },
+      { year: "2023", course: "Foulées Des Géants Puy Fou", date: "2023-10-07", prix: 59.00, kms: 18.62, temps: "1:38:43", dplus: 327, dossard: "7382", allure: 5.11, classement: 462, finishers: 2359 },
+      { year: "2024", course: "Trail'R'Run 25K", date: "2024-01-21", prix: 18.00, kms: 27.02, temps: "3:01:21", dplus: 497, dossard: "553", allure: 6.43, classement: 220, finishers: 408 },
+      { year: "2024", course: "Nocturne de la Chandeleur", date: "2024-02-03", prix: null, kms: 10.00, temps: "0:48:16", dplus: 87, dossard: "", allure: 4.49, classement: "NC", finishers: "NC" },
+      { year: "2024", course: "Trail des Vallées 53K", date: "2024-03-16", prix: 33.70, kms: 37.54, temps: "5:19:52", dplus: 898, dossard: "209", allure: 8.31, classement: "DNF", finishers: null },
+      { year: "2024", course: "Foulées Pierres Levées-Teillé", date: "2024-05-01", prix: null, kms: 12.98, temps: "1:04:08", dplus: 111, dossard: "", allure: 4.56, classement: 57, finishers: 181 },
+      { year: "2024", course: "SN Trail", date: "2024-06-08", prix: 14.20, kms: 27.24, temps: "3:06:18", dplus: 648, dossard: "", allure: 6.50, classement: 100, finishers: 165 },
+      { year: "2024", course: "Foulées Abbaroises", date: "2024-07-20", prix: null, kms: 14.04, temps: "1:12:48", dplus: 156, dossard: "", allure: 5.11, classement: 41, finishers: 76 },
+      { year: "2024", course: "Trail Pont Noyer", date: "2024-08-25", prix: null, kms: 21.92, temps: "2:19:30", dplus: 492, dossard: "", allure: 6.22, classement: 85, finishers: 115 },
+      { year: "2024", course: "Bol d'Air", date: "2024-09-08", prix: 19.18, kms: 24.89, temps: "2:59:39", dplus: 683, dossard: "287", allure: 7.18, classement: 140, finishers: 223 },
+      { year: "2024", course: "GTA-Trail des Druides", date: "2024-10-12", prix: 49.76, kms: 50.06, temps: "8:05:14", dplus: 2020, dossard: "1163", allure: 9.49, classement: 671, finishers: 765 },
+      { year: "2025", course: "Nocturne de la Chandeleur", date: "2025-02-01", prix: 5.99, kms: 9.06, temps: "0:45:41", dplus: 115, dossard: "", allure: 5.02, classement: "NC", finishers: "NC" },
+      { year: "2025", course: "Marathon Rome", date: "2025-03-16", prix: 89.94, kms: 42.86, temps: "5:12:57", dplus: 166, dossard: "971", allure: 7.18, classement: 19645, finishers: 26023 },
+      { year: "2025", course: "Trail St Michel Le Cloucq", date: "2025-04-06", prix: 5.00, kms: 10.27, temps: "0:56:26", dplus: 190, dossard: "", allure: 5.30, classement: 10, finishers: null },
+      { year: "2025", course: "La LCTN-Light Teillé Course Nature", date: "2025-05-01", prix: 12.50, kms: 13.65, temps: "1:23:28", dplus: 153, dossard: "", allure: 6.07, classement: 34, finishers: 83 },
+      { year: "2025", course: "Marathon Mt Blanc", date: "", prix: 59.44, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: "DNS", finishers: null },
+      { year: "2025", course: "Restonica Trail Corse", date: "2025-07-05", prix: 118.80, kms: 43.43, temps: "12:18:52", dplus: 2534, dossard: "1756", allure: 17.01, classement: "DNF", finishers: null },
+      { year: "2025", course: "Trail Pont Noyer", date: "2025-08-31", prix: null, kms: 14.68, temps: "1:35:58", dplus: 369, dossard: "", allure: 6.32, classement: null, finishers: null },
+      { year: "2025", course: "Bol d'Air", date: "2025-09-14", prix: 20.53, kms: 13.60, temps: "1:24:32", dplus: 414, dossard: "", allure: 6.13, classement: 68, finishers: 220 },
+      { year: "2025", course: "BeeRun", date: "2025-10-04", prix: 15.00, kms: 5.66, temps: "0:28:15", dplus: 65, dossard: "215", allure: 4.59, classement: 1, finishers: 300 },
+      { year: "2025", course: "GTA-Trail des Druides", date: "2025-10-11", prix: 51.80, kms: 48.90, temps: "7:59:05", dplus: 2003, dossard: "2498", allure: 9.48, classement: 866, finishers: 1020 },
+      { year: "2025", course: "Corrida Ancenis", date: "2025-12-06", prix: 0.00, kms: 10.32, temps: "1:01:31", dplus: 116, dossard: "840", allure: 5.57, classement: "NC", finishers: "NC" },
+      { year: "2026", course: "Trail'R'Run 25K", date: "2026-01-25", prix: 28.70, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: "DNS", finishers: null },
+      { year: "2026", course: "Tenerife 24K UTMB", date: "2026-03-20", prix: 64.80, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: "DNS", finishers: null },
+      { year: "2026", course: "Trail Vallées", date: "2026-03-28", prix: 0.00, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: "DNS", finishers: null },
+      { year: "2026", course: "Foulées de l'Elephant", date: "2026-04-25", prix: 26.00, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: "DNS", finishers: null },
+      { year: "2026", course: "Trail des Pèlerins- UTMB Alsace", date: "2026-05-16", prix: 73.44, kms: 29.57, temps: "4:17:29", dplus: 916, dossard: "9220", allure: 8.43, classement: 1167, finishers: 1431 },
+      { year: "2026", course: "Trail Champ du Loup", date: "2026-06-07", prix: 11.00, kms: 13.20, temps: "1:29:52", dplus: 422, dossard: "679", allure: 6.48, classement: 79, finishers: 242 },
+      { year: "2026", course: "Tavignanu Trail - UTMB Corse", date: "2026-07-11", prix: 64.80, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: "DNS", finishers: null },
+      { year: "2026", course: "Trail Pont Noyer", date: "2026-08-30", prix: 0.00, kms: 21.64, temps: "2:32:42", dplus: 471, dossard: "24", allure: 7.03, classement: 153, finishers: 187 },
+      { year: "2026", course: "Bol d'Air", date: "2026-09-13", prix: 20.60, kms: 25.00, temps: "3:07:27", dplus: 639, dossard: "258", allure: 7.21, classement: 275, finishers: 293 },
+      { year: "2026", course: "Trail des 3 Provinces (Hellfest)", date: "2026-09-19", prix: 21.50, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: null, finishers: null },
+      { year: "2026", course: "BeeRun", date: "2026-10-03", prix: 16.00, kms: 6.74, temps: "0:46:28", dplus: 98, dossard: "113", allure: 6.54, classement: null, finishers: null },
+      { year: "2026", course: "GTA-Trail des Druides", date: "2026-10-10", prix: 62.46, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: "DNS", finishers: null },
+      { year: "2026", course: "Semi Marathon Venise", date: "2026-10-25", prix: 59.75, kms: 21.10, temps: "1:59:47", dplus: 54, dossard: "16310", allure: 5.39, classement: null, finishers: null },
+      { year: "2026", course: "Trail de la Source", date: "2026-12-06", prix: 14.50, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: "DNS", finishers: null },
+      { year: "2026", course: "Corrida Pères Noel", date: "2026-12-20", prix: 13.46, kms: 9.89, temps: "0:52:03", dplus: 55, dossard: "", allure: 5.16, classement: 310, finishers: 843 },
+      { year: "2027", course: "La LCTN-Light Teillé Course Nature", date: "2027-05-01", prix: null, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: null, finishers: null },
+      { year: "2027", course: "SN trail club", date: "2027-06-13", prix: null, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: null, finishers: null },
+      { year: "2027", course: "Trail Pont Noyer", date: "2027-08-29", prix: null, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: null, finishers: null },
+      { year: "2027", course: "Bol d'Air", date: "2027-09-12", prix: null, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: null, finishers: null },
+      { year: "2027", course: "https://trailbroceliande.eapb.fr/", date: "septembre", prix: null, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: null, finishers: null },
+      { year: "2027", course: "Le Trail de la Vallée du Scorff", date: "octobre", prix: null, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: null, finishers: null },
+      { year: "2027", course: "Menestrail", date: "décembre", prix: null, kms: null, temps: "", dplus: null, dossard: "", allure: null, classement: null, finishers: null }
+    ];
 
     const EPHEMERIDE_FR = {
-      '01-01': "Jour de l'an • Sainte Marie", '01-02': 'Saint Basile', '01-03': 'Sainte Geneviève', '01-04': 'Saint Odilon', '01-05': 'Saint Édouard',
-      '01-06': 'Épiphanie • Sainte Mélaine', '01-07': 'Saint Raymond', '01-08': 'Saint Lucien', '01-09': 'Sainte Alix', '01-10': 'Saint Guillaume',
-      '01-11': 'Saint Paulin', '01-12': 'Sainte Tatiana', '01-13': 'Sainte Yvette', '01-14': 'Sainte Nina', '01-15': 'Saint Rémi',
-      '01-16': 'Saint Marcel', '01-17': 'Sainte Roseline', '01-18': 'Sainte Prisca', '01-19': 'Saint Marius', '01-20': 'Saint Sébastien',
-      '01-21': 'Sainte Agnès', '01-22': 'Saint Vincent', '01-23': 'Saint Barnard', '01-24': 'Saint François de Sales', '01-25': 'Conversion de Saint Paul',
-      '01-26': 'Sainte Paule', '01-27': 'Sainte Angèle', '01-28': "Saint Thomas d'Aquin", '01-29': 'Saint Gildas', '01-30': 'Sainte Martine', '01-31': 'Sainte Marcelle',
-      '02-01': 'Sainte Ella', '02-02': 'Présentation • Chandeleur', '02-03': 'Saint Blaise', '02-04': 'Sainte Véronique', '02-05': 'Sainte Agathe',
-      '02-06': 'Saint Gaston', '02-07': 'Sainte Eugénie', '02-08': 'Sainte Jacqueline', '02-09': 'Sainte Apolline', '02-10': 'Saint Arnaud',
-      '02-11': 'Notre-Dame de Lourdes', '02-12': 'Saint Félix', '02-13': 'Sainte Béatrice', '02-14': 'Saint Valentin', '02-15': 'Saint Claude',
-      '02-16': 'Sainte Julienne', '02-17': 'Saint Alexis', '02-18': 'Sainte Bernadette', '02-19': 'Saint Gabin', '02-20': 'Sainte Aimée',
-      '02-21': 'Saint Damien', '02-22': 'Sainte Isabelle', '02-23': 'Saint Lazare', '02-24': 'Saint Modeste', '02-25': 'Saint Roméo',
-      '02-26': 'Saint Nestor', '02-27': 'Sainte Honorine', '02-28': 'Saint Romain', '02-29': 'Saint Auguste',
-      '03-01': 'Saint Aubin', '03-02': 'Saint Charles le Bon', '03-03': 'Saint Guénolé', '03-04': 'Saint Casimir', '03-05': 'Sainte Olive',
-      '03-06': 'Sainte Colette', '03-07': 'Sainte Félicité', '03-08': 'Saint Jean de Dieu', '03-09': 'Sainte Françoise', '03-10': 'Saint Vivien',
-      '03-11': 'Sainte Rosine', '03-12': 'Sainte Justine', '03-13': 'Saint Rodrigue', '03-14': 'Sainte Mathilde', '03-15': 'Sainte Louise',
-      '03-16': 'Sainte Bénédicte', '03-17': 'Saint Patrice', '03-18': 'Saint Cyrille', '03-19': 'Saint Joseph', '03-20': 'Saint Herbert • Printemps',
-      '03-21': 'Sainte Clémence', '03-22': 'Sainte Léa', '03-23': 'Saint Victorien', '03-24': 'Sainte Catherine de Suède', '03-25': 'Annonciation • Saint Humbert',
-      '03-26': 'Sainte Larissa', '03-27': 'Saint Habib', '03-28': 'Saint Gontran', '03-29': 'Sainte Gwladys', '03-30': 'Saint Amédée', '03-31': 'Saint Benjamin',
-      '04-01': 'Saint Hugues', '04-02': 'Sainte Sandrine', '04-03': 'Saint Richard', '04-04': 'Saint Isidore', '04-05': 'Sainte Irène',
-      '04-06': 'Saint Marcellin', '04-07': 'Saint Jean-Baptiste de la Salle', '04-08': 'Sainte Julie', '04-09': 'Saint Gautier', '04-10': 'Saint Fulbert',
-      '04-11': 'Saint Stanislas', '04-12': 'Saint Jules', '04-13': 'Sainte Ida', '04-14': 'Saint Maxime', '04-15': 'Saint Paterne',
-      '04-16': 'Saint Benoît-Joseph', '04-17': 'Saint Anicet', '04-18': 'Saint Parfait', '04-19': 'Sainte Emma', '04-20': 'Sainte Odette',
-      '04-21': 'Saint Anselme', '04-22': 'Saint Alexandre', '04-23': 'Saint Georges', '04-24': 'Saint Fidèle', '04-25': 'Saint Marc',
-      '04-26': 'Sainte Alida', '04-27': 'Sainte Zita', '04-28': 'Sainte Valérie', '04-29': 'Sainte Catherine de Sienne', '04-30': 'Saint Robert',
-      '05-01': 'Fête du Travail • Saint Jérémie', '05-02': 'Saint Boris', '05-03': 'Saints Philippe et Jacques', '05-04': 'Saint Sylvain', '05-05': 'Sainte Judith',
-      '05-06': 'Sainte Prudence', '05-07': 'Sainte Gisèle', '05-08': 'Victoire 1945 • Saint Désiré', '05-09': 'Sainte Pacôme', '05-10': 'Sainte Solange',
-      '05-11': 'Sainte Estelle', '05-12': 'Saint Achille', '05-13': 'Sainte Rolande', '05-14': 'Saint Matthias', '05-15': 'Sainte Denise',
-      '05-16': 'Saint Honoré', '05-17': 'Saint Pascal', '05-18': 'Saint Éric', '05-19': 'Saint Yves', '05-20': 'Saint Bernardin',
-      '05-21': 'Saint Constantin', '05-22': 'Saint Émile', '05-23': 'Saint Didier', '05-24': 'Saint Donatien', '05-25': 'Sainte Sophie',
-      '05-26': 'Saint Bérenger', '05-27': 'Saint Augustin', '05-28': 'Saint Germain', '05-29': 'Saint Aymar', '05-30': 'Saint Ferdinand', '05-31': 'Visitation • Sainte Perrine',
-      '06-01': 'Saint Justin', '06-02': 'Sainte Blandine', '06-03': 'Saint Kévin', '06-04': 'Sainte Clotilde', '06-05': 'Saint Igor',
-      '06-06': 'Saint Norbert', '06-07': 'Saint Gilbert', '06-08': 'Saint Médard', '06-09': 'Sainte Diane', '06-10': 'Saint Landry',
-      '06-11': 'Saint Barnabé', '06-12': 'Saint Guy', '06-13': 'Saint Antoine de Padoue', '06-14': 'Saint Élisée', '06-15': 'Sainte Germaine',
-      '06-16': 'Saint Jean-François Régis', '06-17': 'Saint Hervé', '06-18': 'Saint Léonce', '06-19': 'Saint Romuald', '06-20': 'Saint Silvère',
-      '06-21': 'Saint Rodolphe • Été', '06-22': 'Saint Alban', '06-23': 'Sainte Audrey', '06-24': 'Saint Jean-Baptiste', '06-25': 'Saint Prosper',
-      '06-26': 'Saint Anthelme', '06-27': 'Saint Fernand', '06-28': 'Saint Irénée', '06-29': 'Saints Pierre et Paul', '06-30': 'Saint Martial',
-      '07-01': 'Saint Thierry', '07-02': 'Saint Martinien', '07-03': 'Saint Thomas', '07-04': 'Saint Florent', '07-05': 'Saint Antoine',
-      '07-06': 'Sainte Mariette', '07-07': 'Saint Raoul', '07-08': 'Saint Thibault', '07-09': 'Sainte Amandine', '07-10': 'Saint Ulrich',
-      '07-11': 'Saint Benoît', '07-12': 'Saint Olivier', '07-13': 'Saints Henri et Joël', '07-14': 'Fête Nationale • Saint Camille', '07-15': 'Saint Donald',
-      '07-16': 'Notre-Dame du Mont-Carmel', '07-17': 'Sainte Charlotte', '07-18': 'Saint Frédéric', '07-19': 'Saint Arsène', '07-20': 'Sainte Marina',
-      '07-21': 'Saint Victor', '07-22': 'Sainte Marie-Madeleine', '07-23': 'Sainte Brigitte', '07-24': 'Sainte Christine', '07-25': 'Saint Jacques',
-      '07-26': 'Sainte Anne • Saint Joachim', '07-27': 'Sainte Nathalie', '07-28': 'Saint Samson', '07-29': 'Sainte Marthe', '07-30': 'Sainte Juliette', '07-31': 'Saint Ignace de Loyola',
-      '08-01': 'Saint Alphonse', '08-02': 'Saint Julien Eymard', '08-03': 'Sainte Lydie', '08-04': 'Saint Jean-Marie Vianney', '08-05': 'Saint Abel',
-      '08-06': 'Transfiguration • Saint Octavien', '08-07': 'Saint Gaétan', '08-08': 'Saint Dominique', '08-09': 'Saint Amour', '08-10': 'Saint Laurent',
-      '08-11': 'Sainte Claire', '08-12': 'Sainte Clarisse', '08-13': 'Saint Hippolyte', '08-14': 'Saint Évrard', '08-15': 'Assomption • Sainte Marie',
-      '08-16': 'Saint Armel', '08-17': 'Saint Hyacinthe', '08-18': 'Sainte Hélène', '08-19': 'Saint Jean Eudes', '08-20': 'Saint Bernard',
-      '08-21': 'Saint Christophe', '08-22': 'Saint Fabrice', '08-23': 'Sainte Rose de Lima', '08-24': 'Saint Barthélemy', '08-25': 'Saint Louis',
-      '08-26': 'Sainte Natacha', '08-27': 'Sainte Monique', '08-28': 'Saint Augustin', '08-29': 'Sainte Sabine', '08-30': 'Saint Fiacre', '08-31': 'Saint Aristide',
-      '09-01': 'Saint Gilles', '09-02': 'Sainte Ingrid', '09-03': 'Saint Grégoire', '09-04': 'Sainte Rosalie', '09-05': 'Sainte Raïssa',
-      '09-06': 'Saint Bertrand', '09-07': 'Sainte Reine', '09-08': 'Nativité • Saint Adrien', '09-09': 'Saint Alain', '09-10': 'Sainte Inès',
-      '09-11': 'Saint Adelphe', '09-12': 'Saint Apollinaire', '09-13': 'Saint Aimé', '09-14': 'La Sainte-Croix', '09-15': 'Saint Roland',
-      '09-16': 'Sainte Édith', '09-17': 'Saint Renaud', '09-18': 'Sainte Nadège', '09-19': 'Sainte Émilie', '09-20': 'Saint Davy',
-      '09-21': 'Saint Matthieu', '09-22': 'Saint Maurice • Automne', '09-23': 'Saint Constant', '09-24': 'Sainte Thècle', '09-25': 'Saint Hermann',
-      '09-26': 'Saints Côme et Damien', '09-27': 'Saint Vincent de Paul', '09-28': 'Saint Venceslas', '09-29': 'Saints Michel, Gabriel et Raphaël', '09-30': 'Saint Jérôme',
-      '10-01': 'Sainte Thérèse de l’Enfant-Jésus', '10-02': 'Saint Léger', '10-03': 'Saint Gérard', '10-04': "Saint François d'Assise", '10-05': 'Sainte Fleur',
-      '10-06': 'Saint Bruno', '10-07': 'Saint Serge', '10-08': 'Sainte Pélagie', '10-09': 'Saint Denis', '10-10': 'Saint Ghislain',
-      '10-11': 'Saint Firmin', '10-12': 'Saint Wilfried', '10-13': 'Saint Géraud', '10-14': 'Saint Juste', '10-15': 'Sainte Thérèse d’Avila',
-      '10-16': 'Sainte Edwige', '10-17': 'Saint Baudouin', '10-18': 'Saint Luc', '10-19': 'Saint René', '10-20': 'Sainte Adeline',
-      '10-21': 'Sainte Céline', '10-22': 'Sainte Élodie', '10-23': 'Saint Jean de Capistran', '10-24': 'Saint Florentin', '10-25': 'Saint Crépin',
-      '10-26': 'Saint Dimitri', '10-27': 'Sainte Émeline', '10-28': 'Saints Simon et Jude', '10-29': 'Saint Narcisse', '10-30': 'Sainte Bienvenue', '10-31': 'Saint Quentin',
-      '11-01': 'Toussaint', '11-02': 'Défunts', '11-03': 'Saint Hubert', '11-04': 'Saint Charles', '11-05': 'Sainte Sylvie',
-      '11-06': 'Sainte Bertille', '11-07': 'Sainte Carine', '11-08': 'Saint Geoffroy', '11-09': 'Saint Théodore', '11-10': 'Saint Léon',
-      '11-11': 'Armistice 1918 • Saint Martin', '11-12': 'Saint Christian', '11-13': 'Saint Brice', '11-14': 'Saint Sidoine', '11-15': 'Saint Albert',
-      '11-16': 'Sainte Marguerite', '11-17': 'Sainte Élisabeth', '11-18': 'Sainte Aude', '11-19': 'Saint Tanguy', '11-20': 'Saint Edmond',
-      '11-21': 'Présentation de Marie', '11-22': 'Sainte Cécile', '11-23': 'Saint Clément', '11-24': 'Sainte Flora', '11-25': 'Sainte Catherine',
-      '11-26': 'Sainte Delphine', '11-27': 'Saint Séverin', '11-28': 'Saint Jacques de la Marche', '11-29': 'Saint Saturnin', '11-30': 'Saint André',
-      '12-01': 'Sainte Florence', '12-02': 'Sainte Viviane', '12-03': 'Saint François-Xavier', '12-04': 'Sainte Barbara', '12-05': 'Saint Gérald',
-      '12-06': 'Saint Nicolas', '12-07': 'Saint Ambroise', '12-08': 'Immaculée Conception', '12-09': 'Saint Pierre Fourier', '12-10': 'Saint Romaric',
-      '12-11': 'Saint Daniel', '12-12': 'Sainte Jeanne-Françoise de Chantal', '12-13': 'Sainte Lucie', '12-14': 'Sainte Odile', '12-15': 'Sainte Ninon',
-      '12-16': 'Sainte Alice', '12-17': 'Saint Gaël', '12-18': 'Saint Gatien', '12-19': 'Saint Urbain', '12-20': 'Saint Théophile',
-      '12-21': 'Saint Pierre Canisius • Hiver', '12-22': 'Sainte Françoise-Xavière', '12-23': 'Saint Armand', '12-24': 'Sainte Adèle', '12-25': 'Noël',
-      '12-26': 'Saint Étienne', '12-27': 'Saint Jean', '12-28': 'Saints Innocents', '12-29': 'Saint David', '12-30': 'Saint Roger', '12-31': 'Saint Sylvestre'
+      '01-01': "Jour de l'an • Sainte Marie", '02-14': 'Saint Valentin', '05-01': 'Fête du Travail', '07-14': 'Fête Nationale',
+      '11-11': 'Armistice 1918', '12-25': 'Noël', '12-28': 'Saints Innocents'
     };
 
     const INITIAL_BIRTHDAYS = [
-      { id: 'bday-01-04-vanessa', md: '01-04', name: 'Vanessa' },
-      { id: 'bday-01-06-rowenn', md: '01-06', name: 'Rowenn' },
-      { id: 'bday-01-07-julien', md: '01-07', name: 'Julien Chardon' },
-      { id: 'bday-01-21-noe', md: '01-21', name: 'Noé' },
-      { id: 'bday-01-26-amelie', md: '01-26', name: 'Amélie' },
-      { id: 'bday-02-23-guims', md: '02-23', name: 'Guims' },
-      { id: 'bday-03-03-dovi', md: '03-03', name: 'Dovi' },
-      { id: 'bday-03-06-naima', md: '03-06', name: 'Naïma Tammakti' },
-      { id: 'bday-03-09-claudine', md: '03-09', name: 'Claudine' },
-      { id: 'bday-03-09-maman', md: '03-09', name: 'Maman' },
-      { id: 'bday-03-20-sarah', md: '03-20', name: 'Sarah' },
-      { id: 'bday-03-21-doriane', md: '03-21', name: 'Doriane' },
-      { id: 'bday-03-27-rodolphe', md: '03-27', name: 'Rodolphe' },
-      { id: 'bday-04-01-pierrette', md: '04-01', name: 'Pierrette' },
-      { id: 'bday-04-02-doriane-t', md: '04-02', name: 'Doriane Tixier' },
-      { id: 'bday-04-03-mamie', md: '04-03', name: 'Mamie' },
-      { id: 'bday-04-03-selim', md: '04-03', name: 'Sélim' },
-      { id: 'bday-04-12-jessica', md: '04-12', name: 'Jessica' },
-      { id: 'bday-04-12-papa', md: '04-12', name: 'Papa' },
-      { id: 'bday-04-16-ambre', md: '04-16', name: 'Ambre' },
-      { id: 'bday-05-09-ilyana', md: '05-09', name: 'Ilyana Betelu (Chesneau)' },
       { id: 'bday-05-09-alexis', md: '05-09', name: 'Alexis' },
-      { id: 'bday-05-17-florian', md: '05-17', name: 'Florian' },
-      { id: 'bday-05-23-christine', md: '05-23', name: 'Christine Tixier' },
-      { id: 'bday-06-10-gilbert', md: '06-10', name: 'Gilbert' },
-      { id: 'bday-06-11-marine', md: '06-11', name: 'Marine' },
-      { id: 'bday-06-27-lucy', md: '06-27', name: 'Lucy' },
-      { id: 'bday-07-01-assya', md: '07-01', name: 'Assya' },
-      { id: 'bday-07-07-joseph', md: '07-07', name: 'Joseph' },
-      { id: 'bday-07-07-sylvia', md: '07-07', name: 'Sylvia' },
-      { id: 'bday-08-06-emilie', md: '08-06', name: 'Émilie Guilloteau' },
-      { id: 'bday-08-21-daniele', md: '08-21', name: 'Danièle' },
-      { id: 'bday-08-22-dominique', md: '08-22', name: 'Dominique Tixier' },
-      { id: 'bday-09-16-milo', md: '09-16', name: 'Milo' },
-      { id: 'bday-09-19-manon', md: '09-19', name: 'Manon' },
-      { id: 'bday-09-25-mon-coeur', md: '09-25', name: 'Mon ❤️' },
-      { id: 'bday-10-06-edouard', md: '10-06', name: 'Édouard Thibault' },
-      { id: 'bday-10-06-guillaume', md: '10-06', name: 'Guillaume Tixier' },
-      { id: 'bday-10-25-gianni', md: '10-25', name: 'Gianni' },
-      { id: 'bday-12-22-ludo', md: '12-22', name: 'Ludo' },
       { id: 'bday-12-28-sofiane', md: '12-28', name: 'Sofiane' }
     ];
 
@@ -1042,170 +908,61 @@
     ];
 
     const DEFAULT_CATEGORIES = ['Personnel', 'Travail', 'Famille', 'Santé', 'Projets', 'Finances'];
-
-    const KEYWORD_RULES = {
-      nature: {
-        'Tâche': ['acheter', 'faire', 'appeler', 'envoyer', 'payer', 'prendre rdv', 'penser à', 'oublier', 'finir', 'préparer'],
-        'Idée': ['idée', 'projet', 'concept', 'créer', 'inventer', 'pourrait', 'et si', 'application', 'business'],
-        'Événement': ['rdv', 'rendez-vous', 'anniversaire', 'réunion', 'dîner', 'soirée', 'concert', 'médecin', 'voyage', 'demain'],
-        'Souvenir': ['souvenir', 'magnifique', 'super moment', 'vacances', 'nostalgie', 'heureux', 'inoubliable'],
-        'Note rapide': ['code', 'numéro', 'adresse', 'mot de passe', 'liste', 'note']
-      }
-    };
-
-    const modalCloseTimers = { birthdays: null, filter: null, note: null };
+    const modalCloseTimers = { birthdays: null, note: null };
 
     function toDateKey(date) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      const d = String(date.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
     }
 
     const state = {
-      notes: [], customCategories: [], birthdays: [], shoppingItems: [], weather: null,
+      notes: [], customCategories: [], birthdays: [], shoppingItems: [], races: [], weather: null,
       themeMode: 'auto', currentView: 'dashboard', searchQuery: '', filterNature: '',
       filterCategory: '', filterTodayOnly: false, calendarDate: new Date(),
       selectedDateStr: toDateKey(new Date()), editingNoteId: null,
       targetDateForNewNote: null, pendingDeleteId: null, isRecording: false,
-      isShoppingRecording: false, recognition: null, shoppingRecognition: null
+      isShoppingRecording: false, recognition: null, shoppingRecognition: null,
+      suiviMetric: 'kms', suiviYear: 'ALL', suiviStatus: 'ALL', suiviSearch: ''
     };
 
-    function renderWeatherBanner() {
-      const mainEl = document.getElementById('weather-main-line');
-      const subEl = document.getElementById('weather-sub-line');
-      const iconEl = document.getElementById('weather-icon');
-      if (!mainEl || !subEl || !iconEl) return;
-
-      const w = state.weather;
-      if (!w) {
-        mainEl.textContent = 'Météo indisponible';
-        subEl.textContent = 'Touchez actualiser pour réessayer';
-        return;
-      }
-
-      const info = WMO_FR[w.code] || { label: 'Conditions variables', icon: 'partly_cloudy_day' };
-      iconEl.textContent = info.icon;
-      const tempTxt = w.temp != null ? `${Math.round(w.temp * 10) / 10}°C` : '—';
-      mainEl.textContent = `${tempTxt} • ${info.label}`;
-
-      const details = [];
-      if (w.apparent != null) details.push(`Ressenti ${Math.round(w.apparent * 10) / 10}°C`);
-      if (w.wind != null) details.push(`Vent ${Math.round(w.wind)} km/h`);
-      if (w.maxTemp != null && w.minTemp != null) details.push(`Min ${Math.round(w.minTemp)}° / Max ${Math.round(w.maxTemp)}°`);
-      subEl.textContent = details.join(' • ') || 'Joué-sur-Erdre (44440)';
+    function escapeHTML(str = '') {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    async function fetchJoueWeather(force = false) {
-      const iconEl = document.getElementById('weather-refresh-icon');
-      if (!force) {
-        try {
-          const cachedRaw = localStorage.getItem(STORAGE_WEATHER_KEY);
-          if (cachedRaw) {
-            const cached = JSON.parse(cachedRaw);
-            if (cached && cached.data && (Date.now() - cached.fetchedAt) < 20 * 60 * 1000) {
-              state.weather = cached.data;
-              renderWeatherBanner();
-              return;
-            }
-          }
-        } catch (e) {}
-      }
-
-      iconEl?.classList.add('animate-spin');
-      try {
-        const url = new URL('https://api.open-meteo.com/v1/forecast');
-        url.searchParams.set('latitude', String(JOUE_LAT));
-        url.searchParams.set('longitude', String(JOUE_LNG));
-        url.searchParams.set('current', 'temperature_2m,apparent_temperature,weather_code,wind_speed_10m');
-        url.searchParams.set('daily', 'temperature_2m_max,temperature_2m_min');
-        url.searchParams.set('wind_speed_unit', 'kmh');
-        url.searchParams.set('timezone', 'Europe/Paris');
-
-        const res = await fetch(url.toString());
-        if (!res.ok) throw new Error('Météo HTTP');
-        const json = await res.json();
-        const cur = json.current || {};
-        const daily = json.daily || {};
-
-        const data = {
-          temp: cur.temperature_2m, apparent: cur.apparent_temperature, code: cur.weather_code, wind: cur.wind_speed_10m,
-          maxTemp: Array.isArray(daily.temperature_2m_max) ? daily.temperature_2m_max[0] : null,
-          minTemp: Array.isArray(daily.temperature_2m_min) ? daily.temperature_2m_min[0] : null
-        };
-
-        state.weather = data;
-        try { localStorage.setItem(STORAGE_WEATHER_KEY, JSON.stringify({ fetchedAt: Date.now(), data })); } catch (e) {}
-        renderWeatherBanner();
-        if (force) showToast('Météo de Joué-sur-Erdre actualisée');
-      } catch (e) {
-        if (!state.weather) renderWeatherBanner();
-        if (force) showToast('Impossible de charger la météo');
-      } finally {
-        iconEl?.classList.remove('animate-spin');
-      }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-4');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-4');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
     }
 
     function openIDB() {
       return new Promise((resolve, reject) => {
-        if (!window.indexedDB) return reject(new Error('IndexedDB indisponible'));
+        if (!window.indexedDB) return reject(new Error('IDB'));
         const req = indexedDB.open(IDB_NAME, 1);
-        req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
-        };
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE); };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
     }
 
     async function writeIDB(key, value) {
-      try {
-        const db = await openIDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).put(value, key);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (e) { return false; }
+      try { const db = await openIDB(); const tx = db.transaction(IDB_STORE, 'readwrite'); tx.objectStore(IDB_STORE).put(value, key); } catch (e) {}
     }
 
     async function readIDB(key) {
       try {
         const db = await openIDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, 'readonly');
-          const req = tx.objectStore(IDB_STORE).get(key);
+        return await new Promise((resolve) => {
+          const req = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(key);
           req.onsuccess = () => resolve(req.result ?? null);
           req.onerror = () => resolve(null);
         });
       } catch (e) { return null; }
-    }
-
-    async function initLocalStorage() {
-      let loadedNotes = null, loadedCats = null, loadedBdays = null, loadedShopping = null;
-      try {
-        const rawNotes = localStorage.getItem(STORAGE_NOTES_KEY); if (rawNotes !== null) loadedNotes = JSON.parse(rawNotes);
-        const rawCats = localStorage.getItem(STORAGE_CATS_KEY); if (rawCats !== null) loadedCats = JSON.parse(rawCats);
-        const rawBdays = localStorage.getItem(STORAGE_BDAYS_KEY); if (rawBdays !== null) loadedBdays = JSON.parse(rawBdays);
-        const rawShopping = localStorage.getItem(STORAGE_SHOPPING_KEY); if (rawShopping !== null) loadedShopping = JSON.parse(rawShopping);
-      } catch (e) {}
-
-      if (loadedNotes === null) { const idb = await readIDB(STORAGE_NOTES_KEY); if (Array.isArray(idb)) { loadedNotes = idb; try { localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(idb)); } catch (e) {} } }
-      if (loadedCats === null) { const idb = await readIDB(STORAGE_CATS_KEY); if (Array.isArray(idb)) { loadedCats = idb; try { localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(idb)); } catch (e) {} } }
-      if (loadedBdays === null) { const idb = await readIDB(STORAGE_BDAYS_KEY); if (Array.isArray(idb)) { loadedBdays = idb; try { localStorage.setItem(STORAGE_BDAYS_KEY, JSON.stringify(idb)); } catch (e) {} } }
-      if (loadedShopping === null) { const idb = await readIDB(STORAGE_SHOPPING_KEY); if (Array.isArray(idb)) { loadedShopping = idb; try { localStorage.setItem(STORAGE_SHOPPING_KEY, JSON.stringify(idb)); } catch (e) {} } }
-
-      state.notes = Array.isArray(loadedNotes) ? loadedNotes : [];
-      state.customCategories = Array.isArray(loadedCats) ? loadedCats : [];
-      state.shoppingItems = Array.isArray(loadedShopping) ? loadedShopping.map(it => ({ ...it, aisle: normalizeAisle(it.aisle) })) : [];
-
-      if (Array.isArray(loadedBdays)) state.birthdays = loadedBdays;
-      else { state.birthdays = [...INITIAL_BIRTHDAYS]; await persistBirthdays(); }
-
-      state.notes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-      renderAll();
     }
 
     function flushLocalStorageSync() {
@@ -1214,979 +971,567 @@
         localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(state.customCategories));
         localStorage.setItem(STORAGE_BDAYS_KEY, JSON.stringify(state.birthdays));
         localStorage.setItem(STORAGE_SHOPPING_KEY, JSON.stringify(state.shoppingItems));
-      } catch (err) {}
+        localStorage.setItem(STORAGE_RACES_KEY, JSON.stringify(state.races));
+      } catch (e) {}
     }
 
-    async function persistNotes() { flushLocalStorageSync(); await writeIDB(STORAGE_NOTES_KEY, state.notes); }
-    async function persistBirthdays() { state.birthdays.sort((a, b) => a.md.localeCompare(b.md) || a.name.localeCompare(b.name, 'fr')); flushLocalStorageSync(); await writeIDB(STORAGE_BDAYS_KEY, state.birthdays); }
-    async function persistShopping() { flushLocalStorageSync(); await writeIDB(STORAGE_SHOPPING_KEY, state.shoppingItems); }
-
-    async function addShoppingItemsFromText(rawText, chosenAisle = 'auto', silent = false) {
-      const parts = rawText.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
-      if (parts.length === 0) return 0;
-      let addedCount = 0;
-      parts.forEach(part => {
-        const formatted = part.charAt(0).toUpperCase() + part.slice(1);
-        const existing = state.shoppingItems.find(it => it.name.toLowerCase() === formatted.toLowerCase());
-        if (existing) {
-          if (existing.checked) { existing.checked = false; existing.createdAt = new Date().toISOString(); addedCount++; }
-        } else {
-          const classified = classifyShoppingItem(formatted);
-          const aisle = chosenAisle === 'auto' ? classified.aisle : normalizeAisle(chosenAisle);
-          state.shoppingItems.unshift({
-            id: 'shop-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-            name: formatted, aisle, subOrder: classified.subOrder, subLabel: classified.subLabel,
-            checked: false, createdAt: new Date().toISOString()
-          });
-          addedCount++;
-        }
-      });
-      await persistShopping();
-      renderShopping();
-      if (!silent) {
-        if (addedCount > 1) showToast(`${addedCount} articles ajoutés aux courses`);
-        else if (addedCount === 1) showToast(`« ${parts[0]} » ajouté aux courses`);
-        else showToast('Déjà dans votre liste de courses');
-      }
-      return addedCount;
-    }
-
-    async function toggleShoppingItem(id) {
-      const item = state.shoppingItems.find(it => it.id === id);
-      if (!item) return;
-      item.checked = !item.checked;
-      await persistShopping();
-      renderShopping();
-    }
-
-    async function removeShoppingItem(id) {
-      state.shoppingItems = state.shoppingItems.filter(it => it.id !== id);
-      await persistShopping();
-      renderShopping();
-    }
-
-    async function clearCheckedShoppingItems() {
-      const before = state.shoppingItems.length;
-      state.shoppingItems = state.shoppingItems.filter(it => !it.checked);
-      if (state.shoppingItems.length !== before) { await persistShopping(); renderShopping(); showToast('Panier vidé'); }
-    }
-
-    function startShoppingVoice() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) { showToast('Utilisez le micro du clavier'); return; }
-      if (state.isShoppingRecording && state.shoppingRecognition) { try { state.shoppingRecognition.stop(); } catch (e) {} return; }
-
-      const rec = new SpeechRecognition();
-      rec.lang = 'fr-FR'; rec.continuous = false; rec.interimResults = false;
-      state.shoppingRecognition = rec;
-
-      const btn = document.getElementById('btn-shopping-voice');
-      const icon = document.getElementById('shopping-voice-icon');
-      const label = document.getElementById('shopping-voice-label');
-
-      rec.onstart = () => {
-        state.isShoppingRecording = true;
-        btn.classList.remove('bg-[#1A73E8]', 'dark:bg-[#A8C7FA]', 'text-white', 'dark:text-[#062E6F]');
-        btn.classList.add('bg-[#B3261E]', 'text-white', 'animate-pulse');
-        icon.textContent = 'stop'; label.textContent = 'Écoute...';
-      };
-      rec.onresult = async (event) => {
-        const transcript = event.results[0]?.[0]?.transcript || '';
-        if (transcript.trim()) {
-          const aisle = document.getElementById('shopping-aisle-select').value;
-          await addShoppingItemsFromText(transcript, aisle);
-        }
-      };
-      rec.onerror = () => showToast('Dictée interrompue');
-      rec.onend = () => {
-        state.isShoppingRecording = false;
-        btn.classList.add('bg-[#1A73E8]', 'dark:bg-[#A8C7FA]', 'text-white', 'dark:text-[#062E6F]');
-        btn.classList.remove('bg-[#B3261E]', 'animate-pulse');
-        icon.textContent = 'mic'; label.textContent = 'Dicter';
-      };
-      try { rec.start(); } catch (e) {}
-    }
-
-    async function addBirthday(name, dateStr) {
-      const cleanName = name.trim();
-      if (!cleanName || !dateStr || dateStr.length < 10) return false;
-      state.birthdays.push({ id: 'bday-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), md: dateStr.slice(5, 10), name: cleanName });
-      await persistBirthdays(); renderAll();
-      if (!document.getElementById('birthdays-modal-backdrop').classList.contains('hidden')) renderBirthdaysManageList();
-      showToast(`Anniversaire de ${cleanName} ajouté`);
-      return true;
-    }
-
-    async function removeBirthday(id) {
-      state.birthdays = state.birthdays.filter(b => b.id !== id);
-      await persistBirthdays(); renderAll();
-      if (!document.getElementById('birthdays-modal-backdrop').classList.contains('hidden')) renderBirthdaysManageList();
-      showToast('Anniversaire supprimé');
-    }
-
-    async function saveNoteToStore(noteData, editId = null) {
-      if (editId) {
-        const idx = state.notes.findIndex(n => n.id === editId);
-        if (idx !== -1) state.notes[idx] = { ...state.notes[idx], ...noteData };
-      } else {
-        state.notes.unshift({ id: 'local-' + Date.now(), ...noteData });
-      }
+    async function initLocalStorage() {
+      const parseLS = (k) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
+      state.notes = parseLS(STORAGE_NOTES_KEY) ?? (await readIDB(STORAGE_NOTES_KEY)) ?? [];
+      state.customCategories = parseLS(STORAGE_CATS_KEY) ?? (await readIDB(STORAGE_CATS_KEY)) ?? [];
+      state.birthdays = parseLS(STORAGE_BDAYS_KEY) ?? (await readIDB(STORAGE_BDAYS_KEY)) ?? [...INITIAL_BIRTHDAYS];
+      state.shoppingItems = parseLS(STORAGE_SHOPPING_KEY) ?? (await readIDB(STORAGE_SHOPPING_KEY)) ?? [];
+      state.races = parseLS(STORAGE_RACES_KEY) ?? (await readIDB(STORAGE_RACES_KEY)) ?? [...INITIAL_RACES];
       state.notes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-      await persistNotes(); renderAll();
-    }
-
-    async function deleteNoteFromStore(id) {
-      state.notes = state.notes.filter(n => n.id !== id);
-      await persistNotes(); renderAll();
-    }
-
-    async function addCustomCategory(catName, silent = false) {
-      const clean = catName.trim();
-      if (!clean) return false;
-      const existing = getAllCategories().find(c => c.toLowerCase() === clean.toLowerCase());
-      if (existing) { populateFormSelects(existing); if (!silent) showToast('Cette catégorie existe déjà'); return existing; }
-      const formatted = clean.charAt(0).toUpperCase() + clean.slice(1);
-      state.customCategories = [...state.customCategories, formatted];
-      flushLocalStorageSync(); await writeIDB(STORAGE_CATS_KEY, state.customCategories);
-      populateFormSelects(formatted); renderFilters();
-      if (!silent) showToast(`Catégorie « ${formatted} » ajoutée`);
-      return formatted;
+      renderAll();
     }
 
     const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
     function applyTheme(mode, notify = false) {
       state.themeMode = mode;
       try { localStorage.setItem(STORAGE_THEME_KEY, mode); } catch (e) {}
       const isDark = mode === 'dark' || (mode === 'auto' && systemDarkQuery.matches);
       document.documentElement.classList.toggle('dark', isDark);
-      const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#131314' : '#F8FAFD');
-      const icon = document.getElementById('theme-icon');
-      const labels = {
-        auto: { icon: 'brightness_auto', toast: 'Thème : Automatique (système)' },
-        light: { icon: 'light_mode', toast: 'Thème : Mode clair' },
-        dark: { icon: 'dark_mode', toast: 'Thème : Mode sombre (Gemini)' }
+      document.getElementById('meta-theme-color')?.setAttribute('content', isDark ? '#131314' : '#F8FAFD');
+      const map = {
+        auto: ['brightness_auto', 'Thème : Auto'],
+        light: ['light_mode', 'Thème : Clair'],
+        dark: ['dark_mode', 'Thème : Sombre']
       };
-      const cfg = labels[mode] || labels.auto;
-      if (icon) icon.textContent = cfg.icon;
-      if (notify) showToast(cfg.toast);
+      const [ico, txt] = map[mode] || map.auto;
+      const iconEl = document.getElementById('theme-icon');
+      if (iconEl) iconEl.textContent = ico;
+      if (notify) showToast(txt);
     }
 
-    function cycleThemeMode() {
-      const order = ['auto', 'light', 'dark'];
-      applyTheme(order[(order.indexOf(state.themeMode) + 1) % order.length], true);
+    function renderWeatherBanner() {
+      const w = state.weather;
+      const mainEl = document.getElementById('weather-main-line');
+      const subEl = document.getElementById('weather-sub-line');
+      const iconEl = document.getElementById('weather-icon');
+      if (!w) { mainEl.textContent = 'Météo indisponible'; subEl.textContent = 'Touchez actualiser'; return; }
+      const info = WMO_FR[w.code] || { label: 'Variable', icon: 'partly_cloudy_day' };
+      iconEl.textContent = info.icon;
+      mainEl.textContent = `${Math.round(w.temp * 10) / 10}°C • ${info.label}`;
+      subEl.textContent = `Ressenti ${Math.round(w.apparent)}°C • Vent ${Math.round(w.wind)} km/h`;
     }
 
-    function initTheme() {
-      let savedMode = 'auto';
-      try { const stored = localStorage.getItem(STORAGE_THEME_KEY); if (['auto', 'light', 'dark'].includes(stored)) savedMode = stored; } catch (e) {}
-      applyTheme(savedMode, false);
-      systemDarkQuery.addEventListener?.('change', () => { if (state.themeMode === 'auto') applyTheme('auto', false); });
+    async function fetchJoueWeather(force = false) {
+      if (!force) {
+        try {
+          const c = JSON.parse(localStorage.getItem(STORAGE_WEATHER_KEY) || 'null');
+          if (c && c.data && Date.now() - c.fetchedAt < 20 * 60 * 1000) { state.weather = c.data; renderWeatherBanner(); return; }
+        } catch (e) {}
+      }
+      const ico = document.getElementById('weather-refresh-icon');
+      ico?.classList.add('animate-spin');
+      try {
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${JOUE_LAT}&longitude=${JOUE_LNG}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&wind_speed_unit=kmh&timezone=Europe/Paris`);
+        const json = await res.json();
+        const cur = json.current || {};
+        state.weather = { temp: cur.temperature_2m, apparent: cur.apparent_temperature, code: cur.weather_code, wind: cur.wind_speed_10m };
+        localStorage.setItem(STORAGE_WEATHER_KEY, JSON.stringify({ fetchedAt: Date.now(), data: state.weather }));
+        renderWeatherBanner();
+        if (force) showToast('Météo actualisée');
+      } catch (e) { renderWeatherBanner(); } finally { ico?.classList.remove('animate-spin'); }
     }
 
-    function lockPortraitOrientation() { screen.orientation?.lock?.('portrait').catch(() => {}); }
-
-    function toMonthDayKey(dateOrDateKey) {
-      if (typeof dateOrDateKey === 'string') return dateOrDateKey.slice(5, 10);
-      return `${String(dateOrDateKey.getMonth() + 1).padStart(2, '0')}-${String(dateOrDateKey.getDate()).padStart(2, '0')}`;
+    function getEphemerideForKey(k) {
+      const md = typeof k === 'string' ? k.slice(5, 10) : `${String(k.getMonth() + 1).padStart(2, '0')}-${String(k.getDate()).padStart(2, '0')}`;
+      return EPHEMERIDE_FR[md] || 'Bonne journée';
     }
 
-    function getEphemerideForKey(dateOrDateKey) { return EPHEMERIDE_FR[toMonthDayKey(dateOrDateKey)] || 'Bonne journée'; }
-    function getBirthdaysForMonthDay(md) { return state.birthdays.filter(b => b.md === md); }
-
-    function getUpcomingBirthdays(daysAhead = 15) {
+    function renderDashboardEphemerideAndBirthdays() {
+      document.getElementById('dashboard-ephemeride').textContent = getEphemerideForKey(new Date());
+      const box = document.getElementById('dashboard-birthdays-box');
       const now = new Date();
-      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const results = [];
-      state.birthdays.forEach(b => {
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const upcoming = state.birthdays.map(b => {
         const [m, d] = b.md.split('-').map(Number);
-        let candidate = new Date(startOfToday.getFullYear(), m - 1, d);
-        if (candidate < startOfToday) candidate = new Date(startOfToday.getFullYear() + 1, m - 1, d);
-        const diffDays = Math.round((candidate - startOfToday) / (1000 * 60 * 60 * 24));
-        if (diffDays >= 0 && diffDays <= daysAhead) {
-          results.push({ ...b, diffDays, formattedDay: `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`, targetDateKey: toDateKey(candidate) });
-        }
-      });
-      return results.sort((a, b) => a.diffDays - b.diffDays || a.name.localeCompare(b.name, 'fr'));
-    }
+        let cand = new Date(start.getFullYear(), m - 1, d);
+        if (cand < start) cand = new Date(start.getFullYear() + 1, m - 1, d);
+        return { ...b, diffDays: Math.round((cand - start) / 86400000), targetDateKey: toDateKey(cand) };
+      }).filter(b => b.diffDays <= 15).sort((a, b) => a.diffDays - b.diffDays);
 
-    function formatMonthDayFr(md) {
-      const [m, d] = md.split('-').map(Number);
-      return new Date(2024, m - 1, d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
-    }
-
-    function toTimeInputString(date) { return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`; }
-
-    function buildDateFromInputs(dateStr, timeStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const [h, min] = (timeStr || '12:00').split(':').map(Number);
-      return new Date(y, m - 1, d, h || 0, min || 0, 0);
-    }
-
-    function updateHeaderDate() {
-      const el = document.getElementById('header-today-date');
-      if (!el) return;
-      const formatted = new Date().toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-      el.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
-    }
-
-    function formatFullTimestamp(isoString) {
-      const d = new Date(isoString);
-      const datePart = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      const timePart = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      return `${datePart.charAt(0).toUpperCase() + datePart.slice(1)} à ${timePart}`;
-    }
-
-    function formatDayHeader(dateKey) {
-      const [y, m, d] = dateKey.split('-').map(Number);
-      const str = new Date(y, m - 1, d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      return str.charAt(0).toUpperCase() + str.slice(1);
+      if (!upcoming.length) {
+        box.innerHTML = `<p class="text-[11px] text-[#5E5E5E] dark:text-[#8E918F]">Aucun anniversaire dans les 15 prochains jours (${state.birthdays.length} enregistrés)</p>`;
+        return;
+      }
+      box.innerHTML = `<div class="flex flex-wrap gap-1.5">${upcoming.slice(0, 4).map(b =>
+        `<button type="button" data-jump-date="${b.targetDateKey}" class="bday-jump-chip px-3 py-1 rounded-full bg-[#F0F4F9] dark:bg-[#28292A] text-[11px] font-semibold">🎂 ${escapeHTML(b.name)} (${b.diffDays === 0 ? "Aujourd'hui" : 'J-' + b.diffDays})</button>`
+      ).join('')}</div>`;
     }
 
     function getAllCategories() { return [...DEFAULT_CATEGORIES, ...state.customCategories]; }
-    function getNatureStyle(natureId) { return NATURES.find(n => n.id === natureId) || NATURES[0]; }
+    function getNatureStyle(id) { return NATURES.find(n => n.id === id) || NATURES[0]; }
 
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('opacity-0', 'translate-y-4');
-      el.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.add('opacity-0', 'translate-y-4');
-        el.classList.remove('opacity-100', 'translate-y-0');
-      }, 2800);
+    function createNoteCardHTML(note) {
+      const st = getNatureStyle(note.nature);
+      return `<article data-card-edit="${note.id}" class="note-card cursor-pointer bg-white dark:bg-[#1E1F20] rounded-3xl p-4 border border-black/[0.05] dark:border-white/[0.06] space-y-2">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${st.color}">${escapeHTML(note.nature)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-[#F0F4F9] dark:bg-[#28292A]">#${escapeHTML(note.category)}</span>
+          </div>
+          <div class="flex items-center gap-0.5">
+            <button type="button" data-to-shop="${note.id}" class="btn-to-shop p-1.5 rounded-full text-[#5E5E5E]"><span class="material-symbols-rounded text-[18px]">add_shopping_cart</span></button>
+            <button type="button" data-delete="${note.id}" class="btn-delete-note p-1.5 rounded-full text-[#B3261E]"><span class="material-symbols-rounded text-[18px]">delete</span></button>
+          </div>
+        </div>
+        <p class="text-sm font-medium whitespace-pre-line">${escapeHTML(note.detail)}</p>
+      </article>`;
     }
 
-    function buildTimestampedFilename() {
-      const now = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      const datePart = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-      const timePart = `${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`;
-      return `mon-app-${datePart}_${timePart}.json`;
+    function renderDashboardNotes() {
+      const el = document.getElementById('notes-list');
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.notes.filter(n => !q || `${n.detail} ${n.nature} ${n.category}`.toLowerCase().includes(q));
+      document.getElementById('results-count').textContent = `${filtered.length} note${filtered.length > 1 ? 's' : ''}`;
+      el.innerHTML = filtered.length ? filtered.map(createNoteCardHTML).join('') :
+        `<div class="text-center py-9 bg-white dark:bg-[#1E1F20] rounded-3xl text-xs text-[#8E918F]">Aucune pensée enregistrée.</div>`;
     }
 
-    function buildBackupPayloadJSON() {
-      return JSON.stringify({
-        app: 'MonApp',
-        exportedAt: new Date().toISOString(),
-        notes: state.notes,
-        customCategories: state.customCategories,
-        birthdays: state.birthdays,
-        shoppingItems: state.shoppingItems
-      }, null, 2);
+    function renderShopping() {
+      const pending = state.shoppingItems.filter(i => !i.checked);
+      const checked = state.shoppingItems.filter(i => i.checked);
+      document.getElementById('shopping-subtitle').textContent = `${pending.length} article${pending.length > 1 ? 's' : ''} à acheter`;
+      const badge = document.getElementById('shopping-nav-badge');
+      badge.textContent = String(pending.length);
+      badge.classList.toggle('hidden', pending.length === 0);
+
+      document.getElementById('shopping-pending-list').innerHTML = pending.length ? pending.map(it =>
+        `<div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#1E1F20] border border-black/[0.05] dark:border-white/[0.06]">
+          <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left">
+            <span class="w-5 h-5 rounded-full border-2 border-[#1A73E8] shrink-0"></span>
+            <span class="text-sm font-medium truncate">${escapeHTML(it.name)}</span>
+          </button>
+          <button type="button" data-del-shop="${it.id}" class="p-1 text-[#8E918F]"><span class="material-symbols-rounded text-[17px]">close</span></button>
+        </div>`
+      ).join('') : `<div class="text-center py-8 bg-white dark:bg-[#1E1F20] rounded-3xl text-xs text-[#8E918F]">Liste vide</div>`;
+
+      const cw = document.getElementById('shopping-checked-wrapper');
+      cw.classList.toggle('hidden', checked.length === 0);
+      document.getElementById('shopping-checked-title').textContent = `Dans le panier (${checked.length})`;
+      document.getElementById('shopping-checked-list').innerHTML = checked.map(it =>
+        `<div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl bg-[#F0F4F9] dark:bg-[#1E1F20]/60 opacity-75">
+          <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left">
+            <span class="w-5 h-5 rounded-full bg-[#1A73E8] text-white flex items-center justify-center shrink-0"><span class="material-symbols-rounded text-[14px]">check</span></span>
+            <span class="text-sm line-through truncate">${escapeHTML(it.name)}</span>
+          </button>
+          <button type="button" data-del-shop="${it.id}" class="p-1 text-[#8E918F]"><span class="material-symbols-rounded text-[16px]">close</span></button>
+        </div>`
+      ).join('');
     }
 
-    function triggerDownloadJSON(filename, jsonString) {
-      const blob = new Blob([jsonString], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function exportDataJSON() {
-      const filename = `mon-app-${toDateKey(new Date())}.json`;
-      triggerDownloadJSON(filename, buildBackupPayloadJSON());
-      showToast('Sauvegarde téléchargée');
-    }
-
-    async function exportTimestampedToFolder() {
-      const filename = buildTimestampedFilename();
-      const jsonString = buildBackupPayloadJSON();
-
-      if (!('showDirectoryPicker' in window)) {
-        triggerDownloadJSON(filename, jsonString);
-        showToast(`Sauvegarde téléchargée : ${filename}`);
-        return;
+    function renderCalendar() {
+      const y = state.calendarDate.getFullYear(), m = state.calendarDate.getMonth();
+      document.getElementById('calendar-month-label').textContent = new Date(y, m, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+      const first = new Date(y, m, 1), last = new Date(y, m + 1, 0);
+      const offset = (first.getDay() + 6) % 7;
+      let html = Array(offset).fill('<div class="h-11"></div>').join('');
+      for (let d = 1; d <= last.getDate(); d++) {
+        const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const sel = key === state.selectedDateStr;
+        const hasNote = state.notes.some(n => n.dateKey === key);
+        html += `<button type="button" data-date="${key}" class="cal-day h-11 rounded-2xl flex flex-col items-center justify-center text-xs font-semibold ${sel ? 'bg-[#1A73E8] text-white' : 'hover:bg-[#F0F4F9] dark:hover:bg-[#28292A]'}"><span>${d}</span>${hasNote ? '<span class="w-1.5 h-1.5 rounded-full bg-[#4285F4] mt-0.5"></span>' : ''}</button>`;
       }
-
-      try {
-        let dirHandle = await readIDB(DIR_HANDLE_KEY);
-
-        if (dirHandle) {
-          const perm = await dirHandle.queryPermission({ mode: 'readwrite' });
-          if (perm !== 'granted') {
-            const req = await dirHandle.requestPermission({ mode: 'readwrite' });
-            if (req !== 'granted') dirHandle = null;
-          }
-        }
-
-        if (!dirHandle) {
-          dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-          await writeIDB(DIR_HANDLE_KEY, dirHandle);
-        }
-
-        const fileHandle = await dirHandle.getFileHandle(filename, { create: true });
-        const writable = await fileHandle.createWritable();
-        await writable.write(jsonString);
-        await writable.close();
-
-        showToast(`Enregistré dans ${dirHandle.name} : ${filename}`);
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-        triggerDownloadJSON(filename, jsonString);
-        showToast(`Repli téléchargement : ${filename}`);
-      }
+      document.getElementById('calendar-grid').innerHTML = html;
+      document.getElementById('selected-day-title').textContent = state.selectedDateStr;
+      document.getElementById('selected-day-ephemeride-text').textContent = getEphemerideForKey(state.selectedDateStr);
+      const dayNotes = state.notes.filter(n => n.dateKey === state.selectedDateStr);
+      document.getElementById('selected-day-count').textContent = `${dayNotes.length} note(s)`;
+      document.getElementById('calendar-day-notes').innerHTML = dayNotes.length ? dayNotes.map(createNoteCardHTML).join('') : `<p class="text-xs text-center text-[#8E918F] py-6">Aucune note ce jour.</p>`;
     }
 
-    function importDataJSON(file) {
-      const reader = new FileReader();
-      reader.onload = async (e) => {
-        try {
-          const data = JSON.parse(e.target.result);
-          if (!Array.isArray(data.notes)) throw new Error('Format invalide');
-          state.notes = data.notes;
-          if (Array.isArray(data.customCategories)) { state.customCategories = data.customCategories; flushLocalStorageSync(); await writeIDB(STORAGE_CATS_KEY, state.customCategories); }
-          if (Array.isArray(data.birthdays)) { state.birthdays = data.birthdays; await persistBirthdays(); }
-          if (Array.isArray(data.shoppingItems)) { state.shoppingItems = data.shoppingItems.map(it => ({ ...it, aisle: normalizeAisle(it.aisle) })); await persistShopping(); }
-          await persistNotes(); renderAll();
-          document.getElementById('backup-modal').classList.add('hidden');
-          showToast(`${state.notes.length} pensée(s) restaurée(s)`);
-        } catch (err) { showToast('Fichier de sauvegarde invalide'); }
-      };
-      reader.readAsText(file);
+    /* ==================== LOGIQUE SUIVI COURSES ==================== */
+    const fmtNum = (v, d = 1) => (v == null || v === '' || isNaN(Number(v))) ? '—' : new Intl.NumberFormat('fr-FR', { maximumFractionDigits: d }).format(Number(v));
+    const fmtEur = (v) => (v == null || v === '' || isNaN(Number(v))) ? '—' : new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(Number(v));
+    const fmtDate = (d) => (!d ? '—' : (/^\d{4}-\d{2}-\d{2}$/.test(d) ? d.split('-').reverse().join('/') : d));
+    const calcPos = (c, f) => { const cn = Number(c), fn = Number(f); return (!isNaN(cn) && !isNaN(fn) && fn > 0 && cn > 0) ? ((cn / fn) * 100).toFixed(2).replace('.', ',') + ' %' : null; };
+
+    function getRaceYearSummaries() {
+      const map = {};
+      state.races.forEach(r => {
+        const y = r.year || 'Autre';
+        if (!map[y]) map[y] = { year: y, totalCount: 0, runCount: 0, kms: 0, dplus: 0, prix: 0, allures: [] };
+        map[y].totalCount++;
+        if (r.kms > 0) map[y].runCount++;
+        map[y].kms += Number(r.kms) || 0;
+        map[y].dplus += Number(r.dplus) || 0;
+        map[y].prix += Number(r.prix) || 0;
+        if (r.allure > 0) map[y].allures.push(Number(r.allure));
+      });
+      return Object.values(map).sort((a, b) => a.year.localeCompare(b.year)).map(y => ({
+        ...y, allure: y.allures.length ? y.allures.reduce((a, b) => a + b, 0) / y.allures.length : 0
+      }));
     }
 
-    async function parseVoiceCommands(rawText, isFinal = false) {
-      let cleanedText = rawText;
-      const natureSel = document.getElementById('input-nature');
-      const catSel = document.getElementById('input-category');
-      let detectedNature = natureSel.dataset.userPicked === 'true' ? natureSel.value : null;
-      let detectedCategory = null;
+    function renderSuivi() {
+      const summaries = getRaceYearSummaries();
+      const labels = { kms: 'Kilomètres', dplus: 'Dénivelé D+ (m)', prix: 'Budget (€)', allure: 'Allure moy.' };
+      document.getElementById('suivi-chart-title').textContent = 'Évolution — ' + labels[state.suiviMetric];
 
-      const catMatch = cleanedText.match(/(?:,|\s|^)(?:dans\s+la\s+)?cat[ée]gorie\s+([a-zàâäéèêëîïôöùûüç0-9\s-]{2,25})$/i);
-      if (catMatch) {
-        const spokenCat = catMatch[1].trim();
-        const existing = getAllCategories().find(c => c.toLowerCase() === spokenCat.toLowerCase());
-        if (existing) { detectedCategory = existing; catSel.value = existing; }
-        else if (isFinal) { const created = await addCustomCategory(spokenCat, true); if (created) detectedCategory = created; }
-        if (isFinal) cleanedText = cleanedText.slice(0, catMatch.index).trim();
-      }
+      const maxVal = Math.max(...summaries.map(s => s[state.suiviMetric] || 0), 1);
+      const chart = document.getElementById('suivi-bar-chart');
+      chart.style.gridTemplateColumns = `repeat(${Math.max(summaries.length, 1)}, minmax(0, 1fr))`;
+      chart.innerHTML = summaries.map(s => {
+        const val = s[state.suiviMetric] || 0;
+        const pct = Math.round((val / maxVal) * 100);
+        const sel = state.suiviYear === s.year;
+        const dim = state.suiviYear !== 'ALL' && !sel;
+        return `<div class="suivi-bar-col ${sel ? 'selected' : ''} ${dim ? 'dimmed' : ''}" data-sy="${s.year}">
+          <div class="suivi-bar-val">${state.suiviMetric === 'prix' ? fmtNum(val, 0) + '€' : fmtNum(val, state.suiviMetric === 'allure' ? 2 : 0)}</div>
+          <div class="suivi-bar-track"><div class="suivi-bar-fill" style="height:${val > 0 ? Math.max(pct, 5) : 0}%"></div></div>
+          <div class="suivi-bar-label">${s.year}</div>
+        </div>`;
+      }).join('');
 
-      const natMatch = cleanedText.match(/(?:,|\s|^)nature\s+([a-zàâäéèêëîïôöùûüç\s-]{2,20})(?=\s+cat[ée]gorie|$)/i);
-      if (natMatch) {
-        const spokenNat = natMatch[1].trim();
-        const matchedNat = NATURES.find(n => n.id.toLowerCase() === spokenNat.toLowerCase());
-        if (matchedNat) {
-          detectedNature = matchedNat.id; natureSel.value = matchedNat.id; natureSel.dataset.userPicked = 'true';
-          if (isFinal) cleanedText = cleanedText.replace(natMatch[0], '').trim();
-        }
-      }
+      document.getElementById('suivi-reset-year-btn').classList.toggle('hidden', state.suiviYear === 'ALL');
+      document.getElementById('suivi-years-grid').innerHTML = summaries.map(s => {
+        const active = state.suiviYear === s.year;
+        return `<button type="button" data-sy="${s.year}" class="text-left p-3 rounded-2xl border transition ${active ? 'bg-[#e8f3ee] dark:bg-[#202e2a] border-[#3d8c80]' : 'bg-white dark:bg-[#1E1F20] border-black/[0.05] dark:border-white/[0.06]'}">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-extrabold text-sm">${s.year}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#e8f3ee] dark:bg-[#202e2a] text-[#3d8c80] dark:text-[#4aa899]">${s.runCount || s.totalCount} c.</span>
+          </div>
+          <div class="text-[11px] flex justify-between"><span class="opacity-70">Kms</span><strong>${fmtNum(s.kms, 1)}</strong></div>
+          <div class="text-[11px] flex justify-between"><span class="opacity-70">D+</span><strong>${fmtNum(s.dplus, 0)} m</strong></div>
+          <div class="text-[11px] flex justify-between"><span class="opacity-70">Prix</span><strong>${fmtEur(s.prix)}</strong></div>
+        </button>`;
+      }).join('');
 
-      if (!detectedNature && natureSel.dataset.userPicked !== 'true') {
-        const lower = cleanedText.toLowerCase();
-        for (const [nature, words] of Object.entries(KEYWORD_RULES.nature)) {
-          if (words.some(w => lower.includes(w))) { detectedNature = nature; natureSel.value = nature; break; }
-        }
-      }
+      const yearScoped = state.races.filter(r => state.suiviYear === 'ALL' || r.year === state.suiviYear);
+      const dnsGlobal = state.races.filter(r => r.classement === 'DNS');
+      const dnsGlobalSum = dnsGlobal.reduce((a, r) => a + (Number(r.prix) || 0), 0);
+      const dnsScoped = yearScoped.filter(r => r.classement === 'DNS');
+      const dnsScopedSum = dnsScoped.reduce((a, r) => a + (Number(r.prix) || 0), 0);
+      const dnfScoped = yearScoped.filter(r => r.classement === 'DNF');
 
-      if (detectedNature || detectedCategory) {
-        const parts = [];
-        if (detectedNature) parts.push(`Nature : ${detectedNature}`);
-        if (detectedCategory) parts.push(`Catégorie : ${detectedCategory}`);
-        document.getElementById('auto-detect-text').textContent = `Nature & catégorie : ${parts.join(' • ')}`;
-        document.getElementById('auto-detect-badge').classList.remove('hidden');
-      }
-      return cleanedText;
-    }
+      document.getElementById('suivi-dns-chip').textContent = `DNS (${dnsScoped.length})`;
+      document.getElementById('suivi-dnf-chip').textContent = `DNF (${dnfScoped.length})`;
 
-    function initSpeechRecognition() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) return null;
-      const rec = new SpeechRecognition();
-      rec.lang = 'fr-FR'; rec.continuous = false; rec.interimResults = true;
-      let baseText = '';
-
-      rec.onstart = () => { state.isRecording = true; baseText = document.getElementById('input-detail').value.trim(); updateVoiceUI(true); };
-      rec.onresult = async (event) => {
-        let finalTranscript = '', interimTranscript = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const transcript = event.results[i][0].transcript;
-          if (event.results[i].isFinal) finalTranscript += transcript;
-          else interimTranscript += transcript;
-        }
-        const combined = [baseText, finalTranscript, interimTranscript].filter(Boolean).join(' ').trim();
-        const isFinal = Boolean(finalTranscript);
-        const processed = await parseVoiceCommands(combined, isFinal);
-        if (isFinal) baseText = processed;
-        document.getElementById('input-detail').value = processed;
-      };
-      rec.onerror = (event) => {
-        stopRecording();
-        document.getElementById('voice-hint-text').textContent = event.error === 'not-allowed' ? 'Appuyez sur le micro ci-contre pour parler' : 'Dictée prête — appuyez sur le micro';
-      };
-      rec.onend = () => { state.isRecording = false; updateVoiceUI(false); };
-      return rec;
-    }
-
-    function startRecording() {
-      if (!state.recognition) state.recognition = initSpeechRecognition();
-      if (!state.recognition) {
-        document.getElementById('voice-status-text').textContent = 'Dictée non supportée';
-        document.getElementById('voice-hint-text').textContent = 'Utilisez le micro du clavier';
-        return;
-      }
-      try { state.recognition.start(); } catch (e) {}
-    }
-
-    function stopRecording() {
-      if (state.recognition && state.isRecording) { try { state.recognition.stop(); } catch (e) {} }
-      state.isRecording = false; updateVoiceUI(false);
-    }
-
-    function updateVoiceUI(active) {
-      const btn = document.getElementById('btn-toggle-voice');
-      const icon = document.getElementById('voice-btn-icon');
-      const status = document.getElementById('voice-status-text');
-      const hint = document.getElementById('voice-hint-text');
-      const waves = document.getElementById('voice-waves');
-      if (active) {
-        btn.classList.remove('gemini-gradient'); btn.classList.add('bg-[#B3261E]', 'animate-pulse');
-        icon.textContent = 'stop'; status.textContent = 'Écoute en cours...'; hint.textContent = 'Dictez votre pensée + « catégorie ... »';
-        waves.classList.remove('hidden'); waves.classList.add('flex');
+      const dnsBox = document.getElementById('suivi-dns-summary');
+      if (state.suiviStatus === 'DNS') {
+        dnsBox.classList.remove('hidden'); dnsBox.classList.add('flex');
+        document.getElementById('suivi-dns-total-label').textContent = `Cumul DNS (${state.suiviYear === 'ALL' ? 'total' : state.suiviYear}) : ${fmtEur(dnsScopedSum)}`;
+        document.getElementById('suivi-dns-sub-label').textContent = state.suiviYear === 'ALL' ? `${dnsScoped.length} course(s)` : `Global : ${fmtEur(dnsGlobalSum)}`;
       } else {
-        btn.classList.add('gemini-gradient'); btn.classList.remove('bg-[#B3261E]', 'animate-pulse');
-        icon.textContent = 'mic'; status.textContent = 'Dictée vocale prête'; hint.textContent = 'Appuyez sur le micro pour parler';
-        waves.classList.add('hidden'); waves.classList.remove('flex');
+        dnsBox.classList.add('hidden'); dnsBox.classList.remove('flex');
       }
+
+      const q = state.suiviSearch.trim().toLowerCase();
+      const filtered = state.races
+        .map((r, idx) => ({ ...r, _idx: idx }))
+        .filter(r => state.suiviYear === 'ALL' || r.year === state.suiviYear)
+        .filter(r => state.suiviStatus === 'ALL' || r.classement === state.suiviStatus)
+        .filter(r => !q || (r.course || '').toLowerCase().includes(q) || (r.date || '').toLowerCase().includes(q));
+
+      document.getElementById('suivi-list-title').textContent =
+        (state.suiviYear === 'ALL' ? 'Toutes les courses' : `Courses ${state.suiviYear}`) +
+        (state.suiviStatus !== 'ALL' ? ` · ${state.suiviStatus}` : '') + ` (${filtered.length})`;
+
+      document.getElementById('suivi-races-cards').innerHTML = filtered.map(r => {
+        const pos = calcPos(r.classement, r.finishers);
+        const badge = pos
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#dcfce7] text-[#166534]">Top ${pos}</span>`
+          : (r.classement === 'DNS' || r.classement === 'DNF')
+            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#fee2e2] text-[#b91c1c]">${r.classement}</span>`
+            : '';
+        const title = (r.course || '').startsWith('http')
+          ? `<a href="${escapeHTML(r.course)}" target="_blank" rel="noopener" class="underline text-[#3d8c80]">${escapeHTML(r.course)}</a>`
+          : escapeHTML(r.course || '—');
+        return `<div class="p-3 rounded-2xl bg-[#F0F4F9] dark:bg-[#28292A] space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-xs font-bold leading-snug">${title}</div>
+            ${badge}
+          </div>
+          <div class="text-[11px] opacity-75">${r.year} • ${fmtDate(r.date)}${r.dossard && r.dossard !== '-' ? ` • #${escapeHTML(r.dossard)}` : ''}</div>
+          <div class="grid grid-cols-3 gap-1.5 text-[11px] bg-white dark:bg-[#1E1F20] p-2 rounded-xl tabular-nums">
+            <div><span class="opacity-60 block text-[9px]">DIST.</span><strong>${r.kms ? fmtNum(r.kms, 2) + ' km' : '—'}</strong></div>
+            <div><span class="opacity-60 block text-[9px]">TEMPS</span><strong>${r.temps || '—'}</strong></div>
+            <div><span class="opacity-60 block text-[9px]">PRIX</span><strong>${fmtEur(r.prix)}</strong></div>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" data-del-race="${r._idx}" class="text-[11px] font-semibold text-[#b91c1c] dark:text-[#fca5a5]">Supprimer</button>
+          </div>
+        </div>`;
+      }).join('');
     }
 
     function renderAll() {
       renderWeatherBanner();
       renderDashboardEphemerideAndBirthdays();
-      renderFilters();
-      renderFilterIndicator();
       renderDashboardNotes();
       renderShopping();
       renderCalendar();
+      renderSuivi();
     }
 
-    function renderShopping() {
-      const pendingListEl = document.getElementById('shopping-pending-list');
-      const checkedWrapperEl = document.getElementById('shopping-checked-wrapper');
-      const checkedListEl = document.getElementById('shopping-checked-list');
-      const checkedTitleEl = document.getElementById('shopping-checked-title');
-      const subtitleEl = document.getElementById('shopping-subtitle');
-      const navBadgeEl = document.getElementById('shopping-nav-badge');
-      if (!pendingListEl) return;
-
-      const pending = state.shoppingItems.filter(it => !it.checked);
-      const checked = state.shoppingItems.filter(it => it.checked);
-      subtitleEl.textContent = `${pending.length} article${pending.length > 1 ? 's' : ''} à acheter • trié par sens de visite`;
-
-      if (pending.length > 0) { navBadgeEl.textContent = pending.length > 99 ? '99+' : String(pending.length); navBadgeEl.classList.remove('hidden'); }
-      else navBadgeEl.classList.add('hidden');
-
-      if (pending.length === 0) {
-        pendingListEl.innerHTML = `<div class="text-center py-9 px-4 bg-white dark:bg-[#1E1F20] rounded-3xl border border-dashed border-black/10 dark:border-white/15">
-          <span class="material-symbols-rounded text-4xl text-[#8E918F]">shopping_bag</span>
-          <p class="text-sm font-semibold text-[#444746] dark:text-[#C4C7C5] mt-2">Liste de courses vide</p>
-          <p class="text-xs text-[#5E5E5E] dark:text-[#8E918F] mt-1">Ajoutez vos articles ci-dessus ou dictez-les à voix haute.</p>
-        </div>`;
-      } else {
-        pendingListEl.innerHTML = SHOPPING_AISLES.map(themeObj => {
-          const itemsInTheme = pending
-            .filter(it => normalizeAisle(it.aisle) === themeObj.id)
-            .map(it => ({ item: it, pos: getItemVisitPosition(it) }))
-            .sort((a, b) => a.pos.subOrder - b.pos.subOrder || a.item.name.localeCompare(b.item.name, 'fr'));
-          if (itemsInTheme.length === 0) return '';
-          const rows = itemsInTheme.map(({ item: it, pos }) => {
-            const subBadge = pos.subLabel ? `<span class="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-[#F0F4F9] dark:bg-[#28292A] text-[#5E5E5E] dark:text-[#C4C7C5] shrink-0">${escapeHTML(pos.subLabel)}</span>` : '';
-            return `<div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#1E1F20] border border-black/[0.05] dark:border-white/[0.06] shadow-xs transition">
-              <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left py-0.5 active:scale-[0.99]">
-                <span class="w-5 h-5 rounded-full border-2 border-[#1A73E8]/60 dark:border-[#A8C7FA]/60 flex items-center justify-center shrink-0"></span>
-                <span class="text-sm font-medium text-[#1F1F1F] dark:text-[#E3E3E3] truncate">${escapeHTML(it.name)}</span>
-              </button>
-              <div class="flex items-center gap-1.5 shrink-0">${subBadge}
-                <button type="button" data-del-shop="${it.id}" aria-label="Supprimer l'article" class="p-1.5 rounded-full text-[#8E918F] hover:text-[#B3261E] hover:bg-[#F9DEDC]/50 transition shrink-0">
-                  <span class="material-symbols-rounded text-[17px]">close</span>
-                </button>
-              </div>
-            </div>`;
-          }).join('');
-          return `<div class="space-y-1.5">
-            <div class="flex items-center justify-between px-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-[#444746] dark:text-[#C4C7C5]">${themeObj.icon} ${themeObj.id}</span>
-              <span class="text-[10px] font-semibold text-[#5E5E5E] dark:text-[#8E918F]">${itemsInTheme.length}</span>
-            </div>
-            <div class="space-y-1.5">${rows}</div>
-          </div>`;
-        }).join('');
-      }
-
-      if (checked.length > 0) {
-        checkedWrapperEl.classList.remove('hidden');
-        checkedTitleEl.textContent = `Dans le panier (${checked.length})`;
-        checkedListEl.innerHTML = checked.map(it => `<div class="flex items-center justify-between gap-2.5 px-3.5 py-2 rounded-2xl bg-[#F0F4F9] dark:bg-[#1E1F20]/60 border border-black/[0.04] dark:border-white/[0.04] opacity-75">
-          <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left py-0.5">
-            <span class="w-5 h-5 rounded-full bg-[#1A73E8] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] flex items-center justify-center shrink-0">
-              <span class="material-symbols-rounded text-[14px]">check</span>
-            </span>
-            <span class="text-sm text-[#5E5E5E] dark:text-[#8E918F] line-through truncate">${escapeHTML(it.name)}</span>
-          </button>
-          <button type="button" data-del-shop="${it.id}" aria-label="Supprimer l'article" class="p-1 rounded-full text-[#8E918F] hover:text-[#B3261E] transition shrink-0">
-            <span class="material-symbols-rounded text-[16px]">close</span>
-          </button>
-        </div>`).join('');
-      } else { checkedWrapperEl.classList.add('hidden'); checkedListEl.innerHTML = ''; }
-    }
-
-    function renderDashboardEphemerideAndBirthdays() {
-      const ephEl = document.getElementById('dashboard-ephemeride');
-      const bdayBox = document.getElementById('dashboard-birthdays-box');
-      if (!ephEl || !bdayBox) return;
-      ephEl.textContent = getEphemerideForKey(new Date());
-      const upcoming = getUpcomingBirthdays(15);
-      const todayBdays = upcoming.filter(b => b.diffDays === 0);
-      const nextBdays = upcoming.filter(b => b.diffDays > 0);
-      let html = '';
-
-      if (todayBdays.length > 0) {
-        html += `<div class="flex items-center gap-2.5 px-3 py-2.5 rounded-2xl gemini-gradient-soft border border-[#9B72CB]/30">
-          <span class="material-symbols-rounded text-[#9B72CB] text-[19px] shrink-0">cake</span>
-          <div class="min-w-0 flex-1">
-            <p class="text-[11px] font-bold text-[#7627BB] dark:text-[#D7AEFB]">Joyeux anniversaire aujourd'hui !</p>
-            <p class="text-xs font-semibold text-[#1F1F1F] dark:text-[#E3E3E3] truncate">${todayBdays.map(b => escapeHTML(b.name)).join(' • ')}</p>
-          </div>
-        </div>`;
-      }
-      if (nextBdays.length > 0) {
-        const chips = nextBdays.slice(0, 4).map(b => {
-          const whenLabel = b.diffDays === 1 ? 'Demain' : `dans ${b.diffDays}j • ${b.formattedDay}`;
-          return `<button type="button" data-jump-date="${b.targetDateKey}" class="bday-jump-chip inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0F4F9] dark:bg-[#28292A] hover:bg-[#F3E8FD] dark:hover:bg-[#3C2B4D] text-[11px] text-[#1F1F1F] dark:text-[#E3E3E3] transition active:scale-95">
-            <span class="material-symbols-rounded text-[13px] text-[#9B72CB]">cake</span>
-            <span class="font-semibold">${escapeHTML(b.name)}</span>
-            <span class="text-[#5E5E5E] dark:text-[#8E918F] text-[10px]">(${whenLabel})</span>
-          </button>`;
-        }).join('');
-        html += `<div class="space-y-1.5"><p class="text-[10px] font-semibold text-[#5E5E5E] dark:text-[#8E918F] uppercase tracking-wider">Prochains anniversaires</p><div class="flex flex-wrap gap-1.5">${chips}</div></div>`;
-      } else if (todayBdays.length === 0) {
-        html += `<p class="text-[11px] text-[#5E5E5E] dark:text-[#8E918F] flex items-center gap-1.5">
-          <span class="material-symbols-rounded text-[14px] text-[#9B72CB]">cake</span>
-          <span>Aucun anniversaire dans les 15 prochains jours (${state.birthdays.length} dans l'agenda)</span>
-        </p>`;
-      }
-      bdayBox.innerHTML = html;
-    }
-
-    function renderFilterIndicator() {
-      const parts = [];
-      if (state.filterTodayOnly) parts.push("Aujourd'hui");
-      if (state.searchQuery.trim()) parts.push(`« ${state.searchQuery.trim()} »`);
-      if (state.filterNature) parts.push(state.filterNature);
-      if (state.filterCategory) parts.push(`#${state.filterCategory}`);
-      const hasFilter = parts.length > 0;
-      document.getElementById('filter-active-dot').classList.toggle('hidden', !hasFilter);
-      const banner = document.getElementById('active-filter-banner');
-      if (hasFilter) {
-        banner.classList.remove('hidden'); banner.classList.add('flex');
-        document.getElementById('active-filter-summary').textContent = `Filtre : ${parts.join(' • ')}`;
-      } else { banner.classList.add('hidden'); banner.classList.remove('flex'); }
-    }
-
-    function renderFilters() {
-      document.getElementById('filter-natures').innerHTML = NATURES.map(n => {
-        const active = state.filterNature === n.id;
-        return `<button type="button" data-nature="${n.id}" class="chip-nature px-3.5 py-1.5 rounded-full text-xs font-semibold border transition active:scale-95 ${active ? 'bg-[#1A73E8] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] border-transparent shadow-xs' : 'bg-white dark:bg-[#28292A] text-[#444746] dark:text-[#C4C7C5] border-black/[0.06] dark:border-white/[0.08]'}">${n.id}</button>`;
-      }).join('');
-      document.getElementById('filter-categories').innerHTML = getAllCategories().map(cat => {
-        const active = state.filterCategory === cat;
-        return `<button type="button" data-category="${cat}" class="chip-category px-3.5 py-1.5 rounded-full text-xs font-medium border transition active:scale-95 ${active ? 'bg-[#7627BB] dark:bg-[#D7AEFB] text-white dark:text-[#3C2B4D] border-transparent shadow-xs' : 'bg-white dark:bg-[#28292A] text-[#444746] dark:text-[#C4C7C5] border-black/[0.06] dark:border-white/[0.08]'}">#${cat}</button>`;
-      }).join('');
-    }
-
-    function resetAllFilters() {
-      state.filterNature = ''; state.filterCategory = ''; state.searchQuery = ''; state.filterTodayOnly = false;
-      const searchInput = document.getElementById('search-input');
-      if (searchInput) searchInput.value = '';
-      document.getElementById('btn-clear-search').classList.add('hidden');
-      renderFilters(); renderFilterIndicator(); renderDashboardNotes();
-    }
-
-    function createNoteCardHTML(note) {
-      const style = getNatureStyle(note.nature);
-      return `<article data-card-edit="${note.id}" title="Cliquer pour modifier cette pensée" class="note-card cursor-pointer bg-white dark:bg-[#1E1F20] rounded-3xl p-4 border border-black/[0.05] dark:border-white/[0.06] hover:border-[#1A73E8]/40 dark:hover:border-[#A8C7FA]/40 shadow-xs transition space-y-2.5 active:scale-[0.99]">
-        <div class="flex items-start justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${style.color}">${escapeHTML(note.nature)}</span>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#F0F4F9] dark:bg-[#28292A] text-[#444746] dark:text-[#C4C7C5]">#${escapeHTML(note.category)}</span>
-          </div>
-          <div class="flex items-center gap-0.5 shrink-0">
-            <button type="button" data-to-shop="${note.id}" aria-label="Ajouter aux courses" title="Envoyer dans la liste de courses" class="btn-to-shop p-1.5 rounded-full text-[#5E5E5E] dark:text-[#8E918F] hover:text-[#1A73E8] dark:hover:text-[#A8C7FA] hover:bg-[#E8F0FE] dark:hover:bg-[#004A77]/40 transition"><span class="material-symbols-rounded text-[18px]">add_shopping_cart</span></button>
-            <button type="button" data-edit="${note.id}" aria-label="Modifier" class="btn-edit-note p-1.5 rounded-full text-[#5E5E5E] dark:text-[#8E918F] hover:text-[#1A73E8] dark:hover:text-[#A8C7FA] hover:bg-[#E8F0FE] dark:hover:bg-[#004A77]/40 transition"><span class="material-symbols-rounded text-[18px]">edit</span></button>
-            <button type="button" data-delete="${note.id}" aria-label="Supprimer" class="btn-delete-note p-1.5 rounded-full text-[#5E5E5E] dark:text-[#8E918F] hover:text-[#B3261E] dark:hover:text-[#F2B8B5] hover:bg-[#F9DEDC]/60 dark:hover:bg-[#8C1D18]/30 transition"><span class="material-symbols-rounded text-[18px]">delete</span></button>
-          </div>
-        </div>
-        <div><p class="text-sm font-medium text-[#1F1F1F] dark:text-[#E3E3E3] leading-relaxed whitespace-pre-line">${escapeHTML(note.detail)}</p></div>
-        <div class="pt-1.5 border-t border-black/[0.04] dark:border-white/[0.06] flex items-center gap-1.5 text-[11px] text-[#5E5E5E] dark:text-[#8E918F]">
-          <span class="material-symbols-rounded text-[14px] text-[#4285F4]/80">schedule</span>
-          <span>${formatFullTimestamp(note.createdAt)}</span>
-        </div>
-      </article>`;
-    }
-
-    function escapeHTML(str = '') {
-      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    function renderDashboardNotes() {
-      const container = document.getElementById('notes-list');
-      const countEl = document.getElementById('results-count');
-      const q = state.searchQuery.trim().toLowerCase();
-      const todayKey = toDateKey(new Date());
-      const filtered = state.notes.filter(n => {
-        if (state.filterTodayOnly && n.dateKey !== todayKey) return false;
-        if (state.filterNature && n.nature !== state.filterNature) return false;
-        if (state.filterCategory && n.category !== state.filterCategory) return false;
-        if (q && !`${n.label || ''} ${n.detail} ${n.nature} ${n.category}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-      countEl.textContent = `${filtered.length} note${filtered.length > 1 ? 's' : ''}`;
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="text-center py-10 px-4 bg-white dark:bg-[#1E1F20] rounded-3xl border border-dashed border-black/10 dark:border-white/15">
-          <span class="material-symbols-rounded text-4xl text-[#8E918F]">edit_note</span>
-          <p class="text-sm font-semibold text-[#444746] dark:text-[#C4C7C5] mt-2">Aucune pensée enregistrée</p>
-          <p class="text-xs text-[#5E5E5E] dark:text-[#8E918F] mt-1">Appuyez sur + en bas pour ajouter une note.</p>
-        </div>`;
-        return;
-      }
-      container.innerHTML = filtered.map(createNoteCardHTML).join('');
-    }
-
-    function renderCalendar() {
-      const grid = document.getElementById('calendar-grid');
-      const monthLabel = document.getElementById('calendar-month-label');
-      const year = state.calendarDate.getFullYear();
-      const month = state.calendarDate.getMonth();
-      monthLabel.textContent = new Date(year, month, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
-      const notesByDay = {};
-      state.notes.forEach(n => { if (!notesByDay[n.dateKey]) notesByDay[n.dateKey] = []; notesByDay[n.dateKey].push(n); });
-      const firstDay = new Date(year, month, 1);
-      const lastDay = new Date(year, month + 1, 0);
-      const startOffset = (firstDay.getDay() + 6) % 7;
-      const totalDays = lastDay.getDate();
-      const todayKey = toDateKey(new Date());
-      let html = '';
-      for (let i = 0; i < startOffset; i++) html += `<div class="h-12"></div>`;
-      for (let day = 1; day <= totalDays; day++) {
-        const md = `${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const key = `${year}-${md}`;
-        const dayNotes = notesByDay[key] || [];
-        const dayBdays = getBirthdaysForMonthDay(md);
-        const isSelected = key === state.selectedDateStr;
-        const isToday = key === todayKey;
-        const dots = dayNotes.slice(0, 3).map(n => `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white dark:bg-[#062E6F]' : getNatureStyle(n.nature).dot}"></span>`).join('');
-        const bdayBadge = dayBdays.length > 0 ? `<span class="material-symbols-rounded text-[11px] leading-none ${isSelected ? 'text-white/90 dark:text-[#062E6F]' : 'text-[#9B72CB]'}">cake</span>` : '';
-        html += `<button type="button" data-date="${key}" class="cal-day relative h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition active:scale-95 ${isSelected ? 'bg-[#1A73E8] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] shadow-sm' : isToday ? 'bg-[#E8F0FE] dark:bg-[#004A77]/50 text-[#0B57D0] dark:text-[#A8C7FA] ring-1 ring-[#1A73E8]/35' : 'hover:bg-[#F0F4F9] dark:hover:bg-[#28292A] text-[#1F1F1F] dark:text-[#E3E3E3]'}"><span class="leading-none">${day}</span><div class="flex items-center gap-0.5 h-2.5">${bdayBadge}${dots}</div></button>`;
-      }
-      grid.innerHTML = html;
-      renderSelectedDayNotes(notesByDay[state.selectedDateStr] || []);
-    }
-
-    function renderSelectedDayNotes(dayNotes) {
-      document.getElementById('selected-day-title').textContent = formatDayHeader(state.selectedDateStr);
-      document.getElementById('selected-day-ephemeride-text').textContent = getEphemerideForKey(state.selectedDateStr);
-      const dayBdays = getBirthdaysForMonthDay(toMonthDayKey(state.selectedDateStr));
-      const totalItems = dayNotes.length + dayBdays.length;
-      document.getElementById('selected-day-count').textContent = `${totalItems} élément${totalItems > 1 ? 's' : ''}`;
-      const bdayContainer = document.getElementById('calendar-day-birthdays');
-      bdayContainer.innerHTML = dayBdays.length > 0 ? dayBdays.map(b => `<div class="gemini-gradient-soft border border-[#9B72CB]/30 rounded-3xl p-3.5 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-2xl bg-[#7627BB] dark:bg-[#D7AEFB] text-white dark:text-[#3C2B4D] flex items-center justify-center shrink-0 shadow-xs"><span class="material-symbols-rounded text-[20px]">cake</span></div>
-          <div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-wider text-[#7627BB] dark:text-[#D7AEFB]">Anniversaire (Agenda)</p><p class="text-sm font-bold text-[#1F1F1F] dark:text-[#E3E3E3] truncate">${escapeHTML(b.name)}</p></div>
-        </div>
-        <button type="button" data-open-bday-manager="1" class="text-[11px] font-semibold text-[#7627BB] dark:text-[#D7AEFB] hover:underline shrink-0">Gérer</button>
-      </div>`).join('') : '';
-      const container = document.getElementById('calendar-day-notes');
-      if (dayNotes.length === 0) {
-        container.innerHTML = `<div class="text-center py-8 px-4 bg-white dark:bg-[#1E1F20] rounded-3xl border border-dashed border-black/10 dark:border-white/15">
-          <span class="material-symbols-rounded text-3xl text-[#8E918F]">event_note</span>
-          <p class="text-xs font-medium text-[#5E5E5E] dark:text-[#8E918F] mt-2">Aucune pensée enregistrée pour cette date.</p>
-        </div>`;
-        return;
-      }
-      container.innerHTML = dayNotes.map(createNoteCardHTML).join('');
-    }
-
-    function renderBirthdaysManageList() {
-      const listEl = document.getElementById('birthdays-manage-list');
-      const totalEl = document.getElementById('birthdays-total-label');
-      if (!listEl) return;
-      totalEl.textContent = `${state.birthdays.length} anniversaire${state.birthdays.length > 1 ? 's' : ''} enregistré${state.birthdays.length > 1 ? 's' : ''}`;
-      if (state.birthdays.length === 0) { listEl.innerHTML = `<p class="text-xs text-[#8E918F] text-center py-6">Aucun anniversaire enregistré.</p>`; return; }
-      listEl.innerHTML = state.birthdays.map(b => `<div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#28292A] border border-black/[0.05] dark:border-white/[0.06]">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-8 h-8 rounded-full bg-[#F3E8FD] dark:bg-[#3C2B4D] text-[#7627BB] dark:text-[#D7AEFB] flex items-center justify-center shrink-0"><span class="material-symbols-rounded text-[18px]">cake</span></span>
-          <div class="min-w-0"><p class="text-xs font-bold text-[#1F1F1F] dark:text-[#E3E3E3] truncate">${escapeHTML(b.name)}</p><p class="text-[11px] text-[#5E5E5E] dark:text-[#8E918F] capitalize">${formatMonthDayFr(b.md)}</p></div>
-        </div>
-        <button type="button" data-del-bday="${b.id}" aria-label="Supprimer" class="p-1.5 rounded-full text-[#8E918F] hover:text-[#B3261E] hover:bg-[#F9DEDC]/60 transition"><span class="material-symbols-rounded text-[18px]">delete</span></button>
-      </div>`).join('');
-    }
-
-    function openSheet(backdropId, sheetId, timerKey) {
-      clearTimeout(modalCloseTimers[timerKey]);
-      const backdrop = document.getElementById(backdropId);
-      const sheet = document.getElementById(sheetId);
-      backdrop.classList.remove('hidden'); sheet.classList.add('sheet-enter'); sheet.classList.remove('sheet-open');
-      requestAnimationFrame(() => requestAnimationFrame(() => { sheet.classList.remove('sheet-enter'); sheet.classList.add('sheet-open'); }));
-    }
-
-    function closeSheet(backdropId, sheetId, timerKey) {
-      clearTimeout(modalCloseTimers[timerKey]);
-      const backdrop = document.getElementById(backdropId);
-      const sheet = document.getElementById(sheetId);
-      sheet.classList.remove('sheet-open'); sheet.classList.add('sheet-enter');
-      modalCloseTimers[timerKey] = setTimeout(() => backdrop.classList.add('hidden'), 250);
-    }
-
-    function openBirthdaysModal() { renderBirthdaysManageList(); openSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays'); }
-    function closeBirthdaysModal() { closeSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays'); }
-    function openFilterModal() { renderFilters(); openSheet('filter-modal-backdrop', 'filter-modal-sheet', 'filter'); }
-    function closeFilterModal() { closeSheet('filter-modal-backdrop', 'filter-modal-sheet', 'filter'); }
-
-    function populateFormSelects(selectedCategory = null) {
-      const natureSel = document.getElementById('input-nature');
-      const catSel = document.getElementById('input-category');
-      const prevNature = natureSel.value || 'Santé';
-      const prevCat = selectedCategory || catSel.value || 'Santé';
-      natureSel.innerHTML = NATURES.map(n => `<option value="${n.id}">${n.id}</option>`).join('');
-      catSel.innerHTML = getAllCategories().map(c => `<option value="${c}">${c}</option>`).join('');
-      natureSel.value = NATURES.some(n => n.id === prevNature) ? prevNature : 'Santé';
-      catSel.value = getAllCategories().includes(prevCat) ? prevCat : 'Santé';
-    }
-
-    function updateModalTimestampPreview() {
-      const dateVal = document.getElementById('input-date').value;
-      const timeVal = document.getElementById('input-time').value;
-      if (dateVal) document.getElementById('modal-timestamp').textContent = formatFullTimestamp(buildDateFromInputs(dateVal, timeVal).toISOString());
-    }
-
-    function openNoteModal({ autoVoice = false, editId = null, targetDateKey = null } = {}) {
-      lockPortraitOrientation(); populateFormSelects();
-      state.editingNoteId = editId; state.targetDateForNewNote = targetDateKey;
-      const modalTitle = document.getElementById('modal-title');
-      const inputDetail = document.getElementById('input-detail');
-      const inputNature = document.getElementById('input-nature');
-      const inputCategory = document.getElementById('input-category');
-      const inputDate = document.getElementById('input-date');
-      const inputTime = document.getElementById('input-time');
-      document.getElementById('auto-detect-badge').classList.add('hidden');
-      document.getElementById('input-new-category').value = '';
-
-      if (editId) {
-        const note = state.notes.find(n => n.id === editId); if (!note) return;
-        const noteDate = new Date(note.createdAt);
-        modalTitle.textContent = 'Modifier la pensée';
-        inputDate.value = note.dateKey || toDateKey(noteDate); inputTime.value = toTimeInputString(noteDate);
-        inputDetail.value = note.detail; inputNature.value = note.nature; inputNature.dataset.userPicked = 'true'; inputCategory.value = note.category;
-      } else {
-        modalTitle.textContent = autoVoice ? 'Dictée vocale' : 'Nouvelle pensée';
-        const now = new Date();
-        inputDate.value = targetDateKey || toDateKey(now); inputTime.value = toTimeInputString(now);
-        inputDetail.value = ''; inputNature.value = 'Santé'; inputNature.dataset.userPicked = 'false'; inputCategory.value = 'Santé';
-      }
-      updateModalTimestampPreview();
-      openSheet('note-modal-backdrop', 'note-modal-sheet', 'note');
-      if (autoVoice) setTimeout(() => startRecording(), 250);
-      else setTimeout(() => inputDetail.focus(), 250);
-    }
-
-    function closeNoteModal() { stopRecording(); closeSheet('note-modal-backdrop', 'note-modal-sheet', 'note'); }
-    function openDeleteModal(id) { state.pendingDeleteId = id; document.getElementById('delete-modal').classList.remove('hidden'); }
-    function closeDeleteModal() { state.pendingDeleteId = null; document.getElementById('delete-modal').classList.add('hidden'); }
-
-    const SWIPEABLE_VIEWS = ['dashboard', 'shopping', 'calendar'];
+    const SWIPEABLE_VIEWS = ['dashboard', 'shopping', 'calendar', 'suivi'];
     function switchView(view) {
       state.currentView = view;
-      const dash = document.getElementById('view-dashboard'), shop = document.getElementById('view-shopping'), cal = document.getElementById('view-calendar');
-      const navDash = document.getElementById('nav-dashboard'), navShop = document.getElementById('nav-shopping'), navCal = document.getElementById('nav-calendar');
-      const activeCls = 'relative flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-full bg-[#D3E3FD] dark:bg-[#004A77] text-[#041E49] dark:text-[#C2E7FF] transition active:scale-95';
-      const inactiveCls = 'relative flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-full text-[#444746] dark:text-[#C4C7C5] hover:bg-black/5 dark:hover:bg-white/5 transition active:scale-95';
-      dash.classList.add('hidden'); shop.classList.add('hidden'); cal.classList.add('hidden');
-      navDash.className = inactiveCls; navShop.className = inactiveCls; navCal.className = inactiveCls;
-      if (view === 'dashboard') { dash.classList.remove('hidden'); navDash.className = activeCls; }
-      else if (view === 'shopping') { shop.classList.remove('hidden'); navShop.className = activeCls; renderShopping(); }
-      else { cal.classList.remove('hidden'); navCal.className = activeCls; renderCalendar(); }
+      ['dashboard', 'shopping', 'calendar', 'suivi'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+      });
+      const navMap = { dashboard: 'nav-dashboard', shopping: 'nav-shopping', calendar: 'nav-calendar', suivi: 'nav-suivi' };
+      Object.entries(navMap).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        const active = k === view;
+        el.className = `relative flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-full transition active:scale-95 ${
+          active ? 'bg-[#D3E3FD] dark:bg-[#004A77] text-[#041E49] dark:text-[#C2E7FF]' : 'text-[#444746] dark:text-[#C4C7C5] hover:bg-black/5 dark:hover:bg-white/5'
+        }`;
+      });
+      if (view === 'suivi') renderSuivi();
       document.getElementById('main-swipe-area').scrollTop = 0;
     }
 
-    function initHorizontalSwipe() {
-      const swipeArea = document.getElementById('main-swipe-area'); if (!swipeArea) return;
-      let touchStartX = 0, touchStartY = 0, isTracking = false;
-      swipeArea.addEventListener('touchstart', (e) => {
+    function openSheet(backdropId, sheetId, key) {
+      clearTimeout(modalCloseTimers[key]);
+      const b = document.getElementById(backdropId), s = document.getElementById(sheetId);
+      b.classList.remove('hidden'); s.classList.add('sheet-enter'); s.classList.remove('sheet-open');
+      requestAnimationFrame(() => requestAnimationFrame(() => { s.classList.remove('sheet-enter'); s.classList.add('sheet-open'); }));
+    }
+
+    function closeSheet(backdropId, sheetId, key) {
+      clearTimeout(modalCloseTimers[key]);
+      const b = document.getElementById(backdropId), s = document.getElementById(sheetId);
+      s.classList.remove('sheet-open'); s.classList.add('sheet-enter');
+      modalCloseTimers[key] = setTimeout(() => b.classList.add('hidden'), 240);
+    }
+
+    function openNoteModal(editId = null, targetDateKey = null) {
+      state.editingNoteId = editId; state.targetDateForNewNote = targetDateKey;
+      document.getElementById('input-nature').innerHTML = NATURES.map(n => `<option value="${n.id}">${n.id}</option>`).join('');
+      document.getElementById('input-category').innerHTML = getAllCategories().map(c => `<option value="${c}">${c}</option>`).join('');
+      const now = new Date();
+      if (editId) {
+        const n = state.notes.find(x => x.id === editId); if (!n) return;
+        const d = new Date(n.createdAt);
+        document.getElementById('modal-title').textContent = 'Modifier la pensée';
+        document.getElementById('input-detail').value = n.detail;
+        document.getElementById('input-date').value = n.dateKey || toDateKey(d);
+        document.getElementById('input-time').value = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        document.getElementById('input-nature').value = n.nature;
+        document.getElementById('input-category').value = n.category;
+      } else {
+        document.getElementById('modal-title').textContent = 'Nouvelle pensée';
+        document.getElementById('input-detail').value = '';
+        document.getElementById('input-date').value = targetDateKey || toDateKey(now);
+        document.getElementById('input-time').value = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      }
+      openSheet('note-modal-backdrop', 'note-modal-sheet', 'note');
+    }
+
+    function bindEvents() {
+      document.getElementById('nav-dashboard').onclick = () => switchView('dashboard');
+      document.getElementById('nav-shopping').onclick = () => switchView('shopping');
+      document.getElementById('nav-calendar').onclick = () => switchView('calendar');
+      document.getElementById('nav-suivi').onclick = () => switchView('suivi');
+      document.getElementById('btn-add-text').onclick = () => openNoteModal();
+      document.getElementById('btn-add-for-day').onclick = () => openNoteModal(null, state.selectedDateStr);
+      document.getElementById('btn-close-modal').onclick = () => closeSheet('note-modal-backdrop', 'note-modal-sheet', 'note');
+      document.getElementById('btn-cancel-modal').onclick = () => closeSheet('note-modal-backdrop', 'note-modal-sheet', 'note');
+      document.getElementById('btn-quick-save-note').onclick = () => document.getElementById('note-form').requestSubmit();
+
+      document.getElementById('btn-theme-toggle').onclick = () => {
+        const order = ['auto', 'light', 'dark'];
+        applyTheme(order[(order.indexOf(state.themeMode) + 1) % order.length], true);
+      };
+      document.getElementById('btn-reload-app').onclick = () => { flushLocalStorageSync(); location.reload(); };
+      document.getElementById('btn-refresh-weather').onclick = () => fetchJoueWeather(true);
+
+      document.getElementById('btn-manage-birthdays').onclick = () => {
+        document.getElementById('birthdays-manage-list').innerHTML = state.birthdays.map(b =>
+          `<div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-white dark:bg-[#28292A] text-xs"><span>🎂 <strong>${escapeHTML(b.name)}</strong> (${b.md})</span><button type="button" data-del-bday="${b.id}" class="text-[#b91c1c]">Suppr.</button></div>`
+        ).join('');
+        openSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays');
+      };
+      document.getElementById('btn-close-birthdays-modal').onclick = () => closeSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays');
+      document.getElementById('birthday-add-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('bday-name-input').value.trim();
+        const dt = document.getElementById('bday-date-input').value;
+        if (!name || !dt) return;
+        state.birthdays.push({ id: 'bday-' + Date.now(), md: dt.slice(5, 10), name });
+        flushLocalStorageSync(); await writeIDB(STORAGE_BDAYS_KEY, state.birthdays);
+        e.target.reset(); renderAll(); closeSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays');
+        showToast('Anniversaire ajouté');
+      };
+
+      document.getElementById('shopping-add-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('shopping-item-input');
+        const txt = inp.value.trim(); if (!txt) return;
+        state.shoppingItems.unshift({ id: 'shop-' + Date.now(), name: txt, checked: false });
+        flushLocalStorageSync(); await writeIDB(STORAGE_SHOPPING_KEY, state.shoppingItems);
+        inp.value = ''; renderShopping();
+      };
+
+      document.getElementById('btn-clear-checked-shopping').onclick = async () => {
+        state.shoppingItems = state.shoppingItems.filter(i => !i.checked);
+        flushLocalStorageSync(); await writeIDB(STORAGE_SHOPPING_KEY, state.shoppingItems);
+        renderShopping();
+      };
+
+      const onShopClick = async (e) => {
+        const t = e.target.closest('[data-toggle-shop]');
+        if (t) { const it = state.shoppingItems.find(x => x.id === t.dataset.toggleShop); if (it) it.checked = !it.checked; }
+        const d = e.target.closest('[data-del-shop]');
+        if (d) state.shoppingItems = state.shoppingItems.filter(x => x.id !== d.dataset.delShop);
+        flushLocalStorageSync(); await writeIDB(STORAGE_SHOPPING_KEY, state.shoppingItems); renderShopping();
+      };
+      document.getElementById('shopping-pending-list').onclick = onShopClick;
+      document.getElementById('shopping-checked-list').onclick = onShopClick;
+
+      document.getElementById('note-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const detail = document.getElementById('input-detail').value.trim(); if (!detail) return;
+        const dateKey = document.getElementById('input-date').value || toDateKey(new Date());
+        const payload = {
+          detail, nature: document.getElementById('input-nature').value,
+          category: document.getElementById('input-category').value,
+          dateKey, createdAt: new Date(`${dateKey}T${document.getElementById('input-time').value || '12:00'}:00`).toISOString()
+        };
+        if (state.editingNoteId) {
+          const i = state.notes.findIndex(n => n.id === state.editingNoteId);
+          if (i !== -1) state.notes[i] = { ...state.notes[i], ...payload };
+        } else state.notes.unshift({ id: 'local-' + Date.now(), ...payload });
+        flushLocalStorageSync(); await writeIDB(STORAGE_NOTES_KEY, state.notes);
+        renderAll(); closeSheet('note-modal-backdrop', 'note-modal-sheet', 'note');
+        showToast('Pensée enregistrée');
+      };
+
+      document.getElementById('btn-backup-menu').onclick = () => document.getElementById('backup-modal').classList.remove('hidden');
+      document.getElementById('btn-close-backup').onclick = () => document.getElementById('backup-modal').classList.add('hidden');
+      document.getElementById('btn-export-json').onclick = () => {
+        const blob = new Blob([JSON.stringify({ notes: state.notes, birthdays: state.birthdays, shoppingItems: state.shoppingItems, races: state.races }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `mon-app-${toDateKey(new Date())}.json`; a.click();
+      };
+      document.getElementById('input-import-json').onchange = async (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const data = JSON.parse(await f.text());
+        if (Array.isArray(data.notes)) state.notes = data.notes;
+        if (Array.isArray(data.birthdays)) state.birthdays = data.birthdays;
+        if (Array.isArray(data.shoppingItems)) state.shoppingItems = data.shoppingItems;
+        if (Array.isArray(data.races)) state.races = data.races;
+        flushLocalStorageSync(); renderAll(); document.getElementById('backup-modal').classList.add('hidden'); showToast('Sauvegarde importée');
+      };
+
+      // Événements Suivi courses
+      document.querySelectorAll('.suivi-pill').forEach(btn => {
+        btn.onclick = () => {
+          state.suiviMetric = btn.dataset.metric;
+          document.querySelectorAll('.suivi-pill').forEach(b => {
+            const on = b.dataset.metric === state.suiviMetric;
+            b.className = `suivi-pill py-1.5 rounded-lg text-[11px] ${on ? 'font-bold bg-[#3d8c80] dark:bg-[#4aa899] text-white dark:text-[#0f1413]' : 'font-semibold text-[#5E5E5E] dark:text-[#C4C7C5]'}`;
+          });
+          renderSuivi();
+        };
+      });
+
+      const onYearClick = (e) => {
+        const col = e.target.closest('[data-sy]'); if (!col) return;
+        state.suiviYear = state.suiviYear === col.dataset.sy ? 'ALL' : col.dataset.sy;
+        renderSuivi();
+      };
+      document.getElementById('suivi-bar-chart').onclick = onYearClick;
+      document.getElementById('suivi-years-grid').onclick = onYearClick;
+      document.getElementById('suivi-reset-year-btn').onclick = () => { state.suiviYear = 'ALL'; renderSuivi(); };
+      document.getElementById('suivi-search-input').oninput = (e) => { state.suiviSearch = e.target.value; renderSuivi(); };
+
+      document.querySelectorAll('.suivi-chip').forEach(btn => {
+        btn.onclick = () => {
+          const st = btn.dataset.status;
+          state.suiviStatus = (state.suiviStatus === st && st !== 'ALL') ? 'ALL' : st;
+          document.querySelectorAll('.suivi-chip').forEach(b => {
+            const active = b.dataset.status === state.suiviStatus;
+            b.className = `suivi-chip px-3 py-1 rounded-full text-[11px] font-bold ${
+              active
+                ? (b.dataset.status === 'DNS' ? 'bg-[#b91c1c] text-white' : 'bg-[#3d8c80] text-white')
+                : (b.dataset.status === 'DNS' ? 'bg-[#F0F4F9] dark:bg-[#28292A] text-[#b91c1c] dark:text-[#fca5a5]' : 'bg-[#F0F4F9] dark:bg-[#28292A] text-[#5E5E5E] dark:text-[#C4C7C5]')
+            }`;
+          });
+          renderSuivi();
+        };
+      });
+
+      document.getElementById('btn-toggle-race-form').onclick = () => document.getElementById('suivi-form-card').classList.toggle('hidden');
+      document.getElementById('btn-close-race-form').onclick = () => document.getElementById('suivi-form-card').classList.add('hidden');
+      document.getElementById('rf-statut').onchange = (e) => {
+        document.getElementById('rf-rank-wrap').classList.toggle('hidden', e.target.value !== 'CLASSÉ');
+      };
+      const updateRfPos = () => {
+        const p = calcPos(document.getElementById('rf-classement').value, document.getElementById('rf-finishers').value);
+        document.getElementById('rf-preview-pos').textContent = p ? 'Top ' + p : '—';
+      };
+      document.getElementById('rf-classement').oninput = updateRfPos;
+      document.getElementById('rf-finishers').oninput = updateRfPos;
+
+      document.getElementById('suivi-race-form').onsubmit = (e) => {
+        e.preventDefault();
+        const dateVal = document.getElementById('rf-date').value;
+        const statut = document.getElementById('rf-statut').value;
+        const kms = document.getElementById('rf-kms').value ? Number(document.getElementById('rf-kms').value) : null;
+        state.races.push({
+          year: dateVal.slice(0, 4),
+          course: document.getElementById('rf-course').value.trim(),
+          date: dateVal,
+          prix: document.getElementById('rf-prix').value !== '' ? Number(document.getElementById('rf-prix').value) : null,
+          kms,
+          temps: document.getElementById('rf-temps').value.trim(),
+          dplus: document.getElementById('rf-dplus').value !== '' ? Number(document.getElementById('rf-dplus').value) : null,
+          dossard: document.getElementById('rf-dossard').value.trim(),
+          allure: document.getElementById('rf-allure').value !== '' ? Number(document.getElementById('rf-allure').value) : null,
+          classement: statut === 'CLASSÉ' ? (Number(document.getElementById('rf-classement').value) || null) : statut,
+          finishers: statut === 'CLASSÉ' ? (Number(document.getElementById('rf-finishers').value) || null) : null
+        });
+        flushLocalStorageSync(); renderSuivi(); e.target.reset(); updateRfPos();
+        const al = document.getElementById('suivi-save-alert'); al.classList.remove('hidden'); setTimeout(() => al.classList.add('hidden'), 2500);
+      };
+
+      document.getElementById('suivi-races-cards').onclick = (e) => {
+        const b = e.target.closest('[data-del-race]'); if (!b) return;
+        if (confirm('Supprimer cette course ?')) {
+          state.races.splice(Number(b.dataset.delRace), 1);
+          flushLocalStorageSync(); renderSuivi();
+        }
+      };
+
+      document.getElementById('suivi-reset-data-btn').onclick = () => {
+        if (confirm('Réinitialiser la liste des courses ?')) {
+          state.races = [...INITIAL_RACES]; flushLocalStorageSync(); renderSuivi();
+        }
+      };
+
+      document.getElementById('suivi-export-csv-btn').onclick = () => {
+        const lines = ['Course;Date;Prix;Kms;Temps;D+;Dossard;Classement;Finishers'];
+        state.races.forEach(r => lines.push([r.course, fmtDate(r.date), r.prix ?? '', r.kms ?? '', r.temps || '', r.dplus ?? '', r.dossard || '', r.classement ?? '', r.finishers ?? ''].join(';')));
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'courses_export.csv'; a.click();
+      };
+
+      // Swipe horizontal entre les 4 vues
+      const area = document.getElementById('main-swipe-area');
+      let sx = 0, sy = 0, track = false;
+      area.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1 || ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
-        touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; isTracking = true;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY; track = true;
       }, { passive: true });
-      swipeArea.addEventListener('touchend', (e) => {
-        if (!isTracking || e.changedTouches.length !== 1) return; isTracking = false;
-        const dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
-        const idx = SWIPEABLE_VIEWS.indexOf(state.currentView); if (idx === -1) return;
+      area.addEventListener('touchend', (e) => {
+        if (!track || e.changedTouches.length !== 1) return; track = false;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+        const idx = SWIPEABLE_VIEWS.indexOf(state.currentView);
         if (dx < 0 && idx < SWIPEABLE_VIEWS.length - 1) switchView(SWIPEABLE_VIEWS[idx + 1]);
         else if (dx > 0 && idx > 0) switchView(SWIPEABLE_VIEWS[idx - 1]);
       }, { passive: true });
     }
 
-    function bindDelegatedEvents() {
-      document.getElementById('dashboard-birthdays-box').addEventListener('click', (e) => {
-        const chip = e.target.closest('.bday-jump-chip'); if (!chip) return;
-        const targetKey = chip.dataset.jumpDate; if (!targetKey) return;
-        const [y, m] = targetKey.split('-').map(Number);
-        state.calendarDate = new Date(y, m - 1, 1); state.selectedDateStr = targetKey; switchView('calendar');
-      });
-
-      const handleNoteListClick = async (e) => {
-        const shopBtn = e.target.closest('.btn-to-shop');
-        if (shopBtn) { e.stopPropagation(); const note = state.notes.find(n => n.id === shopBtn.dataset.toShop); if (note) await addShoppingItemsFromText(note.detail, 'auto'); return; }
-        const editBtn = e.target.closest('.btn-edit-note');
-        if (editBtn) { e.stopPropagation(); openNoteModal({ editId: editBtn.dataset.edit }); return; }
-        const delBtn = e.target.closest('.btn-delete-note');
-        if (delBtn) { e.stopPropagation(); openDeleteModal(delBtn.dataset.delete); return; }
-        const card = e.target.closest('.note-card');
-        if (card) openNoteModal({ editId: card.dataset.cardEdit });
-      };
-      document.getElementById('notes-list').addEventListener('click', handleNoteListClick);
-      document.getElementById('calendar-day-notes').addEventListener('click', handleNoteListClick);
-
-      const handleShoppingClick = async (e) => {
-        const toggleBtn = e.target.closest('[data-toggle-shop]'); if (toggleBtn) { await toggleShoppingItem(toggleBtn.dataset.toggleShop); return; }
-        const delBtn = e.target.closest('[data-del-shop]'); if (delBtn) await removeShoppingItem(delBtn.dataset.delShop);
-      };
-      document.getElementById('shopping-pending-list').addEventListener('click', handleShoppingClick);
-      document.getElementById('shopping-checked-list').addEventListener('click', handleShoppingClick);
-
-      document.getElementById('calendar-grid').addEventListener('click', (e) => {
-        const dayBtn = e.target.closest('.cal-day'); if (!dayBtn) return;
-        state.selectedDateStr = dayBtn.dataset.date; renderCalendar();
-      });
-      document.getElementById('calendar-day-birthdays').addEventListener('click', (e) => { if (e.target.closest('[data-open-bday-manager]')) openBirthdaysModal(); });
-      document.getElementById('birthdays-manage-list').addEventListener('click', async (e) => { const delBtn = e.target.closest('[data-del-bday]'); if (delBtn) await removeBirthday(delBtn.dataset.delBday); });
-
-      document.getElementById('filter-natures').addEventListener('click', (e) => {
-        const btn = e.target.closest('.chip-nature'); if (!btn) return;
-        state.filterNature = state.filterNature === btn.dataset.nature ? '' : btn.dataset.nature;
-        renderFilters(); renderFilterIndicator(); renderDashboardNotes();
-      });
-      document.getElementById('filter-categories').addEventListener('click', (e) => {
-        const btn = e.target.closest('.chip-category'); if (!btn) return;
-        state.filterCategory = state.filterCategory === btn.dataset.category ? '' : btn.dataset.category;
-        renderFilters(); renderFilterIndicator(); renderDashboardNotes();
-      });
-    }
-
-    function bindEvents() {
-      document.getElementById('btn-reload-app').addEventListener('click', () => { flushLocalStorageSync(); window.location.reload(); });
-      document.getElementById('btn-theme-toggle').addEventListener('click', cycleThemeMode);
-      document.getElementById('nav-dashboard').addEventListener('click', () => switchView('dashboard'));
-      document.getElementById('nav-shopping').addEventListener('click', () => switchView('shopping'));
-      document.getElementById('nav-filters').addEventListener('click', openFilterModal);
-      document.getElementById('btn-add-text').addEventListener('click', () => openNoteModal({ autoVoice: false }));
-      document.getElementById('nav-calendar').addEventListener('click', () => switchView('calendar'));
-      document.getElementById('btn-refresh-weather').addEventListener('click', () => fetchJoueWeather(true));
-
-      document.getElementById('shopping-add-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const input = document.getElementById('shopping-item-input');
-        const aisle = document.getElementById('shopping-aisle-select').value;
-        if (input.value.trim()) { await addShoppingItemsFromText(input.value, aisle); input.value = ''; input.focus(); }
-      });
-      document.getElementById('btn-shopping-voice').addEventListener('click', startShoppingVoice);
-      document.getElementById('btn-clear-checked-shopping').addEventListener('click', clearCheckedShoppingItems);
-
-      document.getElementById('btn-manage-birthdays').addEventListener('click', openBirthdaysModal);
-      document.getElementById('btn-close-birthdays-modal').addEventListener('click', closeBirthdaysModal);
-      document.getElementById('birthdays-modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'birthdays-modal-backdrop') closeBirthdaysModal(); });
-      document.getElementById('birthday-add-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const nameInput = document.getElementById('bday-name-input'), dateInput = document.getElementById('bday-date-input');
-        if (await addBirthday(nameInput.value, dateInput.value)) { nameInput.value = ''; dateInput.value = ''; }
-      });
-
-      document.getElementById('btn-quick-save-note').addEventListener('click', () => {
-        const detailInput = document.getElementById('input-detail');
-        if (!detailInput.value.trim()) { detailInput.focus(); showToast('Saisissez une pensée avant d’enregistrer'); return; }
-        document.getElementById('note-form').requestSubmit();
-      });
-
-      document.getElementById('input-nature').addEventListener('change', (e) => { e.currentTarget.dataset.userPicked = 'true'; });
-      document.getElementById('btn-close-filter-modal').addEventListener('click', closeFilterModal);
-      document.getElementById('btn-apply-filters').addEventListener('click', closeFilterModal);
-      document.getElementById('filter-modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'filter-modal-backdrop') closeFilterModal(); });
-
-      const searchInput = document.getElementById('search-input'), clearBtn = document.getElementById('btn-clear-search');
-      searchInput.addEventListener('input', (e) => { state.searchQuery = e.target.value; clearBtn.classList.toggle('hidden', !state.searchQuery); renderFilterIndicator(); renderDashboardNotes(); });
-      clearBtn.addEventListener('click', () => { searchInput.value = ''; state.searchQuery = ''; clearBtn.classList.add('hidden'); renderFilterIndicator(); renderDashboardNotes(); });
-      document.getElementById('btn-reset-filters').addEventListener('click', resetAllFilters);
-      document.getElementById('btn-banner-reset').addEventListener('click', resetAllFilters);
-
-      document.getElementById('btn-backup-menu').addEventListener('click', () => document.getElementById('backup-modal').classList.remove('hidden'));
-      document.getElementById('btn-close-backup').addEventListener('click', () => document.getElementById('backup-modal').classList.add('hidden'));
-      document.getElementById('btn-export-timestamped').addEventListener('click', exportTimestampedToFolder);
-      document.getElementById('btn-export-json').addEventListener('click', exportDataJSON);
-      document.getElementById('input-import-json').addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) { importDataJSON(e.target.files[0]); e.target.value = ''; }
-      });
-
-      document.getElementById('btn-prev-month').addEventListener('click', () => { state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() - 1, 1); renderCalendar(); });
-      document.getElementById('btn-next-month').addEventListener('click', () => { state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() + 1, 1); renderCalendar(); });
-      document.getElementById('btn-today').addEventListener('click', () => { const now = new Date(); state.calendarDate = new Date(now.getFullYear(), now.getMonth(), 1); state.selectedDateStr = toDateKey(now); renderCalendar(); });
-      document.getElementById('btn-add-for-day').addEventListener('click', () => openNoteModal({ autoVoice: false, targetDateKey: state.selectedDateStr }));
-
-      document.getElementById('btn-close-modal').addEventListener('click', closeNoteModal);
-      document.getElementById('btn-cancel-modal').addEventListener('click', closeNoteModal);
-      document.getElementById('note-modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'note-modal-backdrop') closeNoteModal(); });
-      document.getElementById('input-date').addEventListener('change', updateModalTimestampPreview);
-      document.getElementById('input-time').addEventListener('change', updateModalTimestampPreview);
-      document.getElementById('btn-toggle-voice').addEventListener('click', () => { if (state.isRecording) stopRecording(); else startRecording(); });
-      document.getElementById('input-detail').addEventListener('input', (e) => { if (!state.editingNoteId) parseVoiceCommands(e.target.value, false); });
-      document.getElementById('btn-add-category').addEventListener('click', async () => {
-        const input = document.getElementById('input-new-category');
-        if (await addCustomCategory(input.value)) input.value = '';
-      });
-
-      document.getElementById('note-form').addEventListener('submit', async (e) => {
-        e.preventDefault(); stopRecording();
-        const rawDetail = document.getElementById('input-detail').value.trim(); if (!rawDetail) return;
-        const detail = await parseVoiceCommands(rawDetail, true);
-        const words = detail.split(/\s+/).slice(0, 6).join(' ');
-        const label = words.length < detail.length ? `${words}...` : words;
-        const nature = document.getElementById('input-nature').value;
-        const category = document.getElementById('input-category').value;
-        const dateVal = document.getElementById('input-date').value || toDateKey(new Date());
-        const timeVal = document.getElementById('input-time').value || toTimeInputString(new Date());
-        const payload = { label, detail, nature, category, createdAt: buildDateFromInputs(dateVal, timeVal).toISOString(), dateKey: dateVal };
-        if (state.editingNoteId) { await saveNoteToStore(payload, state.editingNoteId); showToast('Pensée mise à jour'); }
-        else { await saveNoteToStore(payload); showToast('Pensée enregistrée'); }
-        closeNoteModal();
-      });
-
-      document.getElementById('btn-cancel-delete').addEventListener('click', closeDeleteModal);
-      document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
-        if (state.pendingDeleteId) { await deleteNoteFromStore(state.pendingDeleteId); showToast('Note supprimée'); }
-        closeDeleteModal();
-      });
-
-      window.addEventListener('pagehide', flushLocalStorageSync);
-      window.addEventListener('beforeunload', flushLocalStorageSync);
-      bindDelegatedEvents();
-    }
-
     window.addEventListener('DOMContentLoaded', async () => {
-      lockPortraitOrientation(); initTheme(); updateHeaderDate();
-      populateFormSelects(); populateShoppingAisleSelect();
-      bindEvents(); initHorizontalSwipe(); await initLocalStorage(); fetchJoueWeather(false);
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('vocal') === '1') {
-        window.history.replaceState({}, document.title, window.location.pathname);
-        openNoteModal({ autoVoice: true });
-      }
+      applyTheme(localStorage.getItem(STORAGE_THEME_KEY) || 'auto', false);
+      document.getElementById('header-today-date').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      bindEvents();
+      await initLocalStorage();
+      fetchJoueWeather(false);
     });
   </script>
 </body>
