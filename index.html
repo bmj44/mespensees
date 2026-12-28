@@ -701,11 +701,11 @@
           Pensées, courses, anniversaires et suivi des courses sont sauvegardés localement.
         </p>
         <div class="space-y-2.5">
-          <button id="btn-export-timestamped" type="button" class="w-full py-3 px-4 rounded-full gemini-gradient text-white text-xs font-semibold flex items-center justify-center gap-2">
+          <button id="btn-export-timestamped" type="button" class="w-full py-3 px-4 rounded-full gemini-gradient text-white text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-[0.99]">
             <span class="material-symbols-rounded text-[18px]">save_as</span>
             Sauvegarde horodatée
           </button>
-          <button id="btn-export-json" type="button" class="w-full py-3 px-4 rounded-full bg-[#1A73E8] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] text-xs font-semibold flex items-center justify-center gap-2">
+          <button id="btn-export-json" type="button" class="w-full py-3 px-4 rounded-full bg-[#1A73E8] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-[0.99]">
             <span class="material-symbols-rounded text-[18px]">download</span>
             Exporter (.json)
           </button>
@@ -769,49 +769,6 @@
       82: { label: 'Averses violentes', icon: 'thunderstorm' }, 95: { label: 'Orage', icon: 'thunderstorm' },
       96: { label: 'Orage et grêle', icon: 'thunderstorm' }, 99: { label: 'Orage violent', icon: 'thunderstorm' }
     };
-
-    const SHOPPING_AISLES = [
-      { id: '1. Entretien, Beauté & Lessive', icon: '🧴', subSteps: [
-        { label: 'Entretien & beauté', keywords: ['savon', 'gel douche', 'shampoing', 'dentifrice', 'éponge', 'liquide vaisselle', 'lave-vaisselle', 'sac poubelle', 'déodorant', 'javel', 'papier toilette', 'sopalin'] },
-        { label: 'Mouchoirs', keywords: ['mouchoir', 'kleenex'] },
-        { label: 'Lessive', keywords: ['lessive', 'adoucissant', 'assouplissant', 'détachant'] }
-      ]},
-      { id: '2. Apéritif & Petit-déjeuner', icon: '☕', subSteps: [
-        { label: 'Chips', keywords: ['chips', 'cacahuète', 'biscuit apéro', 'apéritif'] },
-        { label: 'Café', keywords: ['café', 'dosette', 'capsule', 'nespresso'] },
-        { label: 'Compotes', keywords: ['compote'] },
-        { label: 'Pain de mie', keywords: ['pain de mie', 'biscotte', 'wrap'] },
-        { label: 'Petits déjeuners', keywords: ['céréale', 'confiture', 'miel', 'nutella', 'brioche', 'thé', 'biscuit', 'pain', 'baguette'] }
-      ]},
-      { id: '3. Épicerie salée & Monde', icon: '🍝', subSteps: [
-        { label: 'Conserves', keywords: ['conserve', 'haricot vert', 'maïs', 'lentille', 'thon en boîte', 'tomate pelée'] },
-        { label: 'Soupes', keywords: ['soupe', 'velouté', 'bouillon'] },
-        { label: 'Pâtes', keywords: ['pâte', 'spaghetti', 'penne', 'coquillette', 'tagliatelle'] },
-        { label: 'Riz', keywords: ['riz', 'semoule', 'quinoa'] },
-        { label: 'Sauces', keywords: ['sauce', 'ketchup', 'mayonnaise', 'moutarde', 'huile', 'vinaigre', 'sel', 'poivre'] },
-        { label: 'Produits exotiques', keywords: ['soja', 'lait de coco', 'curry', 'nems'] }
-      ]},
-      { id: '4. Fruits & Légumes', icon: '🥬', subSteps: [
-        { label: 'Fruits', keywords: ['pomme', 'banane', 'orange', 'citron', 'poire', 'fraise', 'raisin', 'kiwi'] },
-        { label: 'Légumes', keywords: ['tomate', 'carotte', 'salade', 'courgette', 'oignon', 'ail', 'pomme de terre', 'avocat', 'concombre'] }
-      ]},
-      { id: '5. Boissons & Eau', icon: '💧', subSteps: [
-        { label: 'Eau', keywords: ['eau', 'cristaline', 'evian', 'vittel', 'volvic', 'badoit'] },
-        { label: 'Boissons', keywords: ['jus', 'coca', 'soda', 'sirop', 'bière', 'vin'] }
-      ]},
-      { id: '6. Boucherie & Poissonnerie', icon: '🥩', subSteps: [
-        { label: 'Viandes', keywords: ['poulet', 'steak', 'viande', 'bœuf', 'porc', 'saucisse', 'jambon', 'lardon', 'dinde'] },
-        { label: 'Poissons', keywords: ['poisson', 'saumon', 'cabillaud', 'crevette', 'thon'] }
-      ]},
-      { id: '7. Frais, Fromages & Desserts', icon: '🧀', subSteps: [
-        { label: 'Fromage', keywords: ['fromage', 'gruyère', 'emmental', 'comté', 'camembert', 'beurre', 'crème fraîche', 'lait', 'oeuf'] },
-        { label: 'Dessert', keywords: ['dessert', 'yaourt', 'danette', 'flan', 'fromage blanc', 'tarte'] }
-      ]},
-      { id: '8. Surgelés', icon: '❄️', subSteps: [
-        { label: 'Surgelés', keywords: ['surgelé', 'glace', 'frite', 'pizza', 'sorbet'] }
-      ]},
-      { id: '9. Autre', icon: '📦', subSteps: [] }
-    ];
 
     const INITIAL_RACES = [
       { year: "2021", course: "BeeRun", date: "2021-10-09", prix: null, kms: 15.56, temps: "1:46:29", dplus: 128, dossard: "1168", allure: 6.51, classement: "NC", finishers: null },
@@ -973,6 +930,86 @@
         localStorage.setItem(STORAGE_SHOPPING_KEY, JSON.stringify(state.shoppingItems));
         localStorage.setItem(STORAGE_RACES_KEY, JSON.stringify(state.races));
       } catch (e) {}
+    }
+
+    /* ==================== SAUVEGARDE HORODATÉE & JSON ==================== */
+    function buildTimestampedFilename() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const datePart = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const timePart = `${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`;
+      return `mon-app-${datePart}_${timePart}.json`;
+    }
+
+    function buildBackupPayloadJSON() {
+      return JSON.stringify({
+        app: 'MonApp',
+        exportedAt: new Date().toISOString(),
+        notes: state.notes,
+        customCategories: state.customCategories,
+        birthdays: state.birthdays,
+        shoppingItems: state.shoppingItems,
+        races: state.races
+      }, null, 2);
+    }
+
+    function triggerDownloadJSON(filename, jsonString) {
+      const blob = new Blob([jsonString], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportDataJSON() {
+      flushLocalStorageSync();
+      const filename = `mon-app-${toDateKey(new Date())}.json`;
+      triggerDownloadJSON(filename, buildBackupPayloadJSON());
+      showToast('Sauvegarde téléchargée');
+    }
+
+    async function exportTimestampedToFolder() {
+      flushLocalStorageSync();
+      const filename = buildTimestampedFilename();
+      const jsonString = buildBackupPayloadJSON();
+
+      if (!('showDirectoryPicker' in window)) {
+        triggerDownloadJSON(filename, jsonString);
+        showToast(`Sauvegarde téléchargée : ${filename}`);
+        return;
+      }
+
+      try {
+        let dirHandle = await readIDB(DIR_HANDLE_KEY);
+
+        if (dirHandle) {
+          const perm = await dirHandle.queryPermission({ mode: 'readwrite' });
+          if (perm !== 'granted') {
+            const req = await dirHandle.requestPermission({ mode: 'readwrite' });
+            if (req !== 'granted') dirHandle = null;
+          }
+        }
+
+        if (!dirHandle) {
+          dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+          await writeIDB(DIR_HANDLE_KEY, dirHandle);
+        }
+
+        const fileHandle = await dirHandle.getFileHandle(filename, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(jsonString);
+        await writable.close();
+
+        showToast(`Enregistré dans ${dirHandle.name} : ${filename}`);
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        triggerDownloadJSON(filename, jsonString);
+        showToast(`Téléchargement : ${filename}`);
+      }
     }
 
     async function initLocalStorage() {
@@ -1403,18 +1440,22 @@
 
       document.getElementById('btn-backup-menu').onclick = () => document.getElementById('backup-modal').classList.remove('hidden');
       document.getElementById('btn-close-backup').onclick = () => document.getElementById('backup-modal').classList.add('hidden');
-      document.getElementById('btn-export-json').onclick = () => {
-        const blob = new Blob([JSON.stringify({ notes: state.notes, birthdays: state.birthdays, shoppingItems: state.shoppingItems, races: state.races }, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `mon-app-${toDateKey(new Date())}.json`; a.click();
-      };
+      document.getElementById('btn-export-timestamped').onclick = exportTimestampedToFolder;
+      document.getElementById('btn-export-json').onclick = exportDataJSON;
       document.getElementById('input-import-json').onchange = async (e) => {
         const f = e.target.files?.[0]; if (!f) return;
-        const data = JSON.parse(await f.text());
-        if (Array.isArray(data.notes)) state.notes = data.notes;
-        if (Array.isArray(data.birthdays)) state.birthdays = data.birthdays;
-        if (Array.isArray(data.shoppingItems)) state.shoppingItems = data.shoppingItems;
-        if (Array.isArray(data.races)) state.races = data.races;
-        flushLocalStorageSync(); renderAll(); document.getElementById('backup-modal').classList.add('hidden'); showToast('Sauvegarde importée');
+        try {
+          const data = JSON.parse(await f.text());
+          if (Array.isArray(data.notes)) state.notes = data.notes;
+          if (Array.isArray(data.customCategories)) state.customCategories = data.customCategories;
+          if (Array.isArray(data.birthdays)) state.birthdays = data.birthdays;
+          if (Array.isArray(data.shoppingItems)) state.shoppingItems = data.shoppingItems;
+          if (Array.isArray(data.races)) state.races = data.races;
+          flushLocalStorageSync(); renderAll(); document.getElementById('backup-modal').classList.add('hidden'); showToast('Sauvegarde importée');
+        } catch (err) {
+          showToast('Fichier de sauvegarde invalide');
+        }
+        e.target.value = '';
       };
 
       // Événements Suivi courses
