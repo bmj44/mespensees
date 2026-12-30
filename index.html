@@ -98,7 +98,6 @@
       #app-viewport { display: none; }
     }
 
-    /* Styles spécifiques vue Suivi (courses) */
     .suivi-chart-wrap {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -845,8 +844,16 @@
     ];
 
     const EPHEMERIDE_FR = {
-      '01-01': "Jour de l'an • Sainte Marie", '02-14': 'Saint Valentin', '05-01': 'Fête du Travail', '07-14': 'Fête Nationale',
-      '11-11': 'Armistice 1918', '12-25': 'Noël', '12-28': 'Saints Innocents'
+      '01-01': "Jour de l'an • Sainte Marie", '01-02': 'Saint Basile', '01-03': 'Sainte Geneviève',
+      '01-04': 'Saint Odilon', '01-05': 'Saint Édouard', '01-06': 'Épiphanie',
+      '02-14': 'Saint Valentin',
+      '05-01': 'Fête du Travail', '05-08': 'Victoire 1945', '05-09': 'Saint Pacôme',
+      '07-14': 'Fête Nationale',
+      '08-15': 'Assomption',
+      '11-01': 'Toussaint', '11-11': 'Armistice 1918',
+      '12-24': 'Sainte Adèle', '12-25': 'Noël', '12-26': 'Saint Étienne',
+      '12-27': 'Saint Jean', '12-28': 'Saints Innocents', '12-29': 'Saint David',
+      '12-30': 'Saint Roger', '12-31': 'Saint Sylvestre'
     };
 
     const INITIAL_BIRTHDAYS = [
@@ -1078,6 +1085,18 @@
       return EPHEMERIDE_FR[md] || 'Bonne journée';
     }
 
+    function renderBirthdaysManageList() {
+      document.getElementById('birthdays-total-label').textContent = `${state.birthdays.length} anniversaire${state.birthdays.length > 1 ? 's' : ''} enregistré${state.birthdays.length > 1 ? 's' : ''}`;
+      document.getElementById('birthdays-manage-list').innerHTML = state.birthdays.length
+        ? state.birthdays.map(b =>
+            `<div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-white dark:bg-[#28292A] text-xs">
+              <span>🎂 <strong>${escapeHTML(b.name)}</strong> (${b.md.split('-').reverse().join('/')})</span>
+              <button type="button" data-del-bday="${b.id}" class="text-[#b91c1c] font-semibold px-2 py-1">Suppr.</button>
+            </div>`
+          ).join('')
+        : `<p class="text-xs text-center text-[#8E918F] py-4">Aucun anniversaire enregistré.</p>`;
+    }
+
     function renderDashboardEphemerideAndBirthdays() {
       document.getElementById('dashboard-ephemeride').textContent = getEphemerideForKey(new Date());
       const box = document.getElementById('dashboard-birthdays-box');
@@ -1104,15 +1123,15 @@
 
     function createNoteCardHTML(note) {
       const st = getNatureStyle(note.nature);
-      return `<article data-card-edit="${note.id}" class="note-card cursor-pointer bg-white dark:bg-[#1E1F20] rounded-3xl p-4 border border-black/[0.05] dark:border-white/[0.06] space-y-2">
+      return `<article data-card-edit="${note.id}" class="note-card cursor-pointer bg-white dark:bg-[#1E1F20] rounded-3xl p-4 border border-black/[0.05] dark:border-white/[0.06] space-y-2 transition active:scale-[0.99]">
         <div class="flex items-start justify-between gap-2">
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${st.color}">${escapeHTML(note.nature)}</span>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-[#F0F4F9] dark:bg-[#28292A]">#${escapeHTML(note.category)}</span>
           </div>
           <div class="flex items-center gap-0.5">
-            <button type="button" data-to-shop="${note.id}" class="btn-to-shop p-1.5 rounded-full text-[#5E5E5E]"><span class="material-symbols-rounded text-[18px]">add_shopping_cart</span></button>
-            <button type="button" data-delete="${note.id}" class="btn-delete-note p-1.5 rounded-full text-[#B3261E]"><span class="material-symbols-rounded text-[18px]">delete</span></button>
+            <button type="button" data-to-shop="${note.id}" title="Ajouter aux courses" class="btn-to-shop p-1.5 rounded-full text-[#5E5E5E] hover:bg-black/5 dark:hover:bg-white/10"><span class="material-symbols-rounded text-[18px]">add_shopping_cart</span></button>
+            <button type="button" data-delete="${note.id}" title="Supprimer" class="btn-delete-note p-1.5 rounded-full text-[#B3261E] hover:bg-black/5 dark:hover:bg-white/10"><span class="material-symbols-rounded text-[18px]">delete</span></button>
           </div>
         </div>
         <p class="text-sm font-medium whitespace-pre-line">${escapeHTML(note.detail)}</p>
@@ -1168,13 +1187,30 @@
       let html = Array(offset).fill('<div class="h-11"></div>').join('');
       for (let d = 1; d <= last.getDate(); d++) {
         const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const md = key.slice(5, 10);
         const sel = key === state.selectedDateStr;
         const hasNote = state.notes.some(n => n.dateKey === key);
-        html += `<button type="button" data-date="${key}" class="cal-day h-11 rounded-2xl flex flex-col items-center justify-center text-xs font-semibold ${sel ? 'bg-[#1A73E8] text-white' : 'hover:bg-[#F0F4F9] dark:hover:bg-[#28292A]'}"><span>${d}</span>${hasNote ? '<span class="w-1.5 h-1.5 rounded-full bg-[#4285F4] mt-0.5"></span>' : ''}</button>`;
+        const hasBday = state.birthdays.some(b => b.md === md);
+        html += `<button type="button" data-date="${key}" class="cal-day h-11 rounded-2xl flex flex-col items-center justify-center text-xs font-semibold ${sel ? 'bg-[#1A73E8] text-white' : 'hover:bg-[#F0F4F9] dark:hover:bg-[#28292A]'}">
+          <span>${d}</span>
+          <span class="flex gap-0.5 mt-0.5">
+            ${hasNote ? '<span class="w-1.5 h-1.5 rounded-full bg-[#4285F4]"></span>' : ''}
+            ${hasBday ? '<span class="w-1.5 h-1.5 rounded-full bg-[#9B72CB]"></span>' : ''}
+          </span>
+        </button>`;
       }
       document.getElementById('calendar-grid').innerHTML = html;
-      document.getElementById('selected-day-title').textContent = state.selectedDateStr;
+      document.getElementById('selected-day-title').textContent = state.selectedDateStr.split('-').reverse().join('/');
       document.getElementById('selected-day-ephemeride-text').textContent = getEphemerideForKey(state.selectedDateStr);
+
+      const selMd = state.selectedDateStr.slice(5, 10);
+      const dayBdays = state.birthdays.filter(b => b.md === selMd);
+      document.getElementById('calendar-day-birthdays').innerHTML = dayBdays.map(b =>
+        `<div class="px-3.5 py-2.5 rounded-2xl bg-[#F3E8FD] dark:bg-[#3C2B4D]/70 text-[#7627BB] dark:text-[#D7AEFB] text-xs font-semibold flex items-center gap-2">
+          <span class="material-symbols-rounded text-[16px]">cake</span> Anniversaire de ${escapeHTML(b.name)}
+        </div>`
+      ).join('');
+
       const dayNotes = state.notes.filter(n => n.dateKey === state.selectedDateStr);
       document.getElementById('selected-day-count').textContent = `${dayNotes.length} note(s)`;
       document.getElementById('calendar-day-notes').innerHTML = dayNotes.length ? dayNotes.map(createNoteCardHTML).join('') : `<p class="text-xs text-center text-[#8E918F] py-6">Aucune note ce jour.</p>`;
@@ -1370,6 +1406,98 @@
       document.getElementById('btn-cancel-modal').onclick = () => closeSheet('note-modal-backdrop', 'note-modal-sheet', 'note');
       document.getElementById('btn-quick-save-note').onclick = () => document.getElementById('note-form').requestSubmit();
 
+      // ✅ Délégation de clics pour ÉDITER, SUPPRIMER ou ENVOYER AUX COURSES une pensée
+      const onNoteListClick = async (e) => {
+        const delBtn = e.target.closest('[data-delete]');
+        if (delBtn) {
+          e.stopPropagation();
+          state.pendingDeleteId = delBtn.dataset.delete;
+          document.getElementById('delete-modal').classList.remove('hidden');
+          return;
+        }
+        const shopBtn = e.target.closest('[data-to-shop]');
+        if (shopBtn) {
+          e.stopPropagation();
+          const n = state.notes.find(x => x.id === shopBtn.dataset.toShop);
+          if (n) {
+            state.shoppingItems.unshift({ id: 'shop-' + Date.now(), name: n.detail, checked: false });
+            flushLocalStorageSync();
+            await writeIDB(STORAGE_SHOPPING_KEY, state.shoppingItems);
+            renderShopping();
+            showToast('Ajouté à la liste de courses');
+          }
+          return;
+        }
+        const card = e.target.closest('[data-card-edit]');
+        if (card) openNoteModal(card.dataset.cardEdit);
+      };
+      document.getElementById('notes-list').onclick = onNoteListClick;
+      document.getElementById('calendar-day-notes').onclick = onNoteListClick;
+
+      // ✅ Confirmation suppression note
+      document.getElementById('btn-cancel-delete').onclick = () => {
+        state.pendingDeleteId = null;
+        document.getElementById('delete-modal').classList.add('hidden');
+      };
+      document.getElementById('btn-confirm-delete').onclick = async () => {
+        if (!state.pendingDeleteId) return;
+        state.notes = state.notes.filter(n => n.id !== state.pendingDeleteId);
+        state.pendingDeleteId = null;
+        flushLocalStorageSync();
+        await writeIDB(STORAGE_NOTES_KEY, state.notes);
+        document.getElementById('delete-modal').classList.add('hidden');
+        renderAll();
+        showToast('Pensée supprimée');
+      };
+
+      // ✅ Ajout catégorie personnalisée
+      document.getElementById('btn-add-category').onclick = async () => {
+        const inp = document.getElementById('input-new-category');
+        const val = inp.value.trim();
+        if (!val) return;
+        if (!getAllCategories().includes(val)) {
+          state.customCategories.push(val);
+          flushLocalStorageSync();
+          await writeIDB(STORAGE_CATS_KEY, state.customCategories);
+        }
+        document.getElementById('input-category').innerHTML = getAllCategories().map(c => `<option value="${c}">${c}</option>`).join('');
+        document.getElementById('input-category').value = val;
+        inp.value = '';
+        showToast(`Catégorie « ${val} » ajoutée`);
+      };
+
+      // ✅ Navigation calendrier
+      document.getElementById('btn-prev-month').onclick = () => {
+        state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() - 1, 1);
+        renderCalendar();
+      };
+      document.getElementById('btn-next-month').onclick = () => {
+        state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() + 1, 1);
+        renderCalendar();
+      };
+      document.getElementById('btn-today').onclick = () => {
+        state.calendarDate = new Date();
+        state.selectedDateStr = toDateKey(new Date());
+        renderCalendar();
+      };
+      document.getElementById('calendar-grid').onclick = (e) => {
+        const day = e.target.closest('[data-date]');
+        if (!day) return;
+        state.selectedDateStr = day.dataset.date;
+        renderCalendar();
+      };
+
+      // ✅ Saut vers un anniversaire depuis le tableau de bord
+      document.getElementById('dashboard-birthdays-box').onclick = (e) => {
+        const chip = e.target.closest('[data-jump-date]');
+        if (!chip) return;
+        const [y, m] = chip.dataset.jumpDate.split('-').map(Number);
+        state.calendarDate = new Date(y, m - 1, 1);
+        state.selectedDateStr = chip.dataset.jumpDate;
+        switchView('calendar');
+        renderCalendar();
+      };
+
       document.getElementById('btn-theme-toggle').onclick = () => {
         const order = ['auto', 'light', 'dark'];
         applyTheme(order[(order.indexOf(state.themeMode) + 1) % order.length], true);
@@ -1377,11 +1505,20 @@
       document.getElementById('btn-reload-app').onclick = () => { flushLocalStorageSync(); location.reload(); };
       document.getElementById('btn-refresh-weather').onclick = () => fetchJoueWeather(true);
 
+      // ✅ Gestion des anniversaires (ajout + suppression)
       document.getElementById('btn-manage-birthdays').onclick = () => {
-        document.getElementById('birthdays-manage-list').innerHTML = state.birthdays.map(b =>
-          `<div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-white dark:bg-[#28292A] text-xs"><span>🎂 <strong>${escapeHTML(b.name)}</strong> (${b.md})</span><button type="button" data-del-bday="${b.id}" class="text-[#b91c1c]">Suppr.</button></div>`
-        ).join('');
+        renderBirthdaysManageList();
         openSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays');
+      };
+      document.getElementById('birthdays-manage-list').onclick = async (e) => {
+        const btn = e.target.closest('[data-del-bday]');
+        if (!btn) return;
+        state.birthdays = state.birthdays.filter(b => b.id !== btn.dataset.delBday);
+        flushLocalStorageSync();
+        await writeIDB(STORAGE_BDAYS_KEY, state.birthdays);
+        renderBirthdaysManageList();
+        renderAll();
+        showToast('Anniversaire supprimé');
       };
       document.getElementById('btn-close-birthdays-modal').onclick = () => closeSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays');
       document.getElementById('birthday-add-form').onsubmit = async (e) => {
@@ -1391,7 +1528,7 @@
         if (!name || !dt) return;
         state.birthdays.push({ id: 'bday-' + Date.now(), md: dt.slice(5, 10), name });
         flushLocalStorageSync(); await writeIDB(STORAGE_BDAYS_KEY, state.birthdays);
-        e.target.reset(); renderAll(); closeSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays');
+        e.target.reset(); renderBirthdaysManageList(); renderAll();
         showToast('Anniversaire ajouté');
       };
 
