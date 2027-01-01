@@ -320,7 +320,7 @@
             </form>
           </div>
 
-          <div id="shopping-pending-list" class="space-y-3"></div>
+          <div id="shopping-pending-list" class="space-y-2.5"></div>
 
           <div id="shopping-checked-wrapper" class="hidden space-y-2.5 pt-2">
             <div class="flex items-center justify-between px-1">
@@ -1156,12 +1156,15 @@
       badge.classList.toggle('hidden', pending.length === 0);
 
       document.getElementById('shopping-pending-list').innerHTML = pending.length ? pending.map(it =>
-        `<div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#1E1F20] border border-black/[0.05] dark:border-white/[0.06]">
-          <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left">
-            <span class="w-5 h-5 rounded-full border-2 border-[#1A73E8] shrink-0"></span>
-            <span class="text-sm font-medium truncate">${escapeHTML(it.name)}</span>
+        `<div class="flex items-start justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#1E1F20] border border-black/[0.05] dark:border-white/[0.06]">
+          <button type="button" data-toggle-shop="${it.id}" class="flex items-start gap-3 flex-1 min-w-0 text-left">
+            <span class="w-5 h-5 mt-0.5 rounded-full border-2 border-[#1A73E8] shrink-0"></span>
+            <span class="flex flex-col min-w-0">
+              <span class="text-sm font-medium leading-snug break-words">${escapeHTML(it.name)}</span>
+              ${it.category ? `<span class="text-[11px] font-semibold text-[#1A73E8] dark:text-[#A8C7FA] mt-0.5">${escapeHTML(it.category)}</span>` : ''}
+            </span>
           </button>
-          <button type="button" data-del-shop="${it.id}" class="p-1 text-[#8E918F]"><span class="material-symbols-rounded text-[17px]">close</span></button>
+          <button type="button" data-del-shop="${it.id}" class="p-1 text-[#8E918F] shrink-0"><span class="material-symbols-rounded text-[17px]">close</span></button>
         </div>`
       ).join('') : `<div class="text-center py-8 bg-white dark:bg-[#1E1F20] rounded-3xl text-xs text-[#8E918F]">Liste vide</div>`;
 
@@ -1169,12 +1172,15 @@
       cw.classList.toggle('hidden', checked.length === 0);
       document.getElementById('shopping-checked-title').textContent = `Dans le panier (${checked.length})`;
       document.getElementById('shopping-checked-list').innerHTML = checked.map(it =>
-        `<div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl bg-[#F0F4F9] dark:bg-[#1E1F20]/60 opacity-75">
-          <button type="button" data-toggle-shop="${it.id}" class="flex items-center gap-3 flex-1 min-w-0 text-left">
-            <span class="w-5 h-5 rounded-full bg-[#1A73E8] text-white flex items-center justify-center shrink-0"><span class="material-symbols-rounded text-[14px]">check</span></span>
-            <span class="text-sm line-through truncate">${escapeHTML(it.name)}</span>
+        `<div class="flex items-start justify-between gap-2 px-3.5 py-2 rounded-2xl bg-[#F0F4F9] dark:bg-[#1E1F20]/60 opacity-75">
+          <button type="button" data-toggle-shop="${it.id}" class="flex items-start gap-3 flex-1 min-w-0 text-left">
+            <span class="w-5 h-5 mt-0.5 rounded-full bg-[#1A73E8] text-white flex items-center justify-center shrink-0"><span class="material-symbols-rounded text-[14px]">check</span></span>
+            <span class="flex flex-col min-w-0">
+              <span class="text-sm leading-snug line-through break-words">${escapeHTML(it.name)}</span>
+              ${it.category ? `<span class="text-[11px] font-medium opacity-75 mt-0.5">${escapeHTML(it.category)}</span>` : ''}
+            </span>
           </button>
-          <button type="button" data-del-shop="${it.id}" class="p-1 text-[#8E918F]"><span class="material-symbols-rounded text-[16px]">close</span></button>
+          <button type="button" data-del-shop="${it.id}" class="p-1 text-[#8E918F] shrink-0"><span class="material-symbols-rounded text-[16px]">close</span></button>
         </div>`
       ).join('');
     }
@@ -1406,7 +1412,7 @@
       document.getElementById('btn-cancel-modal').onclick = () => closeSheet('note-modal-backdrop', 'note-modal-sheet', 'note');
       document.getElementById('btn-quick-save-note').onclick = () => document.getElementById('note-form').requestSubmit();
 
-      // ✅ Délégation de clics pour ÉDITER, SUPPRIMER ou ENVOYER AUX COURSES une pensée
+      // Délégation de clics pour ÉDITER, SUPPRIMER ou ENVOYER AUX COURSES une pensée
       const onNoteListClick = async (e) => {
         const delBtn = e.target.closest('[data-delete]');
         if (delBtn) {
@@ -1434,7 +1440,7 @@
       document.getElementById('notes-list').onclick = onNoteListClick;
       document.getElementById('calendar-day-notes').onclick = onNoteListClick;
 
-      // ✅ Confirmation suppression note
+      // Confirmation suppression note
       document.getElementById('btn-cancel-delete').onclick = () => {
         state.pendingDeleteId = null;
         document.getElementById('delete-modal').classList.add('hidden');
@@ -1450,7 +1456,7 @@
         showToast('Pensée supprimée');
       };
 
-      // ✅ Ajout catégorie personnalisée
+      // Ajout catégorie personnalisée
       document.getElementById('btn-add-category').onclick = async () => {
         const inp = document.getElementById('input-new-category');
         const val = inp.value.trim();
@@ -1466,7 +1472,7 @@
         showToast(`Catégorie « ${val} » ajoutée`);
       };
 
-      // ✅ Navigation calendrier
+      // Navigation calendrier
       document.getElementById('btn-prev-month').onclick = () => {
         state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() - 1, 1);
         renderCalendar();
@@ -1487,7 +1493,7 @@
         renderCalendar();
       };
 
-      // ✅ Saut vers un anniversaire depuis le tableau de bord
+      // Saut vers un anniversaire depuis le tableau de bord
       document.getElementById('dashboard-birthdays-box').onclick = (e) => {
         const chip = e.target.closest('[data-jump-date]');
         if (!chip) return;
@@ -1505,7 +1511,7 @@
       document.getElementById('btn-reload-app').onclick = () => { flushLocalStorageSync(); location.reload(); };
       document.getElementById('btn-refresh-weather').onclick = () => fetchJoueWeather(true);
 
-      // ✅ Gestion des anniversaires (ajout + suppression)
+      // Gestion des anniversaires (ajout + suppression)
       document.getElementById('btn-manage-birthdays').onclick = () => {
         renderBirthdaysManageList();
         openSheet('birthdays-modal-backdrop', 'birthdays-modal-sheet', 'birthdays');
